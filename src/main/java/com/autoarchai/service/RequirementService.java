@@ -208,7 +208,7 @@ public class RequirementService {
         }
     }
 
-    private RequirementDto toRequirementDto(Requirement req) {
+    public RequirementDto toRequirementDto(Requirement req) {
         List<RequirementKeywordDto> keywords = keywordRepository.findByRequirementId(req.getId())
                 .stream()
                 .map(k -> RequirementKeywordDto.builder()
@@ -239,7 +239,7 @@ public class RequirementService {
                 .build();
     }
 
-    private RequirementSectionDto toSectionDto(RequirementSection section) {
+    public RequirementSectionDto toSectionDto(RequirementSection section) {
         return RequirementSectionDto.builder()
                 .id(section.getId())
                 .documentId(section.getDocument().getId())
@@ -252,7 +252,7 @@ public class RequirementService {
                 .build();
     }
 
-    private RequirementRelationshipDto toRelationshipDto(RequirementRelationship rel) {
+    public RequirementRelationshipDto toRelationshipDto(RequirementRelationship rel) {
         return RequirementRelationshipDto.builder()
                 .id(rel.getId())
                 .sourceRequirementId(rel.getSourceRequirement().getId())
@@ -263,7 +263,7 @@ public class RequirementService {
                 .build();
     }
 
-    private RequirementKeywordDto toKeywordDto(RequirementKeyword keyword) {
+    public RequirementKeywordDto toKeywordDto(RequirementKeyword keyword) {
         return RequirementKeywordDto.builder()
                 .id(keyword.getId())
                 .requirementId(keyword.getRequirement().getId())

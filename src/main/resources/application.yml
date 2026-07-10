@@ -31,6 +31,12 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
 
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 55MB
+
 springdoc:
   api-docs:
     path: /api-docs
@@ -52,6 +58,27 @@ jwt:
   refresh-secret: ${JWT_REFRESH_SECRET:defaultRefreshSecretKeyThatIsLongEnoughForHS256Algorithm}
   access-token-expiration: ${JWT_ACCESS_EXPIRATION:900000}
   refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+app:
+  storage:
+    local:
+      upload-dir: ${APP_UPLOAD_DIR:uploads}
+
+  ai:
+    mock-enabled: true
+    openrouter:
+      enabled: false
+      model: openai/gpt-4o
+      endpoint: https://openrouter.ai/api/v1/chat/completions
+    openai:
+      enabled: false
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4
+      endpoint: https://api.openai.com/v1/chat/completions
+    ollama:
+      enabled: false
+      endpoint: http://localhost:11434/api/generate
+      model: llama3
 
 logging:
   level:

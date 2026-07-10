@@ -16,6 +16,8 @@ public interface RequirementRepository extends JpaRepository<Requirement, UUID> 
 
     List<Requirement> findByDocumentIdOrderByPageNumberAscLineNumberAsc(UUID documentId);
 
+    List<Requirement> findByDocumentId(UUID documentId);
+
     @Query("SELECT r FROM Requirement r WHERE r.document.project.id = :projectId ORDER BY r.pageNumber, r.lineNumber")
     List<Requirement> findByProjectId(@Param("projectId") UUID projectId);
 
