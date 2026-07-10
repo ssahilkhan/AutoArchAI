@@ -80,6 +80,9 @@ app:
       endpoint: http://localhost:11434/api/generate
       model: llama3
 
+  rules:
+    file: ${APP_RULES_FILE:classpath:rules/engineering-rules.yml}
+
 logging:
   level:
     root: ${LOG_LEVEL_ROOT:INFO}

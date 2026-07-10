@@ -1,0 +1,17 @@
+package com.autoarchai.decision.knowledge;
+
+public enum DeploymentPattern {
+    MONOLITH,
+    MICROSERVICES_DEPLOYMENT,
+    SERVERLESS,
+    CONTAINER_ORCHESTRATION,
+    BLUE_GREEN,
+    CANARY,
+    ROLLING_UPDATE,
+    A_B_TESTING,
+    FEATURE_FLAG,
+    INFRASTRUCTURE_AS_CODE,
+    IMMUTABLE_INFRASTRUCTURE,
+    SIDECAR,
+    AMBASSADOR
+}

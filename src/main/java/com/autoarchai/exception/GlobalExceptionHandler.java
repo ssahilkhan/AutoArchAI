@@ -125,6 +125,18 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
     }
 
+    @ExceptionHandler(com.autoarchai.decision.exception.DecisionException.class)
+    public ResponseEntity<ApiResponse<Void>> handleDecisionError(
+            com.autoarchai.decision.exception.DecisionException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(com.autoarchai.decision.exception.RuleEvaluationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleRuleEvaluationError(
+            com.autoarchai.decision.exception.RuleEvaluationException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneral(
             Exception ex, HttpServletRequest request) {
