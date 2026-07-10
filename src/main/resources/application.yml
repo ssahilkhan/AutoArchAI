@@ -47,6 +47,12 @@ management:
     health:
       show-details: always
 
+jwt:
+  access-secret: ${JWT_ACCESS_SECRET:defaultAccessSecretKeyThatIsLongEnoughForHS256Algorithm}
+  refresh-secret: ${JWT_REFRESH_SECRET:defaultRefreshSecretKeyThatIsLongEnoughForHS256Algorithm}
+  access-token-expiration: ${JWT_ACCESS_EXPIRATION:900000}
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
 logging:
   level:
     root: ${LOG_LEVEL_ROOT:INFO}

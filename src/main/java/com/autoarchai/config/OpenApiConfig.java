@@ -16,7 +16,7 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("AutoArchAI API")
                         .description("Intelligent Software Architecture Recommendation System using Hybrid AI and Rule-Based Reasoning")
-                        .version("0.0.0")
+                        .version("1.0.0")
                         .contact(new Contact()
                                 .name("AutoArchAI Team")
                                 .email("team@autoarchai.com"))

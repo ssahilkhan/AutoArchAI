@@ -1,11 +1,25 @@
 spring:
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
-      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
-      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
-  flyway:
-    enabled: false
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: false
+  security:
+    user:
+      password: test
+
+jwt:
+  access-secret: testAccessSecretKeyThatIsLongEnoughForHS256Algorithm12345678
+  refresh-secret: testRefreshSecretKeyThatIsLongEnoughForHS256Algorithm12345678
+  access-token-expiration: 3600000
+  refresh-token-expiration: 7200000

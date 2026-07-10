@@ -116,7 +116,7 @@ Response:
 {
   "status": "UP",
   "project": "AutoArchAI",
-  "version": "0.0.0"
+  "version": "1.0.0"
 }
 ```
 
