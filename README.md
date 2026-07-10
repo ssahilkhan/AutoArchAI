@@ -6,6 +6,54 @@
 
 AutoArchAI is a research-grade system that recommends software architectures by combining AI-driven analysis with rule-based reasoning. It analyzes project requirements, constraints, and patterns to suggest optimal architectural decisions.
 
+### Requirement Intelligence Module (RIM) v3.0
+
+RIM is a deterministic, AI-free module that extracts, classifies, and analyzes software requirements from uploaded documents (PDF, DOCX, TXT).
+
+#### Parser Architecture
+
+1. **Text Extraction** - Extracts plain text from PDF (PDFBox), DOCX (POI), or TXT files
+2. **Section Detection** - Identifies document hierarchy (numbered sections 1, 1.1, 2.1.3; Roman numerals; headings; appendices)
+3. **Requirement Detection** - Configurable keyword dictionary matching requirement indicators (shall, must, should, may, etc.)
+4. **Classification** - Rule-based classifier: FUNCTIONAL, NON_FUNCTIONAL, BUSINESS_RULE, CONSTRAINT, INPUT, OUTPUT, EXTERNAL_SYSTEM, GLOSSARY, REFERENCE, ASSUMPTION
+5. **Identifier Generation** - Stable IDs (FR-001, NFR-001, BR-001, etc.) that remain consistent across reprocessing
+6. **Relationship Building** - Detects USES, DEPENDS_ON, and RELATED_TO relationships between requirements
+7. **Keyword Extraction** - TF-based weighted keyword extraction with stop word filtering
+8. **Confidence Scoring** - Multi-factor algorithm evaluating sentence structure, keyword strength, section consistency, and requirement indicators
+
+#### Classification Rules
+
+| Type | Indicators |
+|------|-----------|
+| CONSTRAINT | must not, shall not, cannot, prohibited |
+| BUSINESS_RULE | if...then patterns |
+| FUNCTIONAL | shall/will + action verb (create, generate, process, etc.) |
+| NON_FUNCTIONAL | should, section title (Performance, Security, etc.) |
+| OUTPUT | display, output, generate, produce, send, render |
+| INPUT | input, provide, enter, submit, upload, receive |
+| EXTERNAL_SYSTEM | external system, interface with, integrate with |
+| REFERENCE | see section, as defined in, refer to |
+| GLOSSARY | definition:, glossary section, "is defined as" |
+| UNKNOWN | Fallback when no rules match |
+
+#### Performance
+
+- Parses 100-page SRS documents in under 10 seconds
+- Deterministic and fully reproducible output
+- No AI, LLM, or ML dependencies
+
+#### API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/projects/{projectId}/requirements` | All requirements in a project |
+| GET | `/api/requirements/{id}` | Single requirement details |
+| GET | `/api/documents/{documentId}/sections` | Detected document sections |
+| GET | `/api/documents/{documentId}/relationships` | Requirement relationships |
+| GET | `/api/documents/{documentId}/keywords` | Extracted weighted keywords |
+| POST | `/api/documents/{documentId}/parse` | Trigger parsing (repeatable) |
+| DELETE | `/api/documents/{documentId}/requirements` | Clear parsed data |
+
 ## Technology Stack
 
 | Category       | Technology                                  |
@@ -21,6 +69,7 @@ AutoArchAI is a research-grade system that recommends software architectures by 
 | PDF Processing | Apache PDFBox 3.x                           |
 | Office Docs    | Apache POI 5.x                              |
 | Mapping        | MapStruct                                   |
+| Requirement Parsing | RIM (Requirement Intelligence Module)   |
 
 ## Folder Structure
 
@@ -33,6 +82,7 @@ AutoArchAI/
 │   │   │   ├── common/          # Common utilities & API response
 │   │   │   ├── exception/       # Global exception handling
 │   │   │   ├── controller/      # REST controllers
+│   │   │   ├── parser/          # RIM parser engines (section detection, req detection, classification, etc.)
 │   │   │   ├── service/         # Business logic layer
 │   │   │   ├── repository/      # Data access layer
 │   │   │   ├── entity/          # JPA entities
@@ -116,7 +166,7 @@ Response:
 {
   "status": "UP",
   "project": "AutoArchAI",
-  "version": "1.0.0"
+  "version": "3.0.0"
 }
 ```
 
