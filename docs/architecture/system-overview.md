@@ -304,6 +304,7 @@ POST /api/projects/{projectId}/architecture-model
 | Reason | HRRE | `ParseResultDto` | `ReasoningResult` | `POST /projects/{id}/documents/{id}/reason` |
 | Decide | ESADE | Requirements + rules + AI obs | `List<ArchitectureDecisionDto>` | `POST /projects/{id}/decisions` |
 | Model | IAME | `List<ArchitectureDecision>` | `ArchitectureModelDto` | `POST /projects/{id}/architecture-model` |
+| Validate | AVCE | ModelId + ProjectId | `ValidationReportDto` | `POST /projects/{id}/validate?modelId={id}` |
 
 ---
 
@@ -361,7 +362,7 @@ The following modules are planned to consume the canonical Architecture Model:
 | Version | Module | Responsibility |
 |---------|--------|---------------|
 | v7 | Technology Recommendation Engine | Recommend specific technologies, frameworks, and libraries for each architecture element |
-| v8 | Architecture Validation Engine | Validate the architecture model against industry standards, design principles, and organizational constraints |
+| v8 | Architecture Validation & Compliance Engine | Validate the architecture model against industry standards, design principles, and organizational constraints |
 | v9 | Architecture Quality Scoring Engine | Score the architecture on dimensions like modularity, scalability, maintainability, and security |
 | v10 | UML Generation Engine | Generate PlantUML, Mermaid, or C4 model diagrams from the Architecture Model |
 | v11 | Interactive Architecture Studio | Real-time collaborative architecture design with live validation and suggestion |
@@ -371,4 +372,62 @@ The following modules are planned to consume the canonical Architecture Model:
 
 ---
 
-*Last updated: Version 6.0.0 -- Intelligent Architecture Modeling Engine*
+## Stage 5 -- Architecture Validation & Compliance Engine (AVCE)
+
+### Responsibility
+
+Evaluates the canonical Architecture Model against industry standards, design principles, and organizational constraints. Produces a comprehensive validation report with findings, compliance scores, architecture smell detections, risk assessments, requirement coverage analysis, and technology compatibility checks. All validation is **deterministic** -- no AI dependency.
+
+### Input
+
+| Parameter | Type | Source |
+|-----------|------|--------|
+| `projectId` | `UUID` | REST path variable |
+| `modelId` | `UUID` | REST query parameter (must exist in IAME) |
+
+### Output
+
+`ValidationReportDto` containing:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | `UUID` | Unique report identifier |
+| `projectId` | `UUID` | Owning project |
+| `modelId` | `UUID` | Validated model |
+| `totalFindings` | `int` | Total count of all findings |
+| `criticalCount` | `int` | CRITICAL severity findings |
+| `errorCount` | `int` | ERROR severity findings |
+| `warningCount` | `int` | WARNING severity findings |
+| `infoCount` | `int` | INFO severity findings |
+| `overallComplianceScore` | `double` | Average compliance score (0-100) |
+| `riskScore` | `double` | Average risk score |
+| `coverageScore` | `double` | Requirement coverage percentage (0-100) |
+| `isValid` | `boolean` | `true` if zero CRITICAL and zero ERROR findings |
+| `executionTimeMs` | `long` | Wall-clock validation time |
+| `findings` | `List<ValidationFindingDto>` | All validation findings |
+| `complianceScores` | `List<ComplianceScoreDto>` | Per-principle compliance scores |
+| `smells` | `List<ArchitectureSmellDto>` | Detected architecture smells |
+| `risks` | `List<RiskAssessmentDto>` | Risk assessments |
+| `coverage` | `List<RequirementCoverageDto>` | Requirement coverage analysis |
+| `technologyChecks` | `List<TechnologyCompatibilityDto>` | Technology pair compatibility |
+
+### Sub-Components
+
+| Component | Responsibility |
+|-----------|---------------|
+| `ComplianceEngine` | Evaluates 10 compliance principles (SRP, OCP, DIP, ISP, LSP, Clean Architecture, DRY, KISS, Separation of Concerns, SOLID aggregate) using element type analysis and relationship structure |
+| `SmellDetector` | Detects 12 architecture smell types (God Component, Circular Dependency, Layer Violation, Orphan Component, Duplicate Responsibility, High Coupling, Low Cohesion, Excessive Dependencies, Missing Interface, Missing Boundary, Improper Database Access, Shared Mutable State) |
+| `TechnologyValidator` | Validates pairwise technology compatibility against a rule matrix (10 built-in rules covering PostgreSQL, Redis, MongoDB, Kafka, Spring Security, Docker, H2, MySQL, gRPC, Elasticsearch) |
+| `CoverageAnalyzer` | Tracks requirement coverage across three sources: Architecture Elements, Architecture Decisions, and Technology Recommendations |
+| `RiskAssessor` | Evaluates 8 risk categories (Performance, Scalability, Security, Availability, Maintainability, Technical Debt, Reliability, Compliance) with impact * likelihood scoring |
+| `ValidationKnowledgeBase` | Loads validation rules from YAML. Provides smell rules, compliance rules, compatibility rules, and risk rules. Falls back to 15 default validation rules if YAML is not found |
+
+### REST Trigger
+
+```
+POST /api/projects/{projectId}/validate?modelId={modelId}
+```
+
+---
+
+*Last updated: Version 8.0.0 -- Architecture Validation & Compliance Engine (AVCE)*

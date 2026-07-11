@@ -83,6 +83,28 @@ app:
   rules:
     file: ${APP_RULES_FILE:classpath:rules/engineering-rules.yml}
 
+  avce:
+    smell-thresholds:
+      god-component-percentage: 50
+      high-coupling-threshold: 7
+      low-cohesion-type-count: 3
+      excessive-dependencies-multiplier: 2
+      missing-interface-incoming-count: 3
+    risk-weights:
+      performance-weight: 1.0
+      scalability-weight: 1.0
+      security-weight: 1.5
+      availability-weight: 1.2
+      maintainability-weight: 1.0
+      technical-debt-weight: 0.8
+      reliability-weight: 1.0
+      compliance-weight: 0.9
+    validation-limits:
+      max-findings-per-report: 1000
+      max-elements-analyzed: 500
+      cache-enabled: true
+      cache-ttl-ms: 300000
+
 logging:
   level:
     root: ${LOG_LEVEL_ROOT:INFO}

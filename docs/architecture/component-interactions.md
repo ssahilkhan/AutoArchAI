@@ -10,7 +10,8 @@ Detailed reference for every module in the AutoArchAI pipeline. Each section doc
 2. [Hybrid Requirement Reasoning Engine (HRRE)](#2-hybrid-requirement-reasoning-engine-hrre)
 3. [Enterprise Software Architecture Decision Engine (ESADE)](#3-enterprise-software-architecture-decision-engine-esade)
 4. [Intelligent Architecture Modeling Engine (IAME)](#4-intelligent-architecture-modeling-engine-iame)
-5. [Shared Infrastructure](#5-shared-infrastructure)
+5. [Architecture Validation & Compliance Engine (AVCE)](#5-architecture-validation--compliance-engine-avce)
+6. [Shared Infrastructure](#6-shared-infrastructure)
 
 ---
 
@@ -442,7 +443,148 @@ com.autoarchai.model
 
 ---
 
-## 5. Shared Infrastructure
+## 5. Architecture Validation & Compliance Engine (AVCE)
+
+### Package
+
+```
+com.autoarchai.avce
+```
+
+### Inputs
+
+| Input | Type | Source |
+|-------|------|--------|
+| Project ID | `UUID` | REST path variable |
+| Model ID | `UUID` | REST query parameter |
+| Architecture model | `ArchitectureModel` | `ArchitectureModelRepository` (IAME) |
+| Architecture elements | `List<ArchitectureElement>` | `ArchitectureElementRepository` (IAME) |
+| Architecture relationships | `List<ArchitectureRelationship>` | `ArchitectureRelationshipRepository` (IAME) |
+| Architecture decisions | `List<ArchitectureDecision>` | `ArchitectureDecisionRepository` (ESADE) |
+| Technology recommendations | `List<TechnologyRecommendation>` | `TechnologyRecommendationRepository` (ITRE) |
+
+### Outputs
+
+| Output | Type | Consumed By |
+|--------|------|-------------|
+| Validation report | `ValidationReportDto` | REST API |
+| Validation findings | `List<ValidationFindingDto>` | Report, REST API |
+| Compliance scores | `List<ComplianceScoreDto>` | Report, REST API |
+| Architecture smells | `List<ArchitectureSmellDto>` | Report, REST API |
+| Risk assessments | `List<RiskAssessmentDto>` | Report, REST API |
+| Requirement coverage | `List<RequirementCoverageDto>` | Report, REST API |
+| Technology compatibility | `List<TechnologyCompatibilityDto>` | Report, REST API |
+
+### Dependencies
+
+| Dependency | Purpose |
+|-----------|---------|
+| `ComplianceEngine` | Evaluate 10 compliance principles (SRP, OCP, DIP, ISP, LSP, Clean Architecture, DRY, KISS, SOC, SOLID) |
+| `SmellDetector` | Detect 12 architecture smell types |
+| `TechnologyValidator` | Validate pairwise technology compatibility |
+| `CoverageAnalyzer` | Analyze requirement coverage across elements, decisions, and recommendations |
+| `RiskAssessor` | Evaluate 8 risk categories with impact * likelihood scoring |
+| `ValidationKnowledgeBase` | Load validation, smell, compliance, compatibility, and risk rules from YAML |
+| `ArchitectureModelRepository` | Load the architecture model |
+| `ArchitectureElementRepository` | Load architecture elements |
+| `ArchitectureRelationshipRepository` | Load architecture relationships |
+| `ArchitectureDecisionRepository` | Load architecture decisions (from ESADE) |
+| `TechnologyRecommendationRepository` | Load technology recommendations (from ITRE) |
+| `ValidationReportRepository` | Persist validation reports |
+| `ValidationFindingRepository` | Persist validation findings |
+| `ComplianceScoreRepository` | Persist compliance scores |
+| `ArchitectureSmellRepository` | Persist architecture smells |
+| `RiskAssessmentRepository` | Persist risk assessments |
+| `RequirementCoverageRepository` | Persist requirement coverage |
+| `TechnologyCompatibilityRepository` | Persist technology compatibility |
+
+### Services That Call It
+
+| Service | Method |
+|---------|--------|
+| `ValidationService` | `validate(projectId, modelId)` |
+| `ValidationService` | `getLatestReport(projectId)` |
+| `ValidationService` | `getReportHistory(projectId)` |
+| `ValidationService` | `exportReport(reportId, format)` |
+
+### Database Tables Owned
+
+| Table | Key Columns |
+|-------|-------------|
+| `validation_reports` | id, project_id, model_id, total_findings, critical_count, error_count, warning_count, info_count, overall_compliance_score, risk_score, coverage_score, is_valid, execution_time_ms, report_snapshot (JSONB) |
+| `validation_findings` | id, report_id, finding_id, severity, category, rule_id, description, affected_components, evidence, recommended_fix, confidence, element_id, relationship_id |
+| `validation_compliance_scores` | id, report_id, principle, score, max_score, total_rules, passed_rules, failed_rules, details |
+| `architecture_smells` | id, report_id, smell_type, component_name, description, severity, evidence, recommended_fix, element_id |
+| `risk_assessments` | id, report_id, risk_category, risk_score, impact, likelihood, description, mitigation, affected_components |
+| `requirement_coverage` | id, report_id, requirement_id, requirement_title, is_covered, covered_by_decisions, covered_by_elements, covered_by_technologies, coverage_gaps |
+| `technology_compatibility` | id, report_id, technology_a, technology_b, is_compatible, compatibility_status, description, recommendation |
+
+### REST Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/projects/{projectId}/validate?modelId={modelId}` | Run full validation |
+| GET | `/api/projects/{projectId}/validation` | Get latest validation report |
+| GET | `/api/projects/{projectId}/validation/report` | Get validation report history |
+| GET | `/api/projects/{projectId}/validation/risks` | Get risk assessments |
+| GET | `/api/projects/{projectId}/validation/compliance` | Get compliance scores |
+| GET | `/api/projects/{projectId}/validation/smells` | Get architecture smells |
+| GET | `/api/projects/{projectId}/validation/coverage` | Get requirement coverage |
+| GET | `/api/projects/{projectId}/validation/export?format=` | Export report (JSON, YAML, MARKDOWN, HTML) |
+
+### Main Algorithms
+
+**Compliance Evaluation** (`DefaultComplianceEngine`)
+- Iterates over all 10 `CompliancePrinciple` enum values
+- For each principle, runs a dedicated detection algorithm:
+  - SRP: element type concentration > 40% threshold
+  - OCP: IMPLEMENTS relationships exist; no same-type DEPENDS_ON
+  - DIP: high-level types (SERVICE, CONTROLLER) do not depend on low-level types (REPOSITORY, DATABASE)
+  - ISP: elements with > 2 incoming deps must have associated INTERFACE
+  - LSP: IMPLEMENTS relationships connect distinct elements
+  - DRY: no duplicate element names
+  - KISS: no element with > 7 outgoing dependencies
+  - SOC: no element connects to > 5 different element types
+  - Clean Architecture: all four layers present (entities, use cases, adapters, frameworks)
+  - SOLID: aggregate of SRP + OCP + DIP + ISP + LSP
+- Loads additional rules from `ValidationKnowledgeBase`
+- Score = `(passedRules / totalRules) * 100`
+
+**Smell Detection** (`DefaultSmellDetector`)
+- 12 detection algorithms, each analyzing the element/relationship graph
+- Key thresholds: God Component (> 50%), High Coupling (> 7 deps), Low Cohesion (> 3 types), Excessive Dependencies (> 2x average)
+- Circular dependency detection via DFS with recursion stack tracking
+- Duplicate responsibility via Levenshtein edit distance (< 3)
+- Layer violation via source-target ElementType pair rules
+
+**Risk Assessment** (`DefaultRiskAssessor`)
+- Evaluates 8 structural conditions against the element set
+- Score = `impact * likelihood`
+- Also evaluates knowledge-base `RiskRule` conditions
+- Severity mapping: CRITICAL=9.0, ERROR=7.0, WARNING=5.0, INFO=2.0
+
+**Technology Validation** (`DefaultTechnologyValidator`)
+- Pairwise comparison of all technology recommendations
+- Checks against `TechnologyCompatibilityRule` entries in knowledge base
+- Defaults to COMPATIBLE if no rule matches
+
+**Coverage Analysis** (`DefaultCoverageAnalyzer`)
+- For each requirement ID, checks three sources: elements (`sourceRequirementId`), decisions (`supportingRequirements`), recommendations (`supportingRequirementIds`)
+- Covered if any source is non-empty
+- Reports gaps for each empty source
+
+**Report Assembly** (`DefaultValidationEngine`)
+- Aggregates findings by severity (CRITICAL, ERROR, WARNING, INFO)
+- `overallComplianceScore` = average of all principle scores
+- `riskScore` = average of all risk scores
+- `coverageScore` = (coveredRequirements / totalRequirements) * 100
+- `isValid` = (criticalCount == 0) AND (errorCount == 0)
+- Persists all data to 7 database tables
+- JSON snapshot stored in `report_snapshot` JSONB column
+
+---
+
+## 6. Shared Infrastructure
 
 ### Authentication
 
@@ -483,7 +625,8 @@ com.autoarchai.model
 | V4 | `V4__hrre.sql` | Hybrid Requirement Reasoning Engine: reasoning_sessions, reasoning_observations |
 | V5 | `V5__esade.sql` | Enterprise Software Architecture Decision Engine: architecture_decisions, engineering_rules, decision_history |
 | V6 | `V6__iame.sql` | Intelligent Architecture Modeling Engine: architecture_models, architecture_elements, architecture_relationships |
+| V8 | `V8__avce.sql` | Architecture Validation & Compliance Engine: validation_reports, validation_findings, validation_compliance_scores, architecture_smells, risk_assessments, requirement_coverage, technology_compatibility |
 
 ---
 
-*Last updated: Version 6.0.0 -- Intelligent Architecture Modeling Engine*
+*Last updated: Version 8.0.0 -- Architecture Validation & Compliance Engine (AVCE)*

@@ -149,6 +149,18 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
 
+    @ExceptionHandler(com.autoarchai.avce.exception.ValidationEngineException.class)
+    public ResponseEntity<ApiResponse<Void>> handleValidationEngine(
+            com.autoarchai.avce.exception.ValidationEngineException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(com.autoarchai.avce.exception.ReportNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleReportNotFound(
+            com.autoarchai.avce.exception.ReportNotFoundException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneral(
             Exception ex, HttpServletRequest request) {
