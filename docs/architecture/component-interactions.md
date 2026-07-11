@@ -629,4 +629,4 @@ com.autoarchai.avce
 
 ---
 
-*Last updated: Version 8.0.0 -- Architecture Validation & Compliance Engine (AVCE)*
+*Last updated: Version 8.1.0 — Platform Stabilization*

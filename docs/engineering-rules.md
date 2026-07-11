@@ -115,4 +115,4 @@ Before any version release:
 ---
 
 *These rules are permanent and apply to all future development.*
-*Last updated: v5.0.0 — 2026-07-11*
+*Last updated: v8.1.0 — 2026-07-11*

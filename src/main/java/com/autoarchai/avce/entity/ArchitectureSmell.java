@@ -35,6 +35,7 @@ public class ArchitectureSmell {
     @Column(name = "description", nullable = false, columnDefinition = "TEXT")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "severity", nullable = false)
     @Builder.Default
     private FindingSeverity severity = FindingSeverity.MEDIUM;

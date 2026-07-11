@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [8.1.0] — 2026-07-11
+
+### Added
+- **Platform Stabilization**
+- Engineering Design Principles document (`docs/design-principles.md`)
+- Technical Debt Register (`docs/technical-debt.md`)
+- Knowledge Base Migration Roadmap (`docs/future/knowledge-base-roadmap.md`)
+- Human Review Workflow Design (`docs/future/human-review-workflow.md`)
+- Benchmark Plan for IEEE evaluation (`docs/research/benchmark-plan.md`)
+- Architecture Stabilization Review (`docs/architecture/stabilization-review.md`)
+- Versioning Strategy document (`docs/versioning-strategy.md`)
+
+### Changed
+- Maven artifact version set to `1.0.0-SNAPSHOT` (stays until platform completion)
+- Health endpoint now returns version `8.1.0`
+- Versioning strategy documented: Maven stays at `1.0.0-SNAPSHOT`, Git tags for releases
+
+### Fixed
+- Health endpoint was returning version `0.0.0` instead of current release version
+- CHANGELOG missing entries for v6.0.0, v7.0.0, v7.1.0
+- Future Roadmap updated to reflect completed modules
+
+---
+
 ## [8.0.0] — 2026-07-11
 
 ### Added
@@ -70,6 +94,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No visual dashboard for decision review
 - No integration with external architecture frameworks (TOGAF, Zachman)
 - YAML rule file must follow exact `RuleDefinition.RuleFile` structure
+
+---
+
+## [6.0.0] — 2026-07-11
+
+### Added
+- **Intelligent Architecture Modeling Engine (IAME)**
+- Architecture Builder converting decisions to typed elements (19 types) and relationships (15 types)
+- Consistency Engine with 6 validation checks (orphans, cycles, duplicates, invalid refs, broken refs, missing services)
+- Query Engine with in-memory graph queries (find by type, by name, transitive traversal)
+- Model Serializer with bidirectional JSON/YAML support
+- Architecture Graph with BFS pathfinding, DFS cycle detection, Kosaraju's SCC algorithm
+- Flyway migration V6 (architecture_models, architecture_elements, architecture_relationships)
+- REST APIs: 10 endpoints under `/api/projects/{id}/architecture-model`
+
+### Known Limitations
+- Graph algorithms operate on in-memory adjacency lists (not persistent)
+- Model serialization format version is 1.0.0
+
+---
+
+## [7.0.0] — 2026-07-11
+
+### Added
+- **Intelligent Technology Recommendation Engine (ITRE)**
+- Technology Knowledge Base with technology entries and ratings
+- Technology Rule Engine with configurable rules
+- Recommendation Engine with confidence scoring
+- Alternative Engine suggesting technology alternatives
+- Compatibility Engine for pairwise technology checking
+- Explanation Engine for recommendation rationale
+- History Tracker for recommendation versioning
+- Flyway migration V7 (technology_recommendations, recommendation_history, etc.)
+- REST APIs under `/api/projects/{id}/recommendations`
+
+### Known Limitations
+- Technology knowledge base is in-memory
+- No integration with external technology databases
+
+---
+
+## [7.1.0] — 2026-07-11
+
+### Added
+- **Architecture Refactoring Release**
+- Interface standardization for all 5 major engines (DecisionEngine, ReasoningEngine, ArchitectureModelBuilder, ConsistencyValidator, TechnologyRecommendationEngine)
+- Module-prefixed bean names to prevent Spring bean collisions
+- Configuration Properties classes (DecisionEngineProperties, TechnologyRecommendationProperties)
+- Common Metrics interface (ModuleMetrics) with AbstractModuleMetrics base class
+- Structured Logging utility (ModuleLogging) with MDC fields
+- Standardized Exception Hierarchy (ModuleException base class)
+
+### Changed
+- DecisionController now uses DecisionService (fixing layering violation)
+- All @Value field injection converted to constructor injection
+- All @SuppressWarnings removed
+
+### Fixed
+- Layering violation: DecisionController → DecisionService → DecisionEngine (was Controller → Engine directly)
 
 ---
 
@@ -187,9 +270,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Module | Status |
 |---------|--------|--------|
-| 6.0.0 | Intelligent Architecture Modeling Engine | Planned |
-| 7.0.0 | Technology Recommendation Engine | Planned |
+| 6.0.0 | Intelligent Architecture Modeling Engine | Completed |
+| 7.0.0 | Technology Recommendation Engine | Completed |
+| 7.1.0 | Architecture Refactoring | Completed |
 | 8.0.0 | Architecture Validation & Compliance Engine (AVCE) | Completed |
+| 8.1.0 | Platform Stabilization | Completed |
 | 9.0.0 | Architecture Quality Scoring Engine | Planned |
 | 10.0.0 | Interactive Architecture Studio | Planned |
 | 11.0.0 | Research Dashboard | Planned |

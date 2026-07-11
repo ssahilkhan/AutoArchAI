@@ -14,7 +14,7 @@ public class HealthController {
         return ResponseEntity.ok(Map.of(
                 "status", "UP",
                 "project", "AutoArchAI",
-                "version", "0.0.0"
+                "version", "8.1.0"
         ));
     }
 

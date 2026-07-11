@@ -13,7 +13,7 @@
 
     <groupId>com.autoarchai</groupId>
     <artifactId>autoarchai</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>AutoArchAI</name>
     <description>Intelligent Software Architecture Recommendation System using Hybrid AI and Rule-Based Reasoning</description>
