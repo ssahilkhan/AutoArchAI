@@ -26,7 +26,7 @@ class RuleEngineTest {
     @BeforeEach
     void setUp() {
         when(ruleRepository.findByEnabledTrueOrderByPriorityDesc()).thenReturn(List.of());
-        ruleEngine = new RuleEngine(ruleRepository);
+        ruleEngine = new RuleEngine(ruleRepository, new org.springframework.core.io.ClassPathResource("rules/engineering-rules.yml"));
     }
 
     @Test

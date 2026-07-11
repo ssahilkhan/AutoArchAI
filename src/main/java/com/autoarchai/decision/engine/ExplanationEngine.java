@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-@Service
+@Service("esadeExplanationEngine")
 public class ExplanationEngine {
 
     public DecisionExplanation explain(ArchitectureDecision decision, KnowledgeBase knowledgeBase) {

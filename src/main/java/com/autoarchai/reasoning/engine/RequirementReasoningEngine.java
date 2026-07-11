@@ -25,10 +25,10 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-@Component
+@Component("hrreReasoningEngine")
 @RequiredArgsConstructor
 @Slf4j
-public class RequirementReasoningEngine {
+public class RequirementReasoningEngine implements ReasoningEngine {
 
     private final PromptEngine promptEngine;
     private final ContextBuilder contextBuilder;

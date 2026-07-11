@@ -2,7 +2,7 @@ package com.autoarchai.decision.controller;
 
 import com.autoarchai.common.ApiResponse;
 import com.autoarchai.decision.dto.*;
-import com.autoarchai.decision.engine.DecisionEngine;
+import com.autoarchai.decision.service.DecisionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,14 +20,14 @@ import java.util.UUID;
 @Tag(name = "Architecture Decisions", description = "Enterprise Software Architecture Decision Engine (ESADE)")
 public class DecisionController {
 
-    private final DecisionEngine decisionEngine;
+    private final DecisionService decisionService;
 
     @PostMapping
     @Operation(summary = "Generate architecture decisions", description = "Evaluates requirements, rules, and AI observations to produce architecture decisions")
     public ResponseEntity<ApiResponse<List<ArchitectureDecisionDto>>> generateDecisions(
             @PathVariable UUID projectId,
             @Valid @RequestBody DecisionRequest request) {
-        List<ArchitectureDecisionDto> decisions = decisionEngine.generateDecisions(projectId, request);
+        List<ArchitectureDecisionDto> decisions = decisionService.generateDecisions(projectId, request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Architecture decisions generated successfully", decisions));
     }
@@ -36,7 +36,7 @@ public class DecisionController {
     @Operation(summary = "Get current architecture decisions", description = "Retrieves all active (non-superseded) decisions for a project")
     public ResponseEntity<ApiResponse<List<ArchitectureDecisionDto>>> getDecisions(
             @PathVariable UUID projectId) {
-        List<ArchitectureDecisionDto> decisions = decisionEngine.getDecisions(projectId);
+        List<ArchitectureDecisionDto> decisions = decisionService.getDecisions(projectId);
         return ResponseEntity.ok(ApiResponse.success(decisions));
     }
 
@@ -45,7 +45,7 @@ public class DecisionController {
     public ResponseEntity<ApiResponse<ArchitectureDecisionDto>> getDecision(
             @PathVariable UUID projectId,
             @PathVariable UUID decisionId) {
-        return decisionEngine.getDecisionById(decisionId)
+        return decisionService.getDecisionById(decisionId)
                 .map(d -> ResponseEntity.ok(ApiResponse.success(d)))
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -54,7 +54,7 @@ public class DecisionController {
     @Operation(summary = "Get decision history", description = "Retrieves the full version history of architecture decisions for a project")
     public ResponseEntity<ApiResponse<List<ArchitectureDecisionDto>>> getDecisionHistory(
             @PathVariable UUID projectId) {
-        List<ArchitectureDecisionDto> history = decisionEngine.getDecisions(projectId);
+        List<ArchitectureDecisionDto> history = decisionService.getDecisions(projectId);
         return ResponseEntity.ok(ApiResponse.success(history));
     }
 
@@ -62,7 +62,7 @@ public class DecisionController {
     @Operation(summary = "Compare decisions", description = "Compares the two most recent sets of decisions to show added, removed, and modified items")
     public ResponseEntity<ApiResponse<DecisionCompareResult>> compareDecisions(
             @PathVariable UUID projectId) {
-        DecisionCompareResult result = decisionEngine.compareDecisions(projectId);
+        DecisionCompareResult result = decisionService.compareDecisions(projectId);
         return ResponseEntity.ok(ApiResponse.success(result));
     }
 
@@ -71,7 +71,7 @@ public class DecisionController {
     public ResponseEntity<ApiResponse<DecisionExplanation>> explainDecision(
             @PathVariable UUID projectId,
             @PathVariable String decisionId) {
-        DecisionExplanation explanation = decisionEngine.explainDecision(decisionId, projectId);
+        DecisionExplanation explanation = decisionService.explainDecision(decisionId, projectId);
         return ResponseEntity.ok(ApiResponse.success(explanation));
     }
 }

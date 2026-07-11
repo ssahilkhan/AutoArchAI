@@ -1,5 +1,6 @@
 package com.autoarchai.decision.engine;
 
+import com.autoarchai.decision.config.DecisionEngineProperties;
 import com.autoarchai.decision.dto.DecisionRequest;
 import com.autoarchai.decision.knowledge.KnowledgeBase;
 import com.autoarchai.decision.repository.ArchitectureDecisionRepository;
@@ -29,7 +30,7 @@ class DecisionEngineTest {
     private DecisionHistoryRepository historyRepository;
 
     @InjectMocks
-    private DecisionEngine decisionEngine;
+    private DefaultDecisionEngine decisionEngine;
 
     private KnowledgeBase knowledgeBase;
 
@@ -37,9 +38,10 @@ class DecisionEngineTest {
     void setUp() {
         knowledgeBase = new KnowledgeBase();
         knowledgeBase.init();
-        var conflictResolver = new ConflictResolver();
+        var decisionProps = new DecisionEngineProperties();
+        var conflictResolver = new ConflictResolver(decisionProps);
         var explanationEngine = new ExplanationEngine();
-        var ruleEngine = new RuleEngine(null) {
+        var ruleEngine = new RuleEngine(null, new org.springframework.core.io.ClassPathResource("rules/engineering-rules.yml")) {
             @Override
             java.util.List<com.autoarchai.decision.dto.RuleDefinition> getAllActiveRules() {
                 return java.util.List.of();
@@ -51,6 +53,7 @@ class DecisionEngineTest {
         ReflectionTestUtils.setField(decisionEngine, "explanationEngine", explanationEngine);
         ReflectionTestUtils.setField(decisionEngine, "ruleEngine", ruleEngine);
         ReflectionTestUtils.setField(decisionEngine, "objectMapper", new ObjectMapper());
+        ReflectionTestUtils.setField(decisionEngine, "properties", new DecisionEngineProperties());
     }
 
     @Test

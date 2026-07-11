@@ -137,6 +137,18 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
     }
 
+    @ExceptionHandler(com.autoarchai.itre.exception.TechnologyRecommendationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTechnologyRecommendation(
+            com.autoarchai.itre.exception.TechnologyRecommendationException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(com.autoarchai.itre.exception.RecommendationNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleRecommendationNotFound(
+            com.autoarchai.itre.exception.RecommendationNotFoundException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneral(
             Exception ex, HttpServletRequest request) {

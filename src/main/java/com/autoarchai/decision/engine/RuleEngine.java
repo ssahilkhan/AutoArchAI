@@ -18,18 +18,20 @@ import org.springframework.stereotype.Service;
 import java.io.InputStream;
 import java.util.*;
 
-@Service
-@RequiredArgsConstructor
+@Service("esadeDecisionRuleEngine")
 @Slf4j
 public class RuleEngine {
 
     private final EngineeringRuleRepository ruleRepository;
+    private final Resource rulesFile;
     private final ObjectMapper yamlMapper = new ObjectMapper(new YAMLFactory());
-
-    @Value("${app.rules.file:classpath:rules/engineering-rules.yml}")
-    private Resource rulesFile;
-
     private final List<RuleDefinition> loadedRules = new ArrayList<>();
+
+    public RuleEngine(EngineeringRuleRepository ruleRepository,
+                      @Value("${app.rules.file:classpath:rules/engineering-rules.yml}") Resource rulesFile) {
+        this.ruleRepository = ruleRepository;
+        this.rulesFile = rulesFile;
+    }
 
     @PostConstruct
     void init() {

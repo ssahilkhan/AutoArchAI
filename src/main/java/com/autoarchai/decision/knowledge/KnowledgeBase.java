@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Service
+@Service("esadeKnowledgeBase")
 @Slf4j
 public class KnowledgeBase {
 

@@ -1,5 +1,6 @@
 package com.autoarchai.decision.engine;
 
+import com.autoarchai.decision.config.DecisionEngineProperties;
 import com.autoarchai.decision.entity.DecisionPriority;
 import org.junit.jupiter.api.Test;
 
@@ -7,7 +8,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ConflictResolverTest {
 
-    private final ConflictResolver resolver = new ConflictResolver();
+    private final DecisionEngineProperties properties = new DecisionEngineProperties();
+    private final ConflictResolver resolver = new ConflictResolver(properties);
 
     @Test
     void shouldAcceptRuleWhenNoAiInput() {

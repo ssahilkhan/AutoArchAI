@@ -12,6 +12,6 @@ public class CacheConfig {
 
     @Bean
     public CacheManager cacheManager() {
-        return new ConcurrentMapCacheManager("ruleEvaluations");
+        return new ConcurrentMapCacheManager("ruleEvaluations", "architectureModels", "technologyRuleEvaluations", "technologyRecommendations");
     }
 }

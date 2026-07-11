@@ -2,7 +2,6 @@ package com.autoarchai.reasoning.provider;
 
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -12,18 +11,18 @@ import org.springframework.web.client.RestTemplate;
 @Slf4j
 public class OpenAIProvider implements AIProvider {
 
-    @Value("${app.ai.openai.api-key:}")
-    private String apiKey;
-
-    @Value("${app.ai.openai.model:gpt-4}")
-    private String model;
-
-    @Value("${app.ai.openai.endpoint:https://api.openai.com/v1/chat/completions}")
-    private String endpoint;
-
+    private final String apiKey;
+    private final String model;
+    private final String endpoint;
     private final RestTemplate restTemplate;
 
-    public OpenAIProvider() {
+    public OpenAIProvider(
+            @org.springframework.beans.factory.annotation.Value("${app.ai.openai.api-key:}") String apiKey,
+            @org.springframework.beans.factory.annotation.Value("${app.ai.openai.model:gpt-4}") String model,
+            @org.springframework.beans.factory.annotation.Value("${app.ai.openai.endpoint:https://api.openai.com/v1/chat/completions}") String endpoint) {
+        this.apiKey = apiKey;
+        this.model = model;
+        this.endpoint = endpoint;
         this.restTemplate = new RestTemplate();
     }
 
@@ -77,5 +76,4 @@ public class OpenAIProvider implements AIProvider {
     private record OpenAIResponse(java.util.List<Choice> choices) {}
     private record Choice(Message message) {}
     private record Message(String content) {}
-
 }

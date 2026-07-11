@@ -2,7 +2,6 @@ package com.autoarchai.reasoning.provider;
 
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -12,15 +11,15 @@ import org.springframework.web.client.RestTemplate;
 @Slf4j
 public class OllamaProvider implements AIProvider {
 
-    @Value("${app.ai.ollama.endpoint:http://localhost:11434/api/generate}")
-    private String endpoint;
-
-    @Value("${app.ai.ollama.model:llama3}")
-    private String model;
-
+    private final String endpoint;
+    private final String model;
     private final RestTemplate restTemplate;
 
-    public OllamaProvider() {
+    public OllamaProvider(
+            @org.springframework.beans.factory.annotation.Value("${app.ai.ollama.endpoint:http://localhost:11434/api/generate}") String endpoint,
+            @org.springframework.beans.factory.annotation.Value("${app.ai.ollama.model:llama3}") String model) {
+        this.endpoint = endpoint;
+        this.model = model;
         this.restTemplate = new RestTemplate();
     }
 
@@ -71,5 +70,4 @@ public class OllamaProvider implements AIProvider {
 
     private record OllamaRequest(String model, String prompt) {}
     private record OllamaResponse(String response) {}
-
 }

@@ -1,19 +1,23 @@
 package com.autoarchai.decision.engine;
 
+import com.autoarchai.decision.config.DecisionEngineProperties;
 import com.autoarchai.decision.dto.ConflictResolutionResult;
 import com.autoarchai.decision.entity.DecisionPriority;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service("esadeConflictResolver")
+@RequiredArgsConstructor
 @Slf4j
 public class ConflictResolver {
 
-    private static final double ENGINEERING_RULE_WEIGHT = 0.7;
-    private static final double AI_WEIGHT = 0.3;
+    private final DecisionEngineProperties properties;
 
     public ConflictResolutionResult resolve(String ruleRecommendation, String aiRecommendation,
                                              DecisionPriority priority) {
+        var cw = properties.getConflictWeights();
+
         if (aiRecommendation == null || aiRecommendation.isBlank()) {
             return ConflictResolutionResult.builder()
                     .decisionId("conflict-" + ruleRecommendation)
@@ -52,6 +56,7 @@ public class ConflictResolver {
     }
 
     private String buildConflictReason(String ruleRec, String aiRec, DecisionPriority priority) {
+        var cw = properties.getConflictWeights();
         return String.format(
                 "Conflict resolved: Engineering rule recommends '%s' (weight=%.0f%%), " +
                 "AI recommends '%s' (weight=%.0f%%). " +
@@ -59,21 +64,22 @@ public class ConflictResolver {
                 "(2) Priority level is %s, " +
                 "(3) Engineering rules are deterministic and verified. " +
                 "AI recommendation recorded for reference.",
-                ruleRec, ENGINEERING_RULE_WEIGHT * 100,
-                aiRec, AI_WEIGHT * 100,
+                ruleRec, cw.getEngineeringRuleWeight() * 100,
+                aiRec, cw.getAiWeight() * 100,
                 priority);
     }
 
     private double calculateFinalConfidence(DecisionPriority priority, boolean conflict) {
+        var cw = properties.getConflictWeights();
         double baseConfidence = switch (priority) {
-            case CRITICAL -> 0.95;
-            case HIGH -> 0.85;
-            case MEDIUM -> 0.70;
-            case LOW -> 0.55;
+            case CRITICAL -> cw.getCriticalBase();
+            case HIGH -> cw.getHighBase();
+            case MEDIUM -> cw.getMediumBase();
+            case LOW -> cw.getLowBase();
         };
 
         if (conflict) {
-            baseConfidence *= 0.85;
+            baseConfidence *= cw.getConflictReduction();
         }
 
         return Math.round(baseConfidence * 100.0) / 100.0;
