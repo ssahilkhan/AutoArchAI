@@ -88,4 +88,20 @@ public class ValidationController {
         String content = validationService.exportReport(report.id(), format);
         return ResponseEntity.ok(ApiResponse.success(content));
     }
+
+    @GetMapping("/api/projects/{projectId}/validation/runs")
+    @Operation(summary = "Get validation run history", description = "Retrieves all validation runs for a project")
+    public ResponseEntity<ApiResponse<List<ValidationRunDto>>> getRunHistory(
+            @PathVariable UUID projectId) {
+        List<ValidationRunDto> runs = validationService.getRunHistory(projectId);
+        return ResponseEntity.ok(ApiResponse.success(runs));
+    }
+
+    @GetMapping("/api/projects/{projectId}/validation/runs/latest")
+    @Operation(summary = "Get latest validation run", description = "Retrieves the most recent validation run for a project")
+    public ResponseEntity<ApiResponse<ValidationRunDto>> getLatestRun(
+            @PathVariable UUID projectId) {
+        ValidationRunDto run = validationService.getLatestRun(projectId);
+        return ResponseEntity.ok(ApiResponse.success(run));
+    }
 }

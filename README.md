@@ -6,6 +6,30 @@
 
 AutoArchAI is a research-grade system that recommends software architectures by combining AI-driven analysis with rule-based reasoning. It analyzes project requirements, constraints, and patterns to suggest optimal architectural decisions.
 
+### Current Platform Pipeline
+
+```
+SRS (Document Upload)
+ │
+ ▼
+RIM (Requirement Intelligence Module) v3.0
+ │
+ ▼
+HRRE (Hybrid Requirement Reasoning Engine) v4.0
+ │
+ ▼
+ESADE (Enterprise Software Architecture Decision Engine) v5.0
+ │
+ ▼
+IAME (Intelligent Architecture Modeling Engine) v6.0
+ │
+ ▼
+ITRE (Intelligent Technology Recommendation Engine) v7.0
+ │
+ ▼
+AVCE (Architecture Validation & Compliance Engine) v8.0.0
+```
+
 ### Requirement Intelligence Module (RIM) v3.0
 
 RIM is a deterministic, AI-free module that extracts, classifies, and analyzes software requirements from uploaded documents (PDF, DOCX, TXT).
@@ -53,6 +77,52 @@ RIM is a deterministic, AI-free module that extracts, classifies, and analyzes s
 | GET | `/api/documents/{documentId}/keywords` | Extracted weighted keywords |
 | POST | `/api/documents/{documentId}/parse` | Trigger parsing (repeatable) |
 | DELETE | `/api/documents/{documentId}/requirements` | Clear parsed data |
+
+### Architecture Validation & Compliance Engine (AVCE) v8.0.0
+
+AVCE validates architecture models against engineering principles, detects design smells, assesses risks, analyzes requirement coverage, and verifies technology compatibility.
+
+#### Capabilities
+
+- **Compliance Engine** - Evaluates 10 engineering principles (SOLID, DRY, KISS, SOC, Clean Architecture)
+- **Smell Detector** - Detects 12 architecture smell types (God Component, Circular Dependency, High Coupling, etc.)
+- **Risk Assessor** - Assesses 8 risk categories (Performance, Scalability, Security, Availability, etc.)
+- **Coverage Analyzer** - Traces requirement coverage across decisions, elements, and technologies
+- **Technology Validator** - Pairwise compatibility checking for technology stacks
+- **End-to-End Traceability** - Links findings to requirements, decisions, elements, and recommendations
+- **Validation Runs** - Full lifecycle tracking of validation executions
+- **Rule Categories** - Classification of findings by domain concern (Architecture, Security, Performance, etc.)
+
+#### Compliance Rules (11 rules)
+
+| Rule | Principle | Category | Severity |
+|------|-----------|----------|----------|
+| SRP-001 | Single Responsibility | ARCHITECTURE | HIGH |
+| OCP-001 | Open/Closed (Abstractions) | ARCHITECTURE | MEDIUM |
+| OCP-002 | Open/Closed (Modification) | ARCHITECTURE | MEDIUM |
+| DIP-001 | Dependency Inversion | ARCHITECTURE | HIGH |
+| ISP-001 | Interface Segregation | ARCHITECTURE | MEDIUM |
+| LSP-001 | Liskov Substitution | ARCHITECTURE | HIGH |
+| DRY-001 | DRY (Duplicate Names) | MAINTAINABILITY | MEDIUM |
+| KISS-001 | KISS (Excessive Deps) | MAINTAINABILITY | MEDIUM |
+| SOC-001 | Separation of Concerns | ARCHITECTURE | MEDIUM |
+| CA-001 | Clean Architecture Layers | ARCHITECTURE | HIGH |
+| SOLID-001 | SOLID Overall Score | COMPLIANCE | HIGH |
+
+#### API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/projects/{id}/validate` | Run full validation |
+| GET | `/api/projects/{id}/validation` | Get latest report |
+| GET | `/api/projects/{id}/validation/report` | Report history |
+| GET | `/api/projects/{id}/validation/risks` | Risk assessments |
+| GET | `/api/projects/{id}/validation/compliance` | Compliance scores |
+| GET | `/api/projects/{id}/validation/smells` | Architecture smells |
+| GET | `/api/projects/{id}/validation/coverage` | Requirement coverage |
+| GET | `/api/projects/{id}/validation/export` | Export report (JSON/YAML/Markdown/HTML) |
+| GET | `/api/projects/{id}/validation/runs` | Validation run history |
+| GET | `/api/projects/{id}/validation/runs/latest` | Latest validation run |
 
 ## Technology Stack
 
@@ -166,7 +236,7 @@ Response:
 {
   "status": "UP",
   "project": "AutoArchAI",
-  "version": "5.0.0"
+  "version": "8.0.0"
 }
 ```
 

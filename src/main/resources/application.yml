@@ -104,6 +104,13 @@ app:
       max-elements-analyzed: 500
       cache-enabled: true
       cache-ttl-ms: 300000
+    compliance-thresholds:
+      srp-type-dominance-percentage: 40.0
+      kiss-max-outgoing-dependencies: 7
+      soc-max-connected-types: 5
+      isp-max-incoming-without-interface: 2
+      god-component-dependency-percentage: 50.0
+      min-clean-architecture-layers: 4
 
 logging:
   level:

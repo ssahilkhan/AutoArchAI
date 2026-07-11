@@ -61,6 +61,22 @@ public class ValidationFinding {
     @Column(name = "relationship_id")
     private UUID relationshipId;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "rule_category")
+    private RuleCategory ruleCategory;
+
+    @Column(name = "requirement_ids", columnDefinition = "TEXT")
+    private String requirementIds;
+
+    @Column(name = "decision_ids", columnDefinition = "TEXT")
+    private String decisionIds;
+
+    @Column(name = "element_ids", columnDefinition = "TEXT")
+    private String elementIds;
+
+    @Column(name = "technology_recommendation_ids", columnDefinition = "TEXT")
+    private String technologyRecommendationIds;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

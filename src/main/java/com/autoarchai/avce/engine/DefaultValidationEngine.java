@@ -21,9 +21,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Component("avceValidationEngine")
 @RequiredArgsConstructor
@@ -47,6 +46,7 @@ public class DefaultValidationEngine implements ValidationEngine {
     private final RiskAssessmentRepository riskRepository;
     private final RequirementCoverageRepository coverageRepository;
     private final TechnologyCompatibilityRepository compatibilityRepository;
+    private final ValidationRunRepository validationRunRepository;
     private final AvceMetrics avceMetrics;
     private final ObjectMapper objectMapper;
 
@@ -55,21 +55,96 @@ public class DefaultValidationEngine implements ValidationEngine {
         long startTime = System.currentTimeMillis();
         log.info("Starting validation for project={}, model={}", projectId, modelId);
 
+        ValidationRun validationRun = validationRunRepository.save(ValidationRun.builder()
+                .projectId(projectId)
+                .modelId(modelId)
+                .validationEngineVersion("8.0.0")
+                .status(ValidationRunStatus.RUNNING)
+                .build());
+
         try {
             ArchitectureModel model = modelRepository.findById(modelId)
                     .orElseThrow(() -> new ValidationEngineException("AVCE", "Architecture model not found: " + modelId));
 
             List<ArchitectureElement> elements = elementRepository.findByModelId(modelId);
             List<ArchitectureRelationship> relationships = relationshipRepository.findByModelId(modelId);
+            List<ArchitectureDecision> decisions = decisionRepository.findByProjectIdOrderByCreatedAtDesc(projectId);
+            List<TechnologyRecommendation> recommendations = recommendationRepository.findByProjectIdOrderByCreatedAtDesc(projectId);
 
             if (elements.isEmpty()) {
                 log.warn("No elements found for model {}", modelId);
             }
 
-            return validateModel(model, elements, relationships);
+            ValidationReportDto report = validateModel(model, elements, relationships);
+
+            long elapsed = System.currentTimeMillis() - startTime;
+
+            ValidationReportDto enrichedReport = ValidationReportDto.builder()
+                    .id(report.id())
+                    .validationRunId(validationRun.getId())
+                    .projectId(report.projectId())
+                    .modelId(report.modelId())
+                    .validationEngineVersion(report.validationEngineVersion())
+                    .architectureVersion(report.architectureVersion())
+                    .recommendationVersion(report.recommendationVersion())
+                    .createdAt(report.createdAt())
+                    .totalFindings(report.totalFindings())
+                    .criticalCount(report.criticalCount())
+                    .highCount(report.highCount())
+                    .mediumCount(report.mediumCount())
+                    .lowCount(report.lowCount())
+                    .infoCount(report.infoCount())
+                    .overallComplianceScore(report.overallComplianceScore())
+                    .riskScore(report.riskScore())
+                    .coverageScore(report.coverageScore())
+                    .isValid(report.isValid())
+                    .executionTimeMs(elapsed)
+                    .totalRulesEvaluated(report.totalRulesEvaluated())
+                    .totalRulesPassed(report.totalRulesPassed())
+                    .totalRulesFailed(report.totalRulesFailed())
+                    .smellCount(report.smellCount())
+                    .technologyCheckCount(report.technologyCheckCount())
+                    .findings(report.findings())
+                    .complianceScores(report.complianceScores())
+                    .smells(report.smells())
+                    .risks(report.risks())
+                    .coverage(report.coverage())
+                    .technologyChecks(report.technologyChecks())
+                    .build();
+
+            validationRun.setExecutionTimeMs(elapsed);
+            validationRun.setFindingCount(report.totalFindings());
+            validationRun.setTotalRulesEvaluated(report.totalRulesEvaluated());
+            validationRun.setReportId(report.id());
+            validationRun.setStatus(ValidationRunStatus.COMPLETED);
+
+            long totalExecTime = report.complianceScores().stream()
+                    .filter(s -> s.metrics() != null)
+                    .mapToLong(s -> s.metrics().totalExecutionTimeMs())
+                    .sum();
+            long principleCount = report.complianceScores().stream()
+                    .filter(s -> s.metrics() != null)
+                    .count();
+            validationRun.setAvgRuleEvalTimeMs(principleCount > 0 ? (double) totalExecTime / principleCount : 0.0);
+            validationRun.setMaxRuleEvalTimeMs(report.complianceScores().stream()
+                    .filter(s -> s.metrics() != null)
+                    .mapToLong(s -> s.metrics().totalExecutionTimeMs())
+                    .max().orElse(0L));
+
+            validationRunRepository.save(validationRun);
+
+            return enrichedReport;
         } catch (ValidationEngineException e) {
+            validationRun.setStatus(ValidationRunStatus.FAILED);
+            validationRun.setErrorMessage(e.getMessage());
+            validationRun.setExecutionTimeMs(System.currentTimeMillis() - startTime);
+            validationRunRepository.save(validationRun);
             throw e;
         } catch (Exception e) {
+            validationRun.setStatus(ValidationRunStatus.FAILED);
+            validationRun.setErrorMessage(e.getMessage());
+            validationRun.setExecutionTimeMs(System.currentTimeMillis() - startTime);
+            validationRunRepository.save(validationRun);
             avceMetrics.recordFailure();
             throw new ValidationEngineException("AVCE", "Validation failed: " + e.getMessage(), e);
         } finally {
@@ -82,26 +157,53 @@ public class DefaultValidationEngine implements ValidationEngine {
     @Override
     public ValidationReportDto validateModel(ArchitectureModel model, List<ArchitectureElement> elements, List<ArchitectureRelationship> relationships) {
         UUID reportId = UUID.randomUUID();
+        UUID projectId = model.getProjectId();
+
+        List<ArchitectureDecision> decisions = decisionRepository.findByProjectIdOrderByCreatedAtDesc(projectId);
+        List<TechnologyRecommendation> recommendations = recommendationRepository.findByProjectIdOrderByCreatedAtDesc(projectId);
+
+        Map<UUID, ArchitectureElement> elementMap = new HashMap<>();
+        for (ArchitectureElement element : elements) {
+            elementMap.put(element.getId(), element);
+        }
 
         List<ValidationFindingDto> findings = new ArrayList<>();
         findings.addAll(detectFindingSmells(elements, relationships));
         findings.addAll(detectRuleBasedFindings(elements, relationships));
 
         List<ComplianceScoreDto> complianceScores = complianceEngine.evaluateCompliance(elements, relationships);
+        for (ComplianceScoreDto score : complianceScores) {
+            if (score.findings() != null) {
+                for (ComplianceFindingDto cf : score.findings()) {
+                    findings.add(convertComplianceFinding(cf, elementMap, decisions, recommendations, projectId));
+                }
+            }
+        }
+
         List<ArchitectureSmellDto> smells = smellDetector.detectSmells(elements, relationships);
         List<RiskAssessmentDto> risks = riskAssessor.assessRisks(elements, relationships);
 
-            List<TechnologyRecommendation> recommendations = recommendationRepository.findByProjectIdOrderByCreatedAtDesc(model.getProjectId());
-        List<TechnologyCompatibilityDto> techChecks = technologyValidator.validateTechnologies(recommendations);
-
-            List<ArchitectureDecision> decisions = decisionRepository.findByProjectIdOrderByCreatedAtDesc(model.getProjectId());
         List<String> requirementIds = extractRequirementIds(elements, decisions);
         List<RequirementCoverageDto> coverage = coverageAnalyzer.analyzeCoverage(
                 elements, relationships, decisions, recommendations, requirementIds);
 
+        List<String> technologyNames = recommendations.stream()
+                .map(TechnologyRecommendation::getTechnologyName)
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toList());
+
+        for (ValidationFindingDto finding : findings) {
+            if (finding.requirementIds() == null || finding.requirementIds().isEmpty()) {
+                List<String> enrichedReqIds = enrichRequirementIds(finding, elements, elementMap);
+                findings.set(findings.indexOf(finding), enrichFinding(finding, enrichedReqIds, List.of(), technologyNames));
+            }
+        }
+
         int criticalCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.CRITICAL).count();
-        int errorCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.ERROR).count();
-        int warningCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.WARNING).count();
+        int highCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.HIGH).count();
+        int mediumCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.MEDIUM).count();
+        int lowCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.LOW).count();
         int infoCount = (int) findings.stream().filter(f -> f.severity() == FindingSeverity.INFO).count();
 
         double overallCompliance = complianceScores.stream()
@@ -115,22 +217,41 @@ public class DefaultValidationEngine implements ValidationEngine {
         long coveredCount = coverage.stream().filter(RequirementCoverageDto::isCovered).count();
         double coverageScore = coverage.isEmpty() ? 100.0 : (coveredCount * 100.0 / coverage.size());
 
-        boolean isValid = criticalCount == 0 && errorCount == 0;
+        boolean isValid = criticalCount == 0 && highCount == 0;
+
+        int totalRulesEvaluated = complianceScores.stream()
+                .mapToInt(s -> s.totalRules() != null ? s.totalRules() : 0).sum();
+        int totalRulesPassed = complianceScores.stream()
+                .mapToInt(s -> s.passedRules() != null ? s.passedRules() : 0).sum();
+        int totalRulesFailed = complianceScores.stream()
+                .mapToInt(s -> s.failedRules() != null ? s.failedRules() : 0).sum();
+
+        List<TechnologyCompatibilityDto> techChecks = technologyValidator.validateTechnologies(recommendations);
 
         ValidationReportDto report = ValidationReportDto.builder()
                 .id(reportId)
+                .validationRunId(null)
                 .projectId(model.getProjectId())
                 .modelId(model.getId())
+                .validationEngineVersion("8.0.0")
+                .architectureVersion(model.getVersion() != null ? String.valueOf(model.getVersion()) : "1.0.0")
+                .recommendationVersion(recommendations.isEmpty() ? null : "1.0.0")
                 .totalFindings(findings.size())
                 .criticalCount(criticalCount)
-                .errorCount(errorCount)
-                .warningCount(warningCount)
+                .highCount(highCount)
+                .mediumCount(mediumCount)
+                .lowCount(lowCount)
                 .infoCount(infoCount)
                 .overallComplianceScore(Math.round(overallCompliance * 100.0) / 100.0)
                 .riskScore(Math.round(avgRisk * 100.0) / 100.0)
                 .coverageScore(Math.round(coverageScore * 100.0) / 100.0)
                 .isValid(isValid)
                 .executionTimeMs(0L)
+                .totalRulesEvaluated(totalRulesEvaluated)
+                .totalRulesPassed(totalRulesPassed)
+                .totalRulesFailed(totalRulesFailed)
+                .smellCount(smells.size())
+                .technologyCheckCount(techChecks.size())
                 .findings(findings)
                 .complianceScores(complianceScores)
                 .smells(smells)
@@ -142,6 +263,105 @@ public class DefaultValidationEngine implements ValidationEngine {
         persistReport(report, model);
 
         return report;
+    }
+
+    private ValidationFindingDto convertComplianceFinding(ComplianceFindingDto cf,
+                                                           Map<UUID, ArchitectureElement> elementMap,
+                                                           List<ArchitectureDecision> decisions,
+                                                           List<TechnologyRecommendation> recommendations,
+                                                           UUID projectId) {
+        List<UUID> elementIds = cf.affectedComponents() != null
+                ? cf.affectedComponents().stream()
+                    .map(name -> elementMap.values().stream()
+                            .filter(e -> e.getName().equals(name))
+                            .map(ArchitectureElement::getId)
+                            .findFirst().orElse(null))
+                    .filter(Objects::nonNull)
+                    .collect(Collectors.toList())
+                : List.of();
+
+        List<String> decisionIds = decisions.stream()
+                .map(ArchitectureDecision::getId)
+                .map(String::valueOf)
+                .collect(Collectors.toList());
+
+        List<String> techRecIds = recommendations.stream()
+                .map(TechnologyRecommendation::getTechnologyName)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
+        return ValidationFindingDto.builder()
+                .findingId("FIND-" + UUID.randomUUID().toString().substring(0, 8))
+                .severity(cf.severity())
+                .category(ValidationCategory.COMPLIANCE_VIOLATION)
+                .ruleCategory(cf.ruleCategory())
+                .ruleId(cf.ruleId())
+                .description(cf.evidence())
+                .affectedComponents(cf.affectedComponents())
+                .evidence(cf.evidence())
+                .recommendedFix(cf.recommendation())
+                .confidence(cf.confidence())
+                .elementIds(elementIds)
+                .requirementIds(cf.requirementIds())
+                .decisionIds(cf.decisionIds())
+                .technologyRecommendationIds(cf.technologyRecommendationIds())
+                .build();
+    }
+
+    private List<String> enrichRequirementIds(ValidationFindingDto finding,
+                                               List<ArchitectureElement> elements,
+                                               Map<UUID, ArchitectureElement> elementMap) {
+        Set<String> reqIds = new TreeSet<>();
+
+        if (finding.elementId() != null) {
+            ArchitectureElement element = elementMap.get(finding.elementId());
+            if (element != null && element.getSourceRequirementId() != null && !element.getSourceRequirementId().isBlank()) {
+                for (String id : element.getSourceRequirementId().split(",")) {
+                    String trimmed = id.trim();
+                    if (!trimmed.isEmpty()) reqIds.add(trimmed);
+                }
+            }
+        }
+
+        if (finding.affectedComponents() != null) {
+            for (String name : finding.affectedComponents()) {
+                elements.stream()
+                        .filter(e -> e.getName().equals(name))
+                        .filter(e -> e.getSourceRequirementId() != null)
+                        .forEach(e -> {
+                            for (String id : e.getSourceRequirementId().split(",")) {
+                                String trimmed = id.trim();
+                                if (!trimmed.isEmpty()) reqIds.add(trimmed);
+                            }
+                        });
+            }
+        }
+
+        return new ArrayList<>(reqIds);
+    }
+
+    private ValidationFindingDto enrichFinding(ValidationFindingDto finding,
+                                                List<String> requirementIds,
+                                                List<String> decisionIds,
+                                                List<String> technologyRecommendationIds) {
+        return ValidationFindingDto.builder()
+                .findingId(finding.findingId())
+                .severity(finding.severity())
+                .category(finding.category())
+                .ruleCategory(finding.ruleCategory())
+                .ruleId(finding.ruleId())
+                .description(finding.description())
+                .affectedComponents(finding.affectedComponents())
+                .evidence(finding.evidence())
+                .recommendedFix(finding.recommendedFix())
+                .confidence(finding.confidence())
+                .elementId(finding.elementId())
+                .relationshipId(finding.relationshipId())
+                .requirementIds(requirementIds)
+                .decisionIds(decisionIds.isEmpty() ? finding.decisionIds() : decisionIds)
+                .elementIds(finding.elementIds())
+                .technologyRecommendationIds(technologyRecommendationIds.isEmpty() ? finding.technologyRecommendationIds() : technologyRecommendationIds)
+                .build();
     }
 
     private List<ValidationFindingDto> detectFindingSmells(List<ArchitectureElement> elements, List<ArchitectureRelationship> relationships) {
@@ -157,7 +377,7 @@ public class DefaultValidationEngine implements ValidationEngine {
             if (outgoingDeps > 7) {
                 findings.add(ValidationFindingDto.builder()
                         .findingId("FIND-" + UUID.randomUUID().toString().substring(0, 8))
-                        .severity(FindingSeverity.WARNING)
+                        .severity(FindingSeverity.MEDIUM)
                         .category(ValidationCategory.ARCHITECTURE_SMELL)
                         .ruleId("VAL-012")
                         .description("High coupling detected in component: " + element.getName())
@@ -197,7 +417,7 @@ public class DefaultValidationEngine implements ValidationEngine {
             if (accessesRepo) {
                 findings.add(ValidationFindingDto.builder()
                         .findingId("FIND-" + UUID.randomUUID().toString().substring(0, 8))
-                        .severity(FindingSeverity.ERROR)
+                        .severity(FindingSeverity.HIGH)
                         .category(ValidationCategory.CLEAN_ARCHITECTURE)
                         .ruleId("VAL-003")
                         .description("Controller directly accesses repository: " + controller.getName())
@@ -305,10 +525,15 @@ public class DefaultValidationEngine implements ValidationEngine {
                     .id(report.id())
                     .projectId(report.projectId())
                     .modelId(report.modelId())
+                    .validationRunId(report.validationRunId())
+                    .validationEngineVersion(report.validationEngineVersion() != null ? report.validationEngineVersion() : "8.0.0")
+                    .architectureVersion(report.architectureVersion())
+                    .recommendationVersion(report.recommendationVersion())
                     .totalFindings(report.totalFindings())
                     .criticalCount(report.criticalCount())
-                    .errorCount(report.errorCount())
-                    .warningCount(report.warningCount())
+                    .highCount(report.highCount())
+                    .mediumCount(report.mediumCount())
+                    .lowCount(report.lowCount())
                     .infoCount(report.infoCount())
                     .overallComplianceScore(report.overallComplianceScore())
                     .riskScore(report.riskScore())
@@ -325,6 +550,7 @@ public class DefaultValidationEngine implements ValidationEngine {
                         .findingId(finding.findingId())
                         .severity(finding.severity())
                         .category(finding.category())
+                        .ruleCategory(finding.ruleCategory())
                         .ruleId(finding.ruleId())
                         .description(finding.description())
                         .affectedComponents(finding.affectedComponents() != null ? String.join(",", finding.affectedComponents()) : null)
@@ -333,6 +559,10 @@ public class DefaultValidationEngine implements ValidationEngine {
                         .confidence(finding.confidence())
                         .elementId(finding.elementId())
                         .relationshipId(finding.relationshipId())
+                        .requirementIds(finding.requirementIds() != null ? String.join(",", finding.requirementIds()) : null)
+                        .decisionIds(finding.decisionIds() != null ? String.join(",", finding.decisionIds()) : null)
+                        .elementIds(finding.elementIds() != null ? finding.elementIds().stream().map(UUID::toString).collect(Collectors.joining(",")) : null)
+                        .technologyRecommendationIds(finding.technologyRecommendationIds() != null ? String.join(",", finding.technologyRecommendationIds()) : null)
                         .build());
             }
 

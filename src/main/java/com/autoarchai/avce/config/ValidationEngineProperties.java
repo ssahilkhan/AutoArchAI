@@ -12,6 +12,7 @@ public class ValidationEngineProperties {
     private SmellThresholds smellThresholds = new SmellThresholds();
     private RiskWeights riskWeights = new RiskWeights();
     private ValidationLimits validationLimits = new ValidationLimits();
+    private ComplianceThresholds complianceThresholds = new ComplianceThresholds();
 
     @Data
     public static class SmellThresholds {
@@ -40,5 +41,15 @@ public class ValidationEngineProperties {
         private int maxElementsAnalyzed = 500;
         private boolean cacheEnabled = true;
         private long cacheTtlMs = 300000;
+    }
+
+    @Data
+    public static class ComplianceThresholds {
+        private double srpTypeDominancePercentage = 40.0;
+        private int kissMaxOutgoingDependencies = 7;
+        private int socMaxConnectedTypes = 5;
+        private int ispMaxIncomingWithoutInterface = 2;
+        private double godComponentDependencyPercentage = 50.0;
+        private int minCleanArchitectureLayers = 4;
     }
 }

@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [8.0.0] — 2026-07-11
+
+### Added
+- **Architecture Validation & Compliance Engine (AVCE)**
+- Compliance Engine evaluating 10 engineering principles with 11 rules
+- SOLID principles: SRP, OCP, DIP, ISP, LSP
+- Additional principles: DRY, KISS, Separation of Concerns, Clean Architecture, SOLID aggregate
+- Architecture Smell Detector with 12 smell types
+- Risk Assessor with 8 risk categories and configurable weights
+- Requirement Coverage Analyzer tracing requirements across decisions, elements, and technologies
+- Technology Compatibility Validator with pairwise checking
+- End-to-end traceability linking findings to requirements, decisions, elements, and recommendations
+- Rule Categories for classification (ARCHITECTURE, SECURITY, PERFORMANCE, MAINTAINABILITY, etc.)
+- Validation Runs tracking full lifecycle of validation executions
+- Performance metrics: execution time, rule evaluation timing, finding counts
+- Validation Summary with aggregated compliance metrics
+- Configurable thresholds for all compliance rules, smell detection, and risk weights
+- Export formats: JSON, YAML, Markdown, HTML
+- Flyway migration V8 (validation_runs, validation_reports, validation_findings, compliance_scores, architecture_smells, risk_assessments, requirement_coverage, technology_compatibility)
+- REST APIs: 10 endpoints under `/api/projects/{id}/validation`
+- 41 unit tests across 6 test classes
+
+### Changed
+- Finding severity levels: INFO, LOW, MEDIUM, HIGH, CRITICAL (replacing ERROR, WARNING)
+- OpenAPI version bumped to 8.0.0
+- All compliance thresholds configurable via `app.avce.compliance-thresholds`
+- All smell thresholds configurable via `app.avce.smell-thresholds`
+- Risk weights configurable via `app.avce.risk-weights`
+
+### Configuration
+- See `docs/research/version-8/configuration-reference.md` for all configurable properties
+
+---
+
 ## [5.0.0] — 2026-07-11
 
 ### Added
@@ -155,7 +189,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 |---------|--------|--------|
 | 6.0.0 | Intelligent Architecture Modeling Engine | Planned |
 | 7.0.0 | Technology Recommendation Engine | Planned |
-| 8.0.0 | Architecture Validation Engine | Planned |
+| 8.0.0 | Architecture Validation & Compliance Engine (AVCE) | Completed |
 | 9.0.0 | Architecture Quality Scoring Engine | Planned |
 | 10.0.0 | Interactive Architecture Studio | Planned |
 | 11.0.0 | Research Dashboard | Planned |

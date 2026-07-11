@@ -28,6 +28,19 @@ public class ValidationReport {
     @Column(name = "model_id", nullable = false)
     private UUID modelId;
 
+    @Column(name = "validation_run_id")
+    private UUID validationRunId;
+
+    @Column(name = "validation_engine_version", nullable = false)
+    @Builder.Default
+    private String validationEngineVersion = "8.0.0";
+
+    @Column(name = "architecture_version")
+    private String architectureVersion;
+
+    @Column(name = "recommendation_version")
+    private String recommendationVersion;
+
     @Column(name = "total_findings", nullable = false)
     @Builder.Default
     private Integer totalFindings = 0;
@@ -36,13 +49,17 @@ public class ValidationReport {
     @Builder.Default
     private Integer criticalCount = 0;
 
-    @Column(name = "error_count", nullable = false)
+    @Column(name = "high_count", nullable = false)
     @Builder.Default
-    private Integer errorCount = 0;
+    private Integer highCount = 0;
 
-    @Column(name = "warning_count", nullable = false)
+    @Column(name = "medium_count", nullable = false)
     @Builder.Default
-    private Integer warningCount = 0;
+    private Integer mediumCount = 0;
+
+    @Column(name = "low_count", nullable = false)
+    @Builder.Default
+    private Integer lowCount = 0;
 
     @Column(name = "info_count", nullable = false)
     @Builder.Default

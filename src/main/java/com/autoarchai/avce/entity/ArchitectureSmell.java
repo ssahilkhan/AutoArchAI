@@ -37,7 +37,7 @@ public class ArchitectureSmell {
 
     @Column(name = "severity", nullable = false)
     @Builder.Default
-    private FindingSeverity severity = FindingSeverity.WARNING;
+    private FindingSeverity severity = FindingSeverity.MEDIUM;
 
     @Column(name = "evidence", columnDefinition = "TEXT")
     private String evidence;

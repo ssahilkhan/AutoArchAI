@@ -78,7 +78,7 @@ public class DefaultSmellDetector implements SmellDetector {
                         .description("Component '" + e.getName() + "' depends on " +
                                 outgoingDeps.getOrDefault(e.getId(), Set.of()).size() +
                                 " of " + totalElements + " elements (>50%)")
-                        .severity(rule != null ? rule.getSeverity() : FindingSeverity.ERROR)
+                        .severity(rule != null ? rule.getSeverity() : FindingSeverity.HIGH)
                         .evidence("Outgoing dependencies: " + outgoingDeps.getOrDefault(e.getId(), Set.of()).size() +
                                 ", total elements: " + totalElements)
                         .recommendedFix(rule != null ? rule.getRecommendedFix() :
@@ -185,7 +185,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .componentName(sourceName)
                             .description(sourceName + " (" + sourceType + ") violates layer by depending on " +
                                     targetName + " (" + targetType + ")")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.ERROR)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.HIGH)
                             .evidence(sourceType + " -> " + targetType + " via " + r.getRelationshipType())
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
                                     "Restructure dependencies to respect layer boundaries")
@@ -213,7 +213,7 @@ public class DefaultSmellDetector implements SmellDetector {
                         .smellType(SmellType.ORPHAN_COMPONENT)
                         .componentName(e.getName())
                         .description("Component '" + e.getName() + "' has no incoming or outgoing relationships")
-                        .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                        .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                         .evidence("Zero relationships (excluding CONTAINS)")
                         .recommendedFix(rule != null ? rule.getRecommendedFix() :
                                 "Connect the component to the architecture or remove if unused")
@@ -240,7 +240,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .smellType(SmellType.DUPLICATE_RESPONSIBILITY)
                             .componentName(a.getName())
                             .description("Similar name to '" + b.getName() + "' (edit distance: " + distance + ")")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                             .evidence("Levenshtein distance between '" + a.getName() + "' and '" +
                                     b.getName() + "' is " + distance)
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
@@ -254,7 +254,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .smellType(SmellType.DUPLICATE_RESPONSIBILITY)
                             .componentName(b.getName())
                             .description("Similar name to '" + a.getName() + "' (edit distance: " + distance + ")")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                             .evidence("Levenshtein distance between '" + b.getName() + "' and '" +
                                     a.getName() + "' is " + distance)
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
@@ -284,7 +284,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .componentName(e.getName())
                             .description("Component '" + e.getName() + "' has " + deps.size() +
                                     " outgoing dependencies (threshold: " + threshold + ")")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                             .evidence("Dependencies: " + deps.size())
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
                                     "Reduce dependencies through abstraction or facade pattern")
@@ -325,7 +325,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .componentName(e.getName())
                             .description("Component '" + e.getName() + "' interacts with " + types.size() +
                                     " different element types (threshold: " + threshold + ")")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                             .evidence("Connected element types: " + types)
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
                                     "Split component based on distinct responsibilities")
@@ -361,7 +361,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .componentName(e.getName())
                             .description("Component '" + e.getName() + "' has " + deps.size() +
                                     " dependencies, exceeding 2x average (" + String.format("%.1f", average) + ")")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                             .evidence("Dependencies: " + deps.size() + ", average: " +
                                     String.format("%.1f", average) + ", threshold: " + String.format("%.1f", threshold))
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
@@ -489,7 +489,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .smellType(SmellType.IMPROPER_DATABASE_ACCESS)
                             .componentName(sourceName)
                             .description("Non-repository '" + sourceName + "' directly accesses database '" + targetName + "'")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.ERROR)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.HIGH)
                             .evidence(source.getElementType() + " has " + r.getRelationshipType() + " to DATABASE")
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
                                     "Route all database access through repository components")
@@ -540,7 +540,7 @@ public class DefaultSmellDetector implements SmellDetector {
                             .componentName(writerName)
                             .description("Component '" + writerName + "' shares mutable state in '" + dbName +
                                     "' with " + coWriters.size() + " other non-repository components")
-                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.WARNING)
+                            .severity(rule != null ? rule.getSeverity() : FindingSeverity.MEDIUM)
                             .evidence("Co-writers of '" + dbName + "': " + String.join(", ", coWriters))
                             .recommendedFix(rule != null ? rule.getRecommendedFix() :
                                     "Introduce a single repository to manage access to shared state")

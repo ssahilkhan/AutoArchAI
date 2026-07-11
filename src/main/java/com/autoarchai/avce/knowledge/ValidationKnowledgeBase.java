@@ -3,6 +3,7 @@ package com.autoarchai.avce.knowledge;
 import com.autoarchai.avce.entity.CompliancePrinciple;
 import com.autoarchai.avce.entity.FindingSeverity;
 import com.autoarchai.avce.entity.RiskCategory;
+import com.autoarchai.avce.entity.RuleCategory;
 import com.autoarchai.avce.entity.SmellType;
 import com.autoarchai.avce.entity.ValidationCategory;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -169,7 +170,7 @@ public class ValidationKnowledgeBase {
     private void loadDefaultValidationRules() {
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-001").name("Layer Dependency Direction")
-                .category(ValidationCategory.LAYERED_ARCHITECTURE).severity(FindingSeverity.ERROR)
+                .category(ValidationCategory.LAYERED_ARCHITECTURE).severity(FindingSeverity.HIGH)
                 .description("Dependencies must flow inward. Outer layers may depend on inner layers, never the reverse.")
                 .rationale("Violating dependency direction creates tight coupling and makes testing difficult.")
                 .detectionAlgorithm("Check DEPENDS_ON relationships. Higher layers must not be depended upon by lower layers.")
@@ -188,7 +189,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-003").name("Controller Independence")
-                .category(ValidationCategory.CLEAN_ARCHITECTURE).severity(FindingSeverity.ERROR)
+                .category(ValidationCategory.CLEAN_ARCHITECTURE).severity(FindingSeverity.HIGH)
                 .description("Controllers must not directly access repositories or database entities.")
                 .rationale("Controllers should delegate to services. Direct repository access violates separation of concerns.")
                 .detectionAlgorithm("Check if CONTROLLER elements have DEPENDS_ON or CALLS relationships to REPOSITORY elements.")
@@ -197,7 +198,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-004").name("Entity Independence")
-                .category(ValidationCategory.CLEAN_ARCHITECTURE).severity(FindingSeverity.ERROR)
+                .category(ValidationCategory.CLEAN_ARCHITECTURE).severity(FindingSeverity.HIGH)
                 .description("Domain entities must not depend on infrastructure or framework classes.")
                 .rationale("Domain entities should be pure business objects independent of persistence or web concerns.")
                 .detectionAlgorithm("Check if ENTITY elements have DEPENDS_ON relationships to EXTERNAL_SYSTEM or DATABASE elements.")
@@ -206,7 +207,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-005").name("Service Layer Exists")
-                .category(ValidationCategory.LAYERED_ARCHITECTURE).severity(FindingSeverity.WARNING)
+                .category(ValidationCategory.LAYERED_ARCHITECTURE).severity(FindingSeverity.MEDIUM)
                 .description("Every controller should have at least one corresponding service.")
                 .rationale("Controllers without services indicate business logic may be misplaced in the presentation layer.")
                 .detectionAlgorithm("For each CONTROLLER, check that at least one SERVICE depends on it or is called by it.")
@@ -215,7 +216,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-006").name("API Boundary Definition")
-                .category(ValidationCategory.HEXAGONAL_ARCHITECTURE).severity(FindingSeverity.WARNING)
+                .category(ValidationCategory.HEXAGONAL_ARCHITECTURE).severity(FindingSeverity.MEDIUM)
                 .description("Every bounded context must have clearly defined API boundaries (ports).")
                 .rationale("Unclear boundaries lead to coupling between contexts and difficulty in independent deployment.")
                 .detectionAlgorithm("Check that BOUNDED_CONTEXT elements have EXPOSES or INTERFACE relationships.")
@@ -224,7 +225,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-007").name("Security Boundary Presence")
-                .category(ValidationCategory.SECURITY).severity(FindingSeverity.WARNING)
+                .category(ValidationCategory.SECURITY).severity(FindingSeverity.MEDIUM)
                 .description("System must have at least one security boundary defined.")
                 .rationale("Without security boundaries, the attack surface is undefined and security cannot be validated.")
                 .detectionAlgorithm("Check that at least one element has SECURITY_BOUNDARY type.")
@@ -233,7 +234,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-008").name("Database Access Through Repository")
-                .category(ValidationCategory.CLEAN_ARCHITECTURE).severity(FindingSeverity.ERROR)
+                .category(ValidationCategory.CLEAN_ARCHITECTURE).severity(FindingSeverity.HIGH)
                 .description("Only repository elements should have direct database access.")
                 .rationale("Direct database access outside repositories creates scattered persistence logic.")
                 .detectionAlgorithm("Check that only REPOSITORY elements have READS_FROM or WRITES_TO relationships to DATABASE.")
@@ -269,7 +270,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-012").name("No God Components")
-                .category(ValidationCategory.MAINTAINABILITY).severity(FindingSeverity.ERROR)
+                .category(ValidationCategory.MAINTAINABILITY).severity(FindingSeverity.HIGH)
                 .description("No single element should depend on more than 50% of other elements.")
                 .rationale("God components create single points of failure and make changes risky.")
                 .detectionAlgorithm("Count dependencies per element. Flag any element with dependencies > 50% of total elements.")
@@ -278,7 +279,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-013").name("Technology Compatibility")
-                .category(ValidationCategory.TECHNOLOGY_COMPATIBILITY).severity(FindingSeverity.ERROR)
+                .category(ValidationCategory.TECHNOLOGY_COMPATIBILITY).severity(FindingSeverity.HIGH)
                 .description("Selected technologies must be compatible with each other and the architecture.")
                 .rationale("Incompatible technology choices cause integration failures and technical debt.")
                 .detectionAlgorithm("Cross-reference technology recommendations against compatibility matrix.")
@@ -287,7 +288,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-014").name("Requirement Traceability")
-                .category(ValidationCategory.REQUIREMENT_COVERAGE).severity(FindingSeverity.WARNING)
+                .category(ValidationCategory.REQUIREMENT_COVERAGE).severity(FindingSeverity.MEDIUM)
                 .description("Every requirement must be traceable to at least one architecture element or decision.")
                 .rationale("Uncovered requirements represent gaps in the architecture that may lead to missing functionality.")
                 .detectionAlgorithm("Check that each requirement ID appears in sourceRequirementId or supportingRequirements of elements/decisions.")
@@ -296,7 +297,7 @@ public class ValidationKnowledgeBase {
 
         registerValidationRule(ValidationRule.builder()
                 .ruleId("VAL-015").name("Event Decoupling")
-                .category(ValidationCategory.EVENT_DRIVEN).severity(FindingSeverity.WARNING)
+                .category(ValidationCategory.EVENT_DRIVEN).severity(FindingSeverity.MEDIUM)
                 .description("Event publishers must not directly depend on event consumers.")
                 .rationale("Direct dependencies between publishers and consumers create coupling that defeats the purpose of event-driven architecture.")
                 .detectionAlgorithm("Check that PUBLISHES relationships go to MESSAGE_QUEUE, not directly to SERVICE or COMPONENT.")
@@ -309,7 +310,7 @@ public class ValidationKnowledgeBase {
     private void loadDefaultSmellRules() {
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-001").smellType(SmellType.GOD_COMPONENT)
-                .name("God Component").severity(FindingSeverity.ERROR)
+                .name("God Component").severity(FindingSeverity.HIGH)
                 .description("A component that knows too much or does too much. It has dependencies on many other components and handles multiple responsibilities.")
                 .detectionAlgorithm("Component depends on > 50% of other elements OR has > 10 responsibilities")
                 .recommendedFix("Split into smaller components, each with a single responsibility")
@@ -325,7 +326,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-003").smellType(SmellType.LAYER_VIOLATION)
-                .name("Layer Violation").severity(FindingSeverity.ERROR)
+                .name("Layer Violation").severity(FindingSeverity.HIGH)
                 .description("A component depends on a component in a higher (more outer) layer, violating the dependency rule.")
                 .detectionAlgorithm("Map elements to layers. Check that dependencies only flow inward.")
                 .recommendedFix("Introduce interfaces or move the dependency to the correct layer")
@@ -333,7 +334,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-004").smellType(SmellType.ORPHAN_COMPONENT)
-                .name("Orphan Component").severity(FindingSeverity.WARNING)
+                .name("Orphan Component").severity(FindingSeverity.MEDIUM)
                 .description("A component that has no incoming or outgoing relationships. It is isolated from the rest of the architecture.")
                 .detectionAlgorithm("Element has zero incoming AND zero outgoing relationships (excluding CONTAINS)")
                 .recommendedFix("Connect the component to the architecture or remove it if unused")
@@ -341,7 +342,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-005").smellType(SmellType.DUPLICATE_RESPONSIBILITY)
-                .name("Duplicate Responsibility").severity(FindingSeverity.WARNING)
+                .name("Duplicate Responsibility").severity(FindingSeverity.MEDIUM)
                 .description("Multiple components perform the same function, leading to maintenance burden and inconsistency.")
                 .detectionAlgorithm("Multiple components with same name pattern or same elementType with overlapping descriptions")
                 .recommendedFix("Consolidate into a single component or define clear boundaries for shared responsibilities")
@@ -349,7 +350,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-006").smellType(SmellType.HIGH_COUPLING)
-                .name("High Coupling").severity(FindingSeverity.WARNING)
+                .name("High Coupling").severity(FindingSeverity.MEDIUM)
                 .description("A component has too many dependencies, making it difficult to change independently.")
                 .detectionAlgorithm("Component has more than 7 outgoing DEPENDS_ON or CALLS relationships")
                 .recommendedFix("Reduce dependencies through abstraction, facade pattern, or event-driven communication")
@@ -357,7 +358,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-007").smellType(SmellType.LOW_COHESION)
-                .name("Low Cohesion").severity(FindingSeverity.WARNING)
+                .name("Low Cohesion").severity(FindingSeverity.MEDIUM)
                 .description("A component performs unrelated functions, indicating it handles multiple distinct responsibilities.")
                 .detectionAlgorithm("Component interacts with elements from more than 3 different packages or modules")
                 .recommendedFix("Split the component based on the distinct responsibilities")
@@ -365,7 +366,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-008").smellType(SmellType.EXCESSIVE_DEPENDENCIES)
-                .name("Excessive Dependencies").severity(FindingSeverity.WARNING)
+                .name("Excessive Dependencies").severity(FindingSeverity.MEDIUM)
                 .description("A component has an unusually high number of dependencies compared to its peers.")
                 .detectionAlgorithm("Component dependencies > 2x the average dependencies of similar components")
                 .recommendedFix("Apply dependency injection, use facades, or restructure the component")
@@ -389,7 +390,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-011").smellType(SmellType.IMPROPER_DATABASE_ACCESS)
-                .name("Improper Database Access").severity(FindingSeverity.ERROR)
+                .name("Improper Database Access").severity(FindingSeverity.HIGH)
                 .description("Non-repository components access the database directly.")
                 .detectionAlgorithm("ELEMENT or SERVICE types with READS_FROM or WRITES_TO relationships to DATABASE")
                 .recommendedFix("Route all database access through repository components")
@@ -397,7 +398,7 @@ public class ValidationKnowledgeBase {
 
         registerSmellRule(SmellRule.builder()
                 .ruleId("SMELL-012").smellType(SmellType.SHARED_MUTABLE_STATE)
-                .name("Shared Mutable State").severity(FindingSeverity.WARNING)
+                .name("Shared Mutable State").severity(FindingSeverity.MEDIUM)
                 .description("Multiple components directly access and modify the same data store without coordination.")
                 .detectionAlgorithm("Multiple non-repository components have WRITES_TO relationships to the same DATABASE")
                 .recommendedFix("Introduce a single repository or service to manage access to shared state")
@@ -408,82 +409,101 @@ public class ValidationKnowledgeBase {
 
     private void loadDefaultComplianceRules() {
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-001").name("Single Responsibility Principle")
-                .principle(CompliancePrinciple.SINGLE_RESPONSIBILITY)
+                .ruleId("SRP-001").name("Single Responsibility Principle")
+                .principle(CompliancePrinciple.SINGLE_RESPONSIBILITY).severity(FindingSeverity.HIGH)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
                 .description("Each class/module should have only one reason to change.")
-                .detectionAlgorithm("Check that no element has more than 3 distinct responsibilities")
+                .detectionAlgorithm("Check that no element type dominates more than the configured percentage of total elements")
                 .recommendedFix("Split multi-responsibility components into focused components")
                 .references(List.of("Clean Architecture, Robert C. Martin")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-002").name("Open/Closed Principle")
-                .principle(CompliancePrinciple.OPEN_CLOSED)
-                .description("Software entities should be open for extension but closed for modification.")
-                .detectionAlgorithm("Check that new behaviors are added through extension, not modification of existing elements")
+                .ruleId("OCP-001").name("Open/Closed Principle - Abstraction Usage")
+                .principle(CompliancePrinciple.OPEN_CLOSED).severity(FindingSeverity.MEDIUM)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
+                .description("Software entities should be open for extension but closed for modification. Extension should occur through abstractions (IMPLEMENTS relationships).")
+                .detectionAlgorithm("Check that IMPLEMENTS relationships exist when elements are present, indicating extension via abstraction")
                 .recommendedFix("Use polymorphism, strategy pattern, or plugin architecture for extensibility")
                 .references(List.of("Object-Oriented Software Construction, Bertrand Meyer")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-003").name("Dependency Inversion Principle")
-                .principle(CompliancePrinciple.DEPENDENCY_INVERSION)
+                .ruleId("OCP-002").name("Open/Closed Principle - Direct Modification")
+                .principle(CompliancePrinciple.OPEN_CLOSED).severity(FindingSeverity.MEDIUM)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
+                .description("Same-type DEPENDS_ON relationships indicate modification rather than extension.")
+                .detectionAlgorithm("Check for same-type DEPENDS_ON relationships excluding DATABASE and EXTERNAL_SYSTEM")
+                .recommendedFix("Introduce abstractions to enable extension instead of direct modification")
+                .references(List.of("Object-Oriented Software Construction, Bertrand Meyer")).enabled(true).build());
+
+        registerComplianceRule(ComplianceRule.builder()
+                .ruleId("DIP-001").name("Dependency Inversion Principle")
+                .principle(CompliancePrinciple.DEPENDENCY_INVERSION).severity(FindingSeverity.HIGH)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
                 .description("High-level modules should not depend on low-level modules. Both should depend on abstractions.")
                 .detectionAlgorithm("Check that high-level elements (SERVICE, CONTROLLER) do not directly depend on low-level elements (REPOSITORY, DATABASE)")
                 .recommendedFix("Introduce interfaces between high-level and low-level modules")
                 .references(List.of("Clean Architecture, Robert C. Martin")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-004").name("Interface Segregation Principle")
-                .principle(CompliancePrinciple.INTERFACE_SEGREGATION)
-                .description("Clients should not be forced to depend on interfaces they do not use.")
-                .detectionAlgorithm("Check that interfaces are focused and small, not bloated with unused methods")
-                .recommendedFix("Split large interfaces into smaller, role-specific interfaces")
+                .ruleId("ISP-001").name("Interface Segregation Principle")
+                .principle(CompliancePrinciple.INTERFACE_SEGREGATION).severity(FindingSeverity.MEDIUM)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
+                .description("Clients should not be forced to depend on interfaces they do not use. Elements with many incoming dependencies should have defined interfaces.")
+                .detectionAlgorithm("Check that elements with more than the configured incoming dependency count have associated INTERFACE elements")
+                .recommendedFix("Define interfaces (ports) for heavily-depended-upon components")
                 .references(List.of("Clean Architecture, Robert C. Martin")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-005").name("Liskov Substitution Principle")
-                .principle(CompliancePrinciple.LISKOV_SUBSTITUTION)
-                .description("Subtypes must be substitutable for their base types without altering correctness.")
-                .detectionAlgorithm("Check that IMPLEMENTS relationships connect compatible types")
+                .ruleId("LSP-001").name("Liskov Substitution Principle")
+                .principle(CompliancePrinciple.LISKOV_SUBSTITUTION).severity(FindingSeverity.HIGH)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
+                .description("Subtypes must be substitutable for their base types without altering correctness. An element must not implement itself.")
+                .detectionAlgorithm("Check that IMPLEMENTS relationships connect distinct elements (no self-implementation)")
                 .recommendedFix("Ensure implementations fully honor the contract of their interfaces")
                 .references(List.of("Object-Oriented Software Construction, Bertrand Meyer")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-006").name("DRY Principle")
-                .principle(CompliancePrinciple.DRY)
-                .description("Every piece of knowledge must have a single, unambiguous representation.")
-                .detectionAlgorithm("Check for duplicate component names, similar descriptions, or overlapping responsibilities")
-                .recommendedFix("Extract shared logic into a common component or utility")
+                .ruleId("DRY-001").name("DRY Principle - Duplicate Names")
+                .principle(CompliancePrinciple.DRY).severity(FindingSeverity.MEDIUM)
+                .ruleCategory(RuleCategory.MAINTAINABILITY)
+                .description("Every piece of knowledge must have a single, unambiguous representation. Duplicate element names indicate redundancy.")
+                .detectionAlgorithm("Check for duplicate element names (case-insensitive)")
+                .recommendedFix("Extract shared logic into a common component or utility, or rename to disambiguate")
                 .references(List.of("The Pragmatic Programmer, Hunt & Thomas")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-007").name("KISS Principle")
-                .principle(CompliancePrinciple.KISS)
-                .description("Keep it simple, stupid. Avoid unnecessary complexity.")
-                .detectionAlgorithm("Flag components with excessive dependencies or deeply nested relationships")
+                .ruleId("KISS-001").name("KISS Principle - Excessive Dependencies")
+                .principle(CompliancePrinciple.KISS).severity(FindingSeverity.MEDIUM)
+                .ruleCategory(RuleCategory.MAINTAINABILITY)
+                .description("Keep it simple, stupid. Elements with excessive outgoing dependencies indicate unnecessary complexity.")
+                .detectionAlgorithm("Flag elements with outgoing DEPENDS_ON/CALLS relationships exceeding the configured maximum")
                 .recommendedFix("Simplify component interactions and reduce unnecessary abstractions")
                 .references(List.of("KISS Principle, Engineering Best Practices")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-008").name("Separation of Concerns")
-                .principle(CompliancePrinciple.SEPARATION_OF_CONCERNS)
-                .description("Each component should address a separate concern.")
-                .detectionAlgorithm("Check that components have focused responsibilities aligned with their type")
+                .ruleId("SOC-001").name("Separation of Concerns - Mixed Concerns")
+                .principle(CompliancePrinciple.SEPARATION_OF_CONCERNS).severity(FindingSeverity.MEDIUM)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
+                .description("Each component should address a separate concern. Elements connecting to too many different element types indicate mixed concerns.")
+                .detectionAlgorithm("Check that elements do not connect to more than the configured maximum number of distinct element types")
                 .recommendedFix("Reorganize components so each addresses a single concern")
                 .references(List.of("Edsger W. Dijkstra, On the Role of Scientific Thought")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-009").name("Clean Architecture Layers")
-                .principle(CompliancePrinciple.CLEAN_ARCHITECTURE)
-                .description("Architecture must have clear layers: entities, use cases, interface adapters, frameworks.")
-                .detectionAlgorithm("Check that the architecture contains elements from all four layers")
+                .ruleId("CA-001").name("Clean Architecture - Layer Completeness")
+                .principle(CompliancePrinciple.CLEAN_ARCHITECTURE).severity(FindingSeverity.HIGH)
+                .ruleCategory(RuleCategory.ARCHITECTURE)
+                .description("Architecture must have clear layers: entities, use cases, interface adapters, frameworks. All layers must be present.")
+                .detectionAlgorithm("Check that the architecture contains elements from all four Clean Architecture layers")
                 .recommendedFix("Add missing layer elements to complete the clean architecture structure")
                 .references(List.of("Clean Architecture, Robert C. Martin")).enabled(true).build());
 
         registerComplianceRule(ComplianceRule.builder()
-                .ruleId("COMP-010").name("SOLID Overall Score")
-                .principle(CompliancePrinciple.SOLID)
-                .description("Overall compliance with all five SOLID principles.")
-                .detectionAlgorithm("Aggregate scores from SRP, OCP, DIP, ISP, LSP compliance checks")
+                .ruleId("SOLID-001").name("SOLID Overall Score")
+                .principle(CompliancePrinciple.SOLID).severity(FindingSeverity.HIGH)
+                .ruleCategory(RuleCategory.COMPLIANCE)
+                .description("Overall compliance with all five SOLID principles. Aggregated from individual SOLID checks.")
+                .detectionAlgorithm("Aggregate results from SRP-001, OCP-001, OCP-002, DIP-001, ISP-001, LSP-001")
                 .recommendedFix("Address individual SOLID violations to improve overall score")
                 .references(List.of("Agile Software Development, Principles, Patterns, and Practices, Robert C. Martin"))
                 .enabled(true).build());
@@ -506,13 +526,13 @@ public class ValidationKnowledgeBase {
 
         registerCompatibilityRule(TechnologyCompatibilityRule.builder()
                 .ruleId("TCOMP-003").technologyA("MongoDB").technologyB("JPA/Hibernate")
-                .compatible(false).severity(FindingSeverity.ERROR)
+                .compatible(false).severity(FindingSeverity.HIGH)
                 .description("MongoDB is a document store and does not support JPA/Hibernate relational mappings natively.")
                 .recommendation("Use Spring Data MongoDB instead of JPA for MongoDB.").build());
 
         registerCompatibilityRule(TechnologyCompatibilityRule.builder()
                 .ruleId("TCOMP-004").technologyA("Kafka").technologyB("RabbitMQ")
-                .compatible(false).severity(FindingSeverity.WARNING)
+                .compatible(false).severity(FindingSeverity.MEDIUM)
                 .description("Using both Kafka and RabbitMQ for the same messaging purpose creates operational complexity.")
                 .recommendation("Choose one messaging system based on your use case: Kafka for event streaming, RabbitMQ for task queues.").build());
 
@@ -530,13 +550,13 @@ public class ValidationKnowledgeBase {
 
         registerCompatibilityRule(TechnologyCompatibilityRule.builder()
                 .ruleId("TCOMP-007").technologyA("H2").technologyB("Production")
-                .compatible(false).severity(FindingSeverity.ERROR)
+                .compatible(false).severity(FindingSeverity.HIGH)
                 .description("H2 is an in-memory database suitable only for testing, not production.")
                 .recommendation("Use PostgreSQL or MySQL for production environments.").build());
 
         registerCompatibilityRule(TechnologyCompatibilityRule.builder()
                 .ruleId("TCOMP-008").technologyA("MySQL").technologyB("JSONB")
-                .compatible(false).severity(FindingSeverity.WARNING)
+                .compatible(false).severity(FindingSeverity.MEDIUM)
                 .description("MySQL has limited JSON support compared to PostgreSQL JSONB. Advanced JSONB operations are not supported.")
                 .recommendation("Use PostgreSQL for JSONB-heavy workloads, or use MySQL JSON type for basic operations.").build());
 
@@ -558,31 +578,31 @@ public class ValidationKnowledgeBase {
     private void loadDefaultRiskRules() {
         registerRiskRule(RiskRule.builder()
                 .ruleId("RISK-001").category(RiskCategory.PERFORMANCE)
-                .name("No Caching Layer").severity(FindingSeverity.WARNING)
+                .name("No Caching Layer").severity(FindingSeverity.MEDIUM)
                 .description("No cache element defined. System may face performance issues under high load.")
                 .mitigation("Add a caching layer (Redis, Caffeine) for frequently accessed data").build());
 
         registerRiskRule(RiskRule.builder()
                 .ruleId("RISK-002").category(RiskCategory.SCALABILITY)
-                .name("Monolithic Architecture").severity(FindingSeverity.WARNING)
+                .name("Monolithic Architecture").severity(FindingSeverity.MEDIUM)
                 .description("System uses monolithic architecture which may not scale horizontally.")
                 .mitigation("Consider extracting high-load modules into independent services").build());
 
         registerRiskRule(RiskRule.builder()
                 .ruleId("RISK-003").category(RiskCategory.SECURITY)
-                .name("No Security Boundary").severity(FindingSeverity.ERROR)
+                .name("No Security Boundary").severity(FindingSeverity.HIGH)
                 .description("No security boundary defined. Attack surface is undefined.")
                 .mitigation("Define security boundaries with authentication and authorization zones").build());
 
         registerRiskRule(RiskRule.builder()
                 .ruleId("RISK-004").category(RiskCategory.AVAILABILITY)
-                .name("No Redundancy").severity(FindingSeverity.WARNING)
+                .name("No Redundancy").severity(FindingSeverity.MEDIUM)
                 .description("No redundancy or failover mechanisms detected.")
                 .mitigation("Add redundant instances and health check mechanisms").build());
 
         registerRiskRule(RiskRule.builder()
                 .ruleId("RISK-005").category(RiskCategory.MAINTAINABILITY)
-                .name("High Coupling").severity(FindingSeverity.WARNING)
+                .name("High Coupling").severity(FindingSeverity.MEDIUM)
                 .description("System components are tightly coupled, making maintenance difficult.")
                 .mitigation("Reduce coupling through abstraction layers and dependency inversion").build());
 
@@ -600,7 +620,7 @@ public class ValidationKnowledgeBase {
 
         registerRiskRule(RiskRule.builder()
                 .ruleId("RISK-008").category(RiskCategory.COMPLIANCE)
-                .name("No Audit Trail").severity(FindingSeverity.WARNING)
+                .name("No Audit Trail").severity(FindingSeverity.MEDIUM)
                 .description("No event or logging mechanism detected for audit trail.")
                 .mitigation("Add event sourcing or audit logging for compliance requirements").build());
 

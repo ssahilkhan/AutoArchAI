@@ -2,7 +2,7 @@ package com.autoarchai.avce.service;
 
 import com.autoarchai.avce.dto.*;
 import com.autoarchai.avce.engine.ValidationEngine;
-import com.autoarchai.avce.entity.ReportFormat;
+import com.autoarchai.avce.entity.*;
 import com.autoarchai.avce.exception.ReportNotFoundException;
 import com.autoarchai.avce.exception.ValidationEngineException;
 import com.autoarchai.avce.metrics.AvceMetrics;
@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +30,7 @@ public class ValidationService {
     private final RiskAssessmentRepository riskRepository;
     private final RequirementCoverageRepository coverageRepository;
     private final TechnologyCompatibilityRepository compatibilityRepository;
+    private final ValidationRunRepository validationRunRepository;
     private final AvceMetrics avceMetrics;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -63,12 +65,27 @@ public class ValidationService {
         return reconstructReport(reportId);
     }
 
+    public List<ValidationRunDto> getRunHistory(UUID projectId) {
+        return validationRunRepository.findByProjectIdOrderByCreatedAtDesc(projectId).stream()
+                .map(this::toRunDto)
+                .toList();
+    }
+
+    public ValidationRunDto getLatestRun(UUID projectId) {
+        ValidationRun run = validationRunRepository.findLatestByProjectId(projectId);
+        if (run == null) {
+            return null;
+        }
+        return toRunDto(run);
+    }
+
     public List<ValidationFindingDto> getFindings(UUID reportId) {
         return findingRepository.findByReportIdOrderByCreatedAtDesc(reportId).stream()
                 .map(f -> ValidationFindingDto.builder()
                         .findingId(f.getFindingId())
                         .severity(f.getSeverity())
                         .category(f.getCategory())
+                        .ruleCategory(f.getRuleCategory())
                         .ruleId(f.getRuleId())
                         .description(f.getDescription())
                         .affectedComponents(f.getAffectedComponents() != null ? List.of(f.getAffectedComponents().split(",")) : List.of())
@@ -77,6 +94,10 @@ public class ValidationService {
                         .confidence(f.getConfidence())
                         .elementId(f.getElementId())
                         .relationshipId(f.getRelationshipId())
+                        .requirementIds(f.getRequirementIds() != null ? List.of(f.getRequirementIds().split(",")) : List.of())
+                        .decisionIds(f.getDecisionIds() != null ? List.of(f.getDecisionIds().split(",")) : List.of())
+                        .elementIds(f.getElementIds() != null ? List.of(f.getElementIds().split(",")).stream().map(UUID::fromString).collect(Collectors.toList()) : List.of())
+                        .technologyRecommendationIds(f.getTechnologyRecommendationIds() != null ? List.of(f.getTechnologyRecommendationIds().split(",")) : List.of())
                         .build())
                 .toList();
     }
@@ -175,20 +196,38 @@ public class ValidationService {
         List<RequirementCoverageDto> coverage = getCoverage(reportId);
         List<TechnologyCompatibilityDto> techChecks = getTechnologyChecks(reportId);
 
+        int totalRulesEvaluated = complianceScores.stream()
+                .mapToInt(s -> s.totalRules() != null ? s.totalRules() : 0).sum();
+        int totalRulesPassed = complianceScores.stream()
+                .mapToInt(s -> s.passedRules() != null ? s.passedRules() : 0).sum();
+        int totalRulesFailed = complianceScores.stream()
+                .mapToInt(s -> s.failedRules() != null ? s.failedRules() : 0).sum();
+
         return ValidationReportDto.builder()
                 .id(reportEntity.getId())
+                .validationRunId(reportEntity.getValidationRunId())
                 .projectId(reportEntity.getProjectId())
                 .modelId(reportEntity.getModelId())
+                .validationEngineVersion(reportEntity.getValidationEngineVersion())
+                .architectureVersion(reportEntity.getArchitectureVersion())
+                .recommendationVersion(reportEntity.getRecommendationVersion())
+                .createdAt(reportEntity.getCreatedAt())
                 .totalFindings(reportEntity.getTotalFindings())
                 .criticalCount(reportEntity.getCriticalCount())
-                .errorCount(reportEntity.getErrorCount())
-                .warningCount(reportEntity.getWarningCount())
+                .highCount(reportEntity.getHighCount())
+                .mediumCount(reportEntity.getMediumCount())
+                .lowCount(reportEntity.getLowCount())
                 .infoCount(reportEntity.getInfoCount())
                 .overallComplianceScore(reportEntity.getOverallComplianceScore())
                 .riskScore(reportEntity.getRiskScore())
                 .coverageScore(reportEntity.getCoverageScore())
                 .isValid(reportEntity.getIsValid())
                 .executionTimeMs(reportEntity.getExecutionTimeMs())
+                .totalRulesEvaluated(totalRulesEvaluated)
+                .totalRulesPassed(totalRulesPassed)
+                .totalRulesFailed(totalRulesFailed)
+                .smellCount(smells.size())
+                .technologyCheckCount(techChecks.size())
                 .findings(findings)
                 .complianceScores(complianceScores)
                 .smells(smells)
@@ -210,8 +249,9 @@ public class ValidationService {
         sb.append("- **Coverage Score**: ").append(report.coverageScore()).append("%\n");
         sb.append("- **Total Findings**: ").append(report.totalFindings()).append("\n");
         sb.append("  - Critical: ").append(report.criticalCount()).append("\n");
-        sb.append("  - Error: ").append(report.errorCount()).append("\n");
-        sb.append("  - Warning: ").append(report.warningCount()).append("\n");
+        sb.append("  - High: ").append(report.highCount()).append("\n");
+        sb.append("  - Medium: ").append(report.mediumCount()).append("\n");
+        sb.append("  - Low: ").append(report.lowCount()).append("\n");
         sb.append("  - Info: ").append(report.infoCount()).append("\n\n");
 
         sb.append("## Validation Findings\n\n");
@@ -309,5 +349,26 @@ public class ValidationService {
 
         sb.append("</body></html>");
         return sb.toString();
+    }
+
+    private ValidationRunDto toRunDto(ValidationRun run) {
+        return ValidationRunDto.builder()
+                .id(run.getId())
+                .projectId(run.getProjectId())
+                .modelId(run.getModelId())
+                .architectureVersion(run.getArchitectureVersion())
+                .recommendationVersion(run.getRecommendationVersion())
+                .validationEngineVersion(run.getValidationEngineVersion())
+                .executionTimeMs(run.getExecutionTimeMs())
+                .metrics(run.getMetrics())
+                .findingCount(run.getFindingCount())
+                .totalRulesEvaluated(run.getTotalRulesEvaluated())
+                .avgRuleEvalTimeMs(run.getAvgRuleEvalTimeMs())
+                .maxRuleEvalTimeMs(run.getMaxRuleEvalTimeMs())
+                .status(run.getStatus())
+                .reportId(run.getReportId())
+                .errorMessage(run.getErrorMessage())
+                .createdAt(run.getCreatedAt())
+                .build();
     }
 }

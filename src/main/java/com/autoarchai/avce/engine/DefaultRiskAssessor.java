@@ -211,10 +211,12 @@ public class DefaultRiskAssessor implements RiskAssessor {
         switch (severity) {
             case CRITICAL:
                 return 9.0;
-            case ERROR:
+            case HIGH:
                 return 7.0;
-            case WARNING:
+            case MEDIUM:
                 return 5.0;
+            case LOW:
+                return 3.0;
             case INFO:
             default:
                 return 2.0;
