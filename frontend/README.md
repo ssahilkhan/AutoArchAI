@@ -205,6 +205,37 @@ The pipeline executes 7 backend stages in order. Each stage depends on the previ
 - User can click **Retry Analysis** to restart from Stage 1
 - UI never enters an inconsistent state
 
+## Results Center
+
+After the pipeline completes, browse all generated artifacts through the Results Center.
+
+### Access
+
+- From **Project Detail** → click "Results" button
+- From **Pipeline Page** → click "View Results" after completion
+
+### Tabs
+
+| Tab | Content |
+|-----|---------|
+| **Requirements** | Functional, non-functional, business rules, constraints, actors. Searchable and filterable by type. |
+| **Decisions** | Architecture decisions with reason, confidence, supporting requirements, conflict resolution. |
+| **Architecture** | Model overview, elements by type, relationships. Shows validity status. |
+| **Technology** | Recommended technologies with alternatives, trade-offs, scores, and explanations. |
+| **Validation** | Compliance score, risk assessments, architecture smells, requirement coverage. |
+| **Quality** | 14 quality dimensions, technical debt items, improvement recommendations. |
+
+### API Endpoints Consumed (Read-Only)
+
+| Endpoint | Tab |
+|----------|-----|
+| `GET /api/projects/{id}/requirements` | Requirements |
+| `GET /api/projects/{id}/decisions` | Decisions |
+| `GET /api/projects/{id}/architecture-model` | Architecture |
+| `GET /api/projects/{id}/technology-recommendations` | Technology |
+| `GET /api/projects/{id}/validation` | Validation |
+| `GET /api/projects/{id}/quality` | Quality |
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -214,8 +245,9 @@ The pipeline executes 7 backend stages in order. Each stage depends on the previ
 - **v10.1** - Authentication + Project Management
 - **v10.2** - Document upload and management
 - **v10.3** - AI Pipeline Runner (end-to-end execution)
-- **v10.4** - Detailed results viewers (requirements, architecture, technology, validation, quality)
-- **v11.0** - Real-time WebSocket pipeline progress
+- **v10.4** - Results Center (read-only browsing of all pipeline artifacts)
+- **v11.0** - Architecture visualization (diagrams, charts)
+- **v12.0** - Export center (PDF, Markdown, JSON reports)
 
 ## License
 

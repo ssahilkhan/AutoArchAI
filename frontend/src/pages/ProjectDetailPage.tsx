@@ -6,6 +6,7 @@ import {
   CalendarIcon,
   UserIcon,
   PlayIcon,
+  ChartBarIcon,
 } from "@heroicons/react/24/outline";
 import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog } from "@/components";
 import { useProject, useDeleteProject, useDocuments } from "@/hooks";
@@ -72,6 +73,9 @@ export function ProjectDetailPage() {
                 </div>
               </div>
             )}
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/results`)}>
+              <ChartBarIcon className="h-4 w-4 mr-1" /> Results
+            </Button>
             <Button variant="secondary" onClick={() => setShowEdit(true)}>
               <PencilIcon className="h-4 w-4" /> Edit
             </Button>

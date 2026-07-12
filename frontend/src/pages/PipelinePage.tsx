@@ -7,6 +7,7 @@ import { PageHeader, PageLoader, Button, Card } from "@/components";
 import {
   DocumentTextIcon,
   ArrowLeftIcon,
+  ChartBarIcon,
 } from "@heroicons/react/24/outline";
 
 export function PipelinePage() {
@@ -71,15 +72,23 @@ export function PipelinePage() {
 
       {/* Pipeline runner */}
       {firstDoc ? (
-        <PipelineRunner
-          state={state}
-          summary={summary}
-          onStart={run}
-          onRetry={retry}
-          onCancel={cancel}
-          showSummary={showSummary && state.isComplete}
-          onDismissSummary={handleDismissSummary}
-        />
+        <>
+          <PipelineRunner
+            state={state}
+            summary={summary}
+            onStart={run}
+            onRetry={retry}
+            onCancel={cancel}
+            showSummary={showSummary && state.isComplete}
+            onDismissSummary={handleDismissSummary}
+          />
+          {state.isComplete && (
+            <Button onClick={() => navigate(`/projects/${projectId}/results`)} className="mt-4">
+              <ChartBarIcon className="h-4 w-4 mr-1.5" />
+              View Results
+            </Button>
+          )}
+        </>
       ) : (
         <Card className="flex flex-col items-center justify-center py-12">
           <DocumentTextIcon className="h-12 w-12 text-gray-700" />
