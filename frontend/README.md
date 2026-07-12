@@ -277,6 +277,51 @@ Interactive graph visualization of the generated architecture model.
 | `GET /api/projects/{id}/architecture-model` | Model metadata + elements/relationships |
 | `GET /api/architecture/{modelId}/graph` | Graph data with pre-computed node degrees |
 
+## Executive Dashboard
+
+Professional single-page summary of the entire AI analysis. Understand your project in seconds.
+
+### Access
+
+- From **Project Detail** → click "Dashboard" button
+- Direct URL: `/projects/:id/executive-dashboard`
+
+### Dashboard Sections
+
+| Section | Content |
+|---------|---------|
+| **Project Summary** | Name, status, documents, requirements, decisions, technologies |
+| **Architecture Overview** | Elements, relationships, model validity, validation errors |
+| **Quality Summary** | Overall score ring, maintainability/security/performance/scalability bars, technical debt |
+| **Validation Summary** | Compliance ring, coverage, risk score, critical issues, warnings |
+| **Technology Summary** | Technology chips, alternatives count, compatibility |
+| **AI Executive Summary** | Strengths, weaknesses, risks, recommendations — derived from backend data |
+
+### Reusable Dashboard Widgets
+
+| Widget | Description |
+|--------|-------------|
+| `ProgressRing` | SVG circular progress with animated stroke |
+| `MetricTile` | Icon + label + value metric card |
+| `StatusChip` | Colored status pill |
+| `SummarySection` | Titled card container |
+| `ScoreBar` | Horizontal progress bar with label |
+
+### Data Sources
+
+All data is read from existing backend endpoints — no new API calls. The dashboard composes:
+
+| Endpoint | Dashboard Section |
+|----------|-------------------|
+| `GET /api/projects/{id}` | Project metadata |
+| `GET /api/projects/{id}/documents` | Document count |
+| `GET /api/projects/{id}/requirements` | Requirements list |
+| `GET /api/projects/{id}/decisions` | Decisions list |
+| `GET /api/projects/{id}/architecture-model` | Architecture stats |
+| `GET /api/projects/{id}/technology-recommendations` | Technology list |
+| `GET /api/projects/{id}/validation` | Validation metrics |
+| `GET /api/projects/{id}/quality` | Quality scores |
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -288,6 +333,7 @@ Interactive graph visualization of the generated architecture model.
 - **v10.3** - AI Pipeline Runner (end-to-end execution)
 - **v10.4** - Results Center (read-only browsing of all pipeline artifacts)
 - **v10.5** - Architecture Visualization Studio (interactive graph rendering)
+- **v10.6** - Executive Dashboard (project summary + AI insights)
 - **v11.0** - Export center (PDF, Markdown, JSON reports)
 - **v12.0** - Real-time collaboration features
 
