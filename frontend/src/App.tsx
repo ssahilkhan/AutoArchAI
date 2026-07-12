@@ -17,6 +17,7 @@ import { ReportsPage } from "@/pages/ReportsPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { ProfilePage } from "@/pages/ProfilePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { PipelinePage } from "@/pages/PipelinePage";
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
           <Route path="/projects/:projectId/documents" element={<DocumentsPage />} />
+          <Route path="/projects/:projectId/pipeline" element={<PipelinePage />} />
           <Route path="/projects/:projectId/requirements" element={<RequirementsPage />} />
           <Route path="/projects/:projectId/architecture" element={<ArchitecturePage />} />
           <Route path="/projects/:projectId/technology" element={<TechnologyPage />} />

@@ -5,6 +5,7 @@ import {
   TrashIcon,
   CalendarIcon,
   UserIcon,
+  PlayIcon,
 } from "@heroicons/react/24/outline";
 import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog } from "@/components";
 import { useProject, useDeleteProject, useDocuments } from "@/hooks";
@@ -57,6 +58,20 @@ export function ProjectDetailPage() {
         description={project.projectDescription || "No description"}
         actions={
           <div className="flex items-center gap-2">
+            {documents && documents.length > 0 ? (
+              <Button onClick={() => navigate(`/projects/${projectId}/pipeline`)}>
+                <PlayIcon className="h-4 w-4 mr-1" /> Analyze
+              </Button>
+            ) : (
+              <div className="group relative">
+                <Button disabled>
+                  <PlayIcon className="h-4 w-4 mr-1" /> Analyze
+                </Button>
+                <div className="pointer-events-none absolute right-0 top-full z-10 mt-1 hidden w-64 rounded-lg border border-gray-700 bg-gray-800 p-2 text-xs text-gray-400 shadow-lg group-hover:block">
+                  Upload an SRS document before running analysis.
+                </div>
+              </div>
+            )}
             <Button variant="secondary" onClick={() => setShowEdit(true)}>
               <PencilIcon className="h-4 w-4" /> Edit
             </Button>

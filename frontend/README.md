@@ -162,6 +162,49 @@ Upload, view, download, and delete project documents through the Web Studio.
 - **Download**: Click the download icon to save the latest version
 - **Delete**: Click the delete icon → confirm → document and all versions removed
 
+## AI Pipeline Execution
+
+Run the full architecture analysis pipeline from the Web Studio.
+
+### User Journey
+
+1. **Login** → Dashboard
+2. **Create/Open Project** → Project Detail
+3. **Upload SRS** → Documents page
+4. **Click "Analyze"** → Pipeline execution screen
+5. **Watch stages execute** → Real-time progress
+6. **View completion summary** → Results overview
+
+### Pipeline Stages (Sequential)
+
+The pipeline executes 7 backend stages in order. Each stage depends on the previous:
+
+| # | Stage | API Endpoint | Description |
+|---|-------|-------------|-------------|
+| 1 | **RIM** | `POST /api/documents/{documentId}/parse` | Parse document into requirements, sections, keywords |
+| 2 | **HRRE** | `POST /api/projects/{id}/documents/{docId}/reason` | AI reasoning: find ambiguities, conflicts, gaps |
+| 3 | **ESADE** | `POST /api/projects/{id}/decisions` | Generate architecture decisions |
+| 4 | **IAME** | `POST /api/projects/{id}/architecture-model` | Build architecture model (nodes + edges) |
+| 5 | **ITRE** | `POST /api/projects/{id}/technology-recommendations` | Recommend technologies |
+| 6 | **AVCE** | `POST /api/projects/{id}/validate?modelId={uuid}` | Validate architecture (needs model ID) |
+| 7 | **AQIE** | `POST /api/projects/{id}/quality?validationReportId={uuid}` | Quality assessment (needs validation report ID) |
+
+### Stage Statuses
+
+| Status | Description |
+|--------|-------------|
+| `waiting` | Not yet started, waiting for previous stages |
+| `running` | Currently executing (animated spinner) |
+| `completed` | Finished successfully (green check) |
+| `failed` | Encountered an error (red X, stops pipeline) |
+
+### Error Handling
+
+- Pipeline stops immediately on stage failure
+- Failed stage shows error message from the backend
+- User can click **Retry Analysis** to restart from Stage 1
+- UI never enters an inconsistent state
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -170,9 +213,9 @@ Upload, view, download, and delete project documents through the Web Studio.
 
 - **v10.1** - Authentication + Project Management
 - **v10.2** - Document upload and management
-- **v10.3** - Architecture model visualization
-- **v10.4** - Validation results dashboard
-- **v11.0** - Full AI pipeline integration with real-time progress
+- **v10.3** - AI Pipeline Runner (end-to-end execution)
+- **v10.4** - Detailed results viewers (requirements, architecture, technology, validation, quality)
+- **v11.0** - Real-time WebSocket pipeline progress
 
 ## License
 

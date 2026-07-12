@@ -15,3 +15,4 @@ export { CreateProjectModal } from "./CreateProjectModal";
 export { EditProjectModal } from "./EditProjectModal";
 export { UploadDropzone } from "./UploadDropzone";
 export { DocumentCard } from "./DocumentCard";
+export { PipelineRunner, PipelineStage, PipelineProgress, StageStatusBadge, PipelineSummaryCard } from "./pipeline";

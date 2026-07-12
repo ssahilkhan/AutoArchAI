@@ -2,3 +2,4 @@ export { useTheme } from "./useTheme";
 export { useProjects, useProject, useCreateProject, useUpdateProject, useDeleteProject } from "./useProjects";
 export { useCurrentUser } from "./useUser";
 export { useDocuments, useDocument, useUploadDocument, useDeleteDocument, useDownloadDocument } from "./useDocuments";
+export { usePipeline } from "./usePipeline";
