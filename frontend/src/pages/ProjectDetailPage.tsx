@@ -1,21 +1,114 @@
-import { useParams } from "react-router-dom";
-import { PageHeader, Card, CardTitle, StatusBadge } from "@/components";
+import { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import {
+  PencilIcon,
+  TrashIcon,
+  CalendarIcon,
+  UserIcon,
+} from "@heroicons/react/24/outline";
+import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog } from "@/components";
+import { useProject, useDeleteProject } from "@/hooks";
+import { formatDate } from "@/utils";
+import { EditProjectModal } from "@/components/EditProjectModal";
 
-const stages = ["Documents", "Requirements", "Decisions", "Model", "Technology", "Validation", "Quality"];
+const pipelineStages = [
+  "Documents",
+  "Requirements",
+  "Decisions",
+  "Architecture Model",
+  "Technology",
+  "Validation",
+  "Quality",
+];
 
 export function ProjectDetailPage() {
-  const { projectId } = useParams();
+  const { projectId } = useParams<{ projectId: string }>();
+  const navigate = useNavigate();
+  const { data: project, isLoading, error } = useProject(projectId);
+  const deleteProject = useDeleteProject();
+  const [showEdit, setShowEdit] = useState(false);
+  const [showDelete, setShowDelete] = useState(false);
+
+  const handleDelete = async () => {
+    if (!projectId) return;
+    await deleteProject.mutateAsync(projectId);
+    navigate("/projects");
+  };
+
+  if (isLoading) {
+    return <PageLoader text="Loading project..." />;
+  }
+
+  if (error || !project) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center">
+        <h2 className="text-xl font-semibold text-gray-300">Project not found</h2>
+        <p className="mt-2 text-sm text-gray-500">This project may have been deleted or you don't have access.</p>
+        <Button className="mt-6" onClick={() => navigate("/projects")}>Back to Projects</Button>
+      </div>
+    );
+  }
+
   return (
     <div>
-      <PageHeader title="Project Overview" description={`Project ${projectId?.slice(0, 8)}...`} />
+      <PageHeader
+        title={project.projectName}
+        description={project.projectDescription || "No description"}
+        actions={
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" onClick={() => setShowEdit(true)}>
+              <PencilIcon className="h-4 w-4" /> Edit
+            </Button>
+            <Button variant="danger" onClick={() => setShowDelete(true)}>
+              <TrashIcon className="h-4 w-4" /> Delete
+            </Button>
+          </div>
+        }
+      />
+
+      <div className="mb-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+        <Card padding>
+          <p className="text-gray-400">Status</p>
+          <StatusBadge
+            variant={project.projectStatus === "ACTIVE" ? "success" : project.projectStatus === "COMPLETED" ? "info" : project.projectStatus === "ARCHIVED" ? "warning" : "neutral"}
+            className="mt-1"
+          >
+            {project.projectStatus}
+          </StatusBadge>
+        </Card>
+        <Card padding>
+          <p className="text-gray-400">Created</p>
+          <div className="mt-1 flex items-center gap-1 text-gray-200">
+            <CalendarIcon className="h-4 w-4 text-gray-500" />
+            {formatDate(project.createdAt)}
+          </div>
+        </Card>
+        <Card padding>
+          <p className="text-gray-400">Updated</p>
+          <div className="mt-1 flex items-center gap-1 text-gray-200">
+            <CalendarIcon className="h-4 w-4 text-gray-500" />
+            {formatDate(project.updatedAt)}
+          </div>
+        </Card>
+        <Card padding>
+          <p className="text-gray-400">Owner</p>
+          <div className="mt-1 flex items-center gap-1 text-gray-200">
+            <UserIcon className="h-4 w-4 text-gray-500" />
+            You
+          </div>
+        </Card>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardTitle>Pipeline Progress</CardTitle>
           <div className="mt-4 space-y-3">
-            {stages.map((s, i) => (
-              <div key={s} className="flex items-center gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs text-gray-400">{i + 1}</span>
-                <span className="flex-1 text-sm text-gray-300">{s}</span>
+            {pipelineStages.map((stage, i) => (
+              <div key={stage} className="flex items-center gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs text-gray-400">
+                  {i + 1}
+                </span>
+                <span className="flex-1 text-sm text-gray-300">{stage}</span>
                 <StatusBadge variant="neutral">Pending</StatusBadge>
               </div>
             ))}
@@ -29,15 +122,27 @@ export function ProjectDetailPage() {
               ["Requirements", "0"],
               ["Decisions", "0"],
               ["Findings", "0"],
-            ].map(([l, v]) => (
-              <div key={l} className="flex justify-between text-sm">
-                <span className="text-gray-400">{l}</span>
-                <span className="font-medium text-gray-200">{v}</span>
+            ].map(([label, value]) => (
+              <div key={label} className="flex justify-between text-sm">
+                <span className="text-gray-400">{label}</span>
+                <span className="font-medium text-gray-200">{value}</span>
               </div>
             ))}
           </div>
         </Card>
       </div>
+
+      <EditProjectModal open={showEdit} onClose={() => setShowEdit(false)} project={project} />
+
+      <ConfirmDialog
+        open={showDelete}
+        onClose={() => setShowDelete(false)}
+        onConfirm={handleDelete}
+        title="Delete Project"
+        message={`Are you sure you want to delete "${project.projectName}"? This will permanently remove all project data. This action cannot be undone.`}
+        confirmLabel="Delete"
+        loading={deleteProject.isPending}
+      />
     </div>
   );
 }

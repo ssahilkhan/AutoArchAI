@@ -11,3 +11,5 @@ export { Toast } from "./ui/Toast";
 export { ConfirmDialog } from "./ui/ConfirmDialog";
 export { Breadcrumbs } from "./layout/Breadcrumbs";
 export { NotificationArea } from "./layout/NotificationArea";
+export { CreateProjectModal } from "./CreateProjectModal";
+export { EditProjectModal } from "./EditProjectModal";

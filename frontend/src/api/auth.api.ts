@@ -43,7 +43,10 @@ export const authApi = {
     apiClient.post<ApiResponse<LoginResponse>>("/api/auth/login", data).then((r) => r.data),
 
   register: (data: RegisterRequest) =>
-    apiClient.post<ApiResponse<UserProfile>>("/api/auth/register", data).then((r) => r.data),
+    apiClient.post<ApiResponse<LoginResponse>>("/api/auth/register", data).then((r) => r.data),
+
+  logout: () =>
+    apiClient.post<ApiResponse<null>>("/api/auth/logout").then((r) => r.data),
 
   getMe: () =>
     apiClient.get<ApiResponse<UserProfile>>("/api/users/me").then((r) => r.data),

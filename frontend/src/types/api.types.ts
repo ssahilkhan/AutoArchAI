@@ -21,3 +21,18 @@ export interface ApiError {
   timestamp: string;
   path: string;
 }
+
+export interface ProjectResponse {
+  id: string;
+  ownerId: string;
+  projectName: string;
+  projectDescription: string | null;
+  projectStatus: "DRAFT" | "ACTIVE" | "ARCHIVED" | "COMPLETED";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectRequest {
+  projectName: string;
+  projectDescription?: string;
+}

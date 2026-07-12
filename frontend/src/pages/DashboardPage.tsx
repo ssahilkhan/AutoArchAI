@@ -1,40 +1,56 @@
+import { useNavigate } from "react-router-dom";
 import {
   FolderIcon,
   DocumentIcon,
   CpuChipIcon,
   CheckCircleIcon,
   PlusIcon,
+  ArrowRightIcon,
 } from "@heroicons/react/24/outline";
-import { Link } from "react-router-dom";
-import { Card, CardTitle, PageHeader, Button } from "@/components";
-
-const stats = [
-  { label: "Total Projects", value: "—", icon: FolderIcon, color: "text-primary-400" },
-  { label: "Documents", value: "—", icon: DocumentIcon, color: "text-blue-400" },
-  { label: "AI Analyses", value: "—", icon: CpuChipIcon, color: "text-purple-400" },
-  { label: "Validations", value: "—", icon: CheckCircleIcon, color: "text-green-400" },
-];
+import { Card, CardTitle, PageHeader, Button, PageLoader, EmptyState } from "@/components";
+import { useProjects, useCurrentUser } from "@/hooks";
+import { useAuthStore } from "@/store";
+import { formatDate } from "@/utils";
 
 const pipelineStages = [
-  { name: "Document Upload", status: "pending" as const },
-  { name: "Requirement Extraction", status: "pending" as const },
-  { name: "AI Reasoning", status: "pending" as const },
-  { name: "Architecture Decisions", status: "pending" as const },
-  { name: "Technology Recommendations", status: "pending" as const },
-  { name: "Validation", status: "pending" as const },
-  { name: "Quality Assessment", status: "pending" as const },
+  "Document Upload",
+  "Requirement Extraction",
+  "AI Reasoning",
+  "Architecture Decisions",
+  "Technology Recommendations",
+  "Validation",
+  "Quality Assessment",
 ];
 
 export function DashboardPage() {
+  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  const { data: projects, isLoading: projectsLoading } = useProjects();
+  useCurrentUser();
+
+  const recentProjects = projects?.slice(0, 5) ?? [];
+  const projectCount = projects?.length ?? 0;
+
+  const stats = [
+    { label: "Total Projects", value: projectCount.toString(), icon: FolderIcon, color: "text-primary-400" },
+    { label: "Documents", value: "—", icon: DocumentIcon, color: "text-blue-400" },
+    { label: "AI Analyses", value: "—", icon: CpuChipIcon, color: "text-purple-400" },
+    { label: "Validations", value: "—", icon: CheckCircleIcon, color: "text-green-400" },
+  ];
+
+  if (projectsLoading) {
+    return <PageLoader text="Loading dashboard..." />;
+  }
+
   return (
     <div>
       <PageHeader
-        title="Dashboard"
-        description="Welcome to AutoArchAI — your intelligent architecture platform."
+        title={`Welcome, ${user?.firstName ?? "there"}`}
+        description="Your intelligent architecture platform at a glance."
         actions={
-          <Link to="/projects">
-            <Button><PlusIcon className="h-4 w-4" /> New Project</Button>
-          </Link>
+          <Button onClick={() => navigate("/projects")}>
+            <PlusIcon className="h-4 w-4" /> New Project
+          </Button>
         }
       />
 
@@ -57,12 +73,12 @@ export function DashboardPage() {
           <CardTitle>AI Pipeline</CardTitle>
           <p className="mb-4 text-sm text-gray-400">Upload a document to start the pipeline.</p>
           <div className="space-y-3">
-            {pipelineStages.map((stage, i) => (
-              <div key={stage.name} className="flex items-center gap-3">
+            {pipelineStages.map((name, i) => (
+              <div key={name} className="flex items-center gap-3">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs font-medium text-gray-400">
                   {i + 1}
                 </span>
-                <span className="flex-1 text-sm text-gray-300">{stage.name}</span>
+                <span className="flex-1 text-sm text-gray-300">{name}</span>
                 <span className="text-xs text-gray-600">Pending</span>
               </div>
             ))}
@@ -70,15 +86,48 @@ export function DashboardPage() {
         </Card>
 
         <Card>
-          <CardTitle>Recent Projects</CardTitle>
-          <p className="mb-4 text-sm text-gray-400">Your recently active projects.</p>
-          <div className="flex flex-col items-center justify-center py-12 text-center">
-            <FolderIcon className="mb-2 h-10 w-10 text-gray-700" />
-            <p className="text-sm text-gray-500">No projects yet</p>
-            <Link to="/projects" className="mt-2 text-sm text-primary-400 hover:underline">
-              Create your first project
-            </Link>
+          <div className="mb-4 flex items-center justify-between">
+            <CardTitle>Recent Projects</CardTitle>
+            {projectCount > 0 && (
+              <button
+                onClick={() => navigate("/projects")}
+                className="flex items-center gap-1 text-sm text-primary-400 hover:text-primary-300"
+              >
+                View all <ArrowRightIcon className="h-4 w-4" />
+              </button>
+            )}
           </div>
+
+          {recentProjects.length === 0 ? (
+            <EmptyState
+              icon={<FolderIcon className="h-10 w-10" />}
+              title="No projects yet"
+              description="Create your first project to get started."
+              action={
+                <Button size="sm" onClick={() => navigate("/projects")}>
+                  <PlusIcon className="h-4 w-4" /> Create Project
+                </Button>
+              }
+            />
+          ) : (
+            <div className="space-y-3">
+              {recentProjects.map((project) => (
+                <button
+                  key={project.id}
+                  onClick={() => navigate(`/projects/${project.id}`)}
+                  className="flex w-full items-center justify-between rounded-lg border border-gray-800 bg-gray-800/50 p-3 text-left transition-colors hover:border-gray-700 hover:bg-gray-800"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-gray-200">{project.projectName}</p>
+                    <p className="mt-0.5 text-xs text-gray-500">
+                      {project.projectStatus} · {formatDate(project.createdAt)}
+                    </p>
+                  </div>
+                  <ArrowRightIcon className="h-4 w-4 shrink-0 text-gray-600" />
+                </button>
+              ))}
+            </div>
+          )}
         </Card>
       </div>
     </div>

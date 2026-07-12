@@ -1,6 +1,6 @@
 # AutoArchAI Web Studio
 
-A modern web interface for the AutoArchAI intelligent architecture platform. Upload documents, run the AI pipeline, and visualize architecture decisions through an interactive dashboard.
+A modern web interface for the AutoArchAI intelligent architecture platform. Register, log in, manage projects, and run the AI pipeline through an interactive dashboard.
 
 ## Tech Stack
 
@@ -124,13 +124,25 @@ The backend exposes 50+ endpoints across 7 modules:
 | Validation | `/api/validation` | Architecture validation |
 | Quality | `/api/quality` | Quality assessment |
 
+## Authentication Flow
+
+1. **Register**: Create account with first name, last name, email, password (min 8 chars)
+2. **Login**: Authenticate with email/password, receive JWT access + refresh tokens
+3. **Persistent Login**: Tokens stored in localStorage; user profile hydrated on page load via `GET /api/users/me`
+4. **Token Refresh**: Automatic token refresh on 401 responses via Axios interceptor
+5. **Logout**: Clear tokens and redirect to login
+
+### Protected Routes
+
+All routes except `/login`, `/register`, and `/health` require authentication. Unauthenticated users are automatically redirected to `/login`.
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
 
 ## Roadmap
 
-- **v10.1** - Project management (create, list, detail pages)
+- **v10.1** - Authentication + Project Management
 - **v10.2** - Document upload and management UI
 - **v10.3** - Architecture model visualization
 - **v10.4** - Validation results dashboard
