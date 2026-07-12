@@ -36,3 +36,49 @@ export interface ProjectRequest {
   projectName: string;
   projectDescription?: string;
 }
+
+export interface DocumentMetadata {
+  pageCount: number | null;
+  wordCount: number | null;
+  characterCount: number | null;
+  lineCount: number | null;
+  paragraphCount: number | null;
+  language: string | null;
+  encoding: string | null;
+  processingStatus: "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED";
+}
+
+export interface DocumentVersion {
+  versionNumber: number;
+  fileSize: number;
+  checksumSha256: string;
+  uploadedBy: string;
+  uploadedAt: string;
+}
+
+export interface DocumentResponse {
+  id: string;
+  projectId: string;
+  originalFilename: string;
+  fileExtension: string;
+  mimeType: string;
+  fileSize: number;
+  uploadStatus: "UPLOADED" | "VALIDATING" | "STORED" | "FAILED" | "ARCHIVED";
+  currentVersion: number;
+  checksumSha256: string;
+  metadata: DocumentMetadata | null;
+  versions: DocumentVersion[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DocumentUploadResponse {
+  documentId: string;
+  projectId: string;
+  originalFilename: string;
+  fileExtension: string;
+  fileSize: number;
+  checksumSha256: string;
+  versionNumber: number;
+  status: string;
+}

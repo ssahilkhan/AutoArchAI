@@ -4,5 +4,6 @@ export {
   formatDateTime,
   formatNumber,
   formatPercent,
+  formatFileSize,
   truncate,
 } from "./format";

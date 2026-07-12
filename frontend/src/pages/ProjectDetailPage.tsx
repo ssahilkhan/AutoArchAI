@@ -7,7 +7,7 @@ import {
   UserIcon,
 } from "@heroicons/react/24/outline";
 import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog } from "@/components";
-import { useProject, useDeleteProject } from "@/hooks";
+import { useProject, useDeleteProject, useDocuments } from "@/hooks";
 import { formatDate } from "@/utils";
 import { EditProjectModal } from "@/components/EditProjectModal";
 
@@ -25,6 +25,7 @@ export function ProjectDetailPage() {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
   const { data: project, isLoading, error } = useProject(projectId);
+  const { data: documents } = useDocuments(projectId);
   const deleteProject = useDeleteProject();
   const [showEdit, setShowEdit] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
@@ -108,8 +109,21 @@ export function ProjectDetailPage() {
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs text-gray-400">
                   {i + 1}
                 </span>
-                <span className="flex-1 text-sm text-gray-300">{stage}</span>
-                <StatusBadge variant="neutral">Pending</StatusBadge>
+                {i === 0 && projectId ? (
+                  <button
+                    onClick={() => navigate(`/projects/${projectId}/documents`)}
+                    className="flex-1 text-sm text-primary-400 hover:text-primary-300 text-left"
+                  >
+                    {stage}
+                  </button>
+                ) : (
+                  <span className="flex-1 text-sm text-gray-300">{stage}</span>
+                )}
+                {i === 0 && documents && documents.length > 0 ? (
+                  <StatusBadge variant="success">{documents.length}</StatusBadge>
+                ) : (
+                  <StatusBadge variant="neutral">Pending</StatusBadge>
+                )}
               </div>
             ))}
           </div>
@@ -118,7 +132,7 @@ export function ProjectDetailPage() {
           <CardTitle>Quick Stats</CardTitle>
           <div className="mt-4 space-y-4">
             {[
-              ["Documents", "0"],
+              ["Documents", documents?.length?.toString() ?? "0"],
               ["Requirements", "0"],
               ["Decisions", "0"],
               ["Findings", "0"],

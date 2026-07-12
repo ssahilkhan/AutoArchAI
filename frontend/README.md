@@ -136,6 +136,32 @@ The backend exposes 50+ endpoints across 7 modules:
 
 All routes except `/login`, `/register`, and `/health` require authentication. Unauthenticated users are automatically redirected to `/login`.
 
+## Document Management
+
+Upload, view, download, and delete project documents through the Web Studio.
+
+### Supported File Types
+
+| Type | Extension | Max Size |
+|------|-----------|----------|
+| PDF | `.pdf` | 50 MB |
+| Word Document | `.docx` | 50 MB |
+| Plain Text | `.txt` | 50 MB |
+
+### Upload Flow
+
+1. Navigate to a project → click "Documents" in the sidebar
+2. Drag & drop a file or click the upload zone to browse
+3. File is validated (type, size) client-side before upload
+4. Upload progress is displayed in real-time
+5. Duplicate files (same SHA-256 checksum) are rejected with a 409 error
+6. After upload, document metadata (page count, word count) is extracted server-side
+
+### Document Actions
+
+- **Download**: Click the download icon to save the latest version
+- **Delete**: Click the delete icon → confirm → document and all versions removed
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -143,7 +169,7 @@ All routes except `/login`, `/register`, and `/health` require authentication. U
 ## Roadmap
 
 - **v10.1** - Authentication + Project Management
-- **v10.2** - Document upload and management UI
+- **v10.2** - Document upload and management
 - **v10.3** - Architecture model visualization
 - **v10.4** - Validation results dashboard
 - **v11.0** - Full AI pipeline integration with real-time progress
