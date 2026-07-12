@@ -1,7 +1,9 @@
 import { useArchitectureModel } from "@/hooks/useResults";
 import type { ArchitectureElementDto } from "@/types/results.types";
 import { SectionHeader, MetricCard, ResultCard, TabEmpty } from "@/components/results";
-import { Card, Loader, StatusBadge } from "@/components";
+import { Card, Loader, StatusBadge, Button } from "@/components";
+import { useNavigate } from "react-router-dom";
+import { ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 
 const typeColor: Record<string, string> = {
   COMPONENT: "text-blue-400 bg-blue-500/10 border-blue-500/20",
@@ -29,6 +31,7 @@ const relColor: Record<string, string> = {
 
 export function ArchitectureModelTab({ projectId }: { projectId: string }) {
   const { data: model, isLoading, error } = useArchitectureModel(projectId);
+  const navigate = useNavigate();
 
   if (isLoading) return <Card><Loader text="Loading architecture model..." /></Card>;
   if (error) return <Card><TabEmpty text="Failed to load architecture model" /></Card>;
@@ -51,9 +54,15 @@ export function ArchitectureModelTab({ projectId }: { projectId: string }) {
             <h4 className="text-sm font-semibold text-gray-200">{model.modelName}</h4>
             <p className="text-xs text-gray-500">{model.description}</p>
           </div>
-          <StatusBadge variant={model.isValid ? "success" : "danger"}>
-            {model.isValid ? "Valid" : "Invalid"}
-          </StatusBadge>
+          <div className="flex items-center gap-2">
+            <StatusBadge variant={model.isValid ? "success" : "danger"}>
+              {model.isValid ? "Valid" : "Invalid"}
+            </StatusBadge>
+            <Button size="sm" onClick={() => navigate(`/projects/${projectId}/architecture-studio`)}>
+              <ArrowsPointingOutIcon className="h-3.5 w-3.5 mr-1" />
+              Open Visualization
+            </Button>
+          </div>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <MetricCard label="Elements" value={model.elementCount} />

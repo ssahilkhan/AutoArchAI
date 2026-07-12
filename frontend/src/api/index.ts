@@ -5,3 +5,4 @@ export { projectsApi } from "./projects.api";
 export { documentsApi } from "./documents.api";
 export { pipelineApi } from "./pipeline.api";
 export { resultsApi } from "./results.api";
+export { visualizationApi } from "./visualization.api";

@@ -17,3 +17,4 @@ export { UploadDropzone } from "./UploadDropzone";
 export { DocumentCard } from "./DocumentCard";
 export { PipelineRunner, PipelineStage, PipelineProgress, StageStatusBadge, PipelineSummaryCard } from "./pipeline";
 export { SectionHeader, MetricCard, ScoreBadge, ConfidenceBadge, SeverityBadge, ResultCard, TabEmpty } from "./results";
+export { GraphViewer, ElementDetailsPanel, SummaryPanel, SearchBar } from "./visualization";

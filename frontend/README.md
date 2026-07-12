@@ -236,6 +236,47 @@ After the pipeline completes, browse all generated artifacts through the Results
 | `GET /api/projects/{id}/validation` | Validation |
 | `GET /api/projects/{id}/quality` | Quality |
 
+## Architecture Visualization Studio
+
+Interactive graph visualization of the generated architecture model.
+
+### Access
+
+- From **Results Center → Architecture tab** → click "Open Visualization"
+- From **Project Detail** → navigate to architecture studio
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| **Graph Rendering** | React Flow-based node/edge visualization with smooth step edges |
+| **View Modes** | Component, Layer, Relationship, Dependency views |
+| **Search** | Search elements by name or type |
+| **Filter** | Filter by element type (Service, Database, API, etc.) |
+| **Selection** | Click a node to view details, connected elements highlighted |
+| **Zoom/Pan** | Mouse wheel zoom, drag to pan, fit-to-screen control |
+| **MiniMap** | Overview mini-map in bottom-right corner |
+| **Details Panel** | Right sidebar showing element details, attributes, relationships |
+| **Summary Panel** | Left sidebar with model stats, element/relationship type counts |
+
+### Visualization Controls
+
+| Control | Action |
+|---------|--------|
+| Mouse wheel | Zoom in/out |
+| Click + drag | Pan the canvas |
+| Click node | Select and show details |
+| Click pane | Deselect |
+| MiniMap | Navigate overview |
+| Controls | Zoom in, zoom out, fit view |
+
+### API Endpoints Consumed
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /api/projects/{id}/architecture-model` | Model metadata + elements/relationships |
+| `GET /api/architecture/{modelId}/graph` | Graph data with pre-computed node degrees |
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -246,8 +287,9 @@ After the pipeline completes, browse all generated artifacts through the Results
 - **v10.2** - Document upload and management
 - **v10.3** - AI Pipeline Runner (end-to-end execution)
 - **v10.4** - Results Center (read-only browsing of all pipeline artifacts)
-- **v11.0** - Architecture visualization (diagrams, charts)
-- **v12.0** - Export center (PDF, Markdown, JSON reports)
+- **v10.5** - Architecture Visualization Studio (interactive graph rendering)
+- **v11.0** - Export center (PDF, Markdown, JSON reports)
+- **v12.0** - Real-time collaboration features
 
 ## License
 
