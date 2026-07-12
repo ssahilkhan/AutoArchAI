@@ -8,6 +8,7 @@ import {
   PlayIcon,
   ChartBarIcon,
   PresentationChartLineIcon,
+  DocumentArrowDownIcon,
 } from "@heroicons/react/24/outline";
 import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog } from "@/components";
 import { useProject, useDeleteProject, useDocuments } from "@/hooks";
@@ -79,6 +80,9 @@ export function ProjectDetailPage() {
             </Button>
             <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/executive-dashboard`)}>
               <PresentationChartLineIcon className="h-4 w-4 mr-1" /> Dashboard
+            </Button>
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/export`)}>
+              <DocumentArrowDownIcon className="h-4 w-4 mr-1" /> Export
             </Button>
             <Button variant="secondary" onClick={() => setShowEdit(true)}>
               <PencilIcon className="h-4 w-4" /> Edit

@@ -322,6 +322,53 @@ All data is read from existing backend endpoints — no new API calls. The dashb
 | `GET /api/projects/{id}/validation` | Validation metrics |
 | `GET /api/projects/{id}/quality` | Quality scores |
 
+## Export & Report Center
+
+Centralized location for downloading every analysis report in multiple formats.
+
+### Access
+
+- From **Project Detail** → click "Export" button
+- From **Executive Dashboard** → click "Export" button
+- From **Results Center** → click "Export" button
+- Direct URL: `/projects/:id/export`
+
+### Supported Reports
+
+| Report | Formats | Backend Endpoint |
+|--------|---------|-----------------|
+| **Architecture Model** | JSON, YAML | `GET /api/architecture/{modelId}/export?format=` |
+| **Validation Report** | JSON, YAML, Markdown, HTML | `GET /api/projects/{id}/validation/export?format=` |
+| **Quality Report** | JSON, YAML, Markdown, HTML | `GET /api/projects/{id}/quality/report?format=` |
+| **Technology Recommendations** | JSON, YAML, Markdown | `GET /api/projects/{id}/technology-recommendations/export?format=` |
+
+### Export Flow
+
+1. Click a format badge on any report card
+2. Backend generates content in the selected format
+3. File is downloaded to your browser's default download location
+4. Export appears in the history table with status, size, and timestamp
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| **One-click download** | Click format badge to instantly generate and download |
+| **Export history** | Track all past exports with status, size, timestamp |
+| **Re-download** | Click "Re-download" in history to save a previous export again |
+| **Error handling** | Failed exports shown with error message, dismissible |
+| **Loading state** | Spinner on active export, disabled buttons during generation |
+
+### Reusable Components
+
+| Component | Description |
+|-----------|-------------|
+| `ExportCard` | Report type card with format badges and download triggers |
+| `FormatBadge` | Colored pill showing format (JSON, YAML, MD, HTML) |
+| `DownloadButton` | Animated download button with loading state |
+| `HistoryTable` | Sortable table of past exports with re-download links |
+| `ReportPreview` | Modal overlay for previewing report content (HTML renders as DOM) |
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -334,7 +381,8 @@ All data is read from existing backend endpoints — no new API calls. The dashb
 - **v10.4** - Results Center (read-only browsing of all pipeline artifacts)
 - **v10.5** - Architecture Visualization Studio (interactive graph rendering)
 - **v10.6** - Executive Dashboard (project summary + AI insights)
-- **v11.0** - Export center (PDF, Markdown, JSON reports)
+- **v10.7** - Export & Report Center (multi-format download)
+- **v11.0** - Real-time collaboration features
 - **v12.0** - Real-time collaboration features
 
 ## License

@@ -27,6 +27,7 @@ import {
   ArrowRightIcon,
   ChartBarIcon,
   CubeTransparentIcon,
+  DocumentArrowDownIcon,
 } from "@heroicons/react/24/outline";
 
 export function ExecutiveDashboardPage() {
@@ -109,6 +110,10 @@ export function ExecutiveDashboardPage() {
             <Button onClick={() => navigate(`/projects/${projectId}/results`)}>
               <ChartBarIcon className="h-4 w-4 mr-1.5" />
               Full Results
+            </Button>
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/export`)}>
+              <DocumentArrowDownIcon className="h-4 w-4 mr-1.5" />
+              Export
             </Button>
           </div>
         }

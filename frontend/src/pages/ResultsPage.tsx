@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useProject } from "@/hooks";
 import { PageHeader, PageLoader, Button } from "@/components";
-import { ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, DocumentArrowDownIcon } from "@heroicons/react/24/outline";
 import { RequirementsTab } from "@/components/results/RequirementsTab";
 import { DecisionsTab } from "@/components/results/DecisionsTab";
 import { ArchitectureModelTab } from "@/components/results/ModelTab";
@@ -43,10 +43,16 @@ export function ResultsPage() {
         title={`Results — ${project.projectName}`}
         description="Browse analysis results from the AI pipeline"
         actions={
-          <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}`)}>
-            <ArrowLeftIcon className="h-4 w-4 mr-1.5" />
-            Back to Project
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/export`)}>
+              <DocumentArrowDownIcon className="h-4 w-4 mr-1.5" />
+              Export
+            </Button>
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}`)}>
+              <ArrowLeftIcon className="h-4 w-4 mr-1.5" />
+              Back to Project
+            </Button>
+          </div>
         }
       />
 
