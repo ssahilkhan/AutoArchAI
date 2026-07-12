@@ -40,7 +40,7 @@ export function Toast({ variant = "info", message, onClose, duration = 5000 }: T
     )}>
       <Icon className="h-5 w-5 shrink-0" />
       <p className="text-sm font-medium">{message}</p>
-      <button onClick={() => setShow(false)} className="ml-2 shrink-0 rounded p-0.5 hover:bg-white/10">
+      <button onClick={() => setShow(false)} aria-label="Dismiss notification" className="ml-2 shrink-0 rounded p-0.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50">
         <XMarkIcon className="h-4 w-4" />
       </button>
     </div>

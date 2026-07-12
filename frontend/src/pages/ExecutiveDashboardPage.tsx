@@ -9,7 +9,7 @@ import {
   useQuality,
   useDocuments,
 } from "@/hooks";
-import { PageHeader, PageLoader, Button } from "@/components";
+import { PageHeader, PageLoader, Button, ErrorState } from "@/components";
 import {
   ProgressRing,
   MetricTile,
@@ -46,10 +46,11 @@ export function ExecutiveDashboardPage() {
   if (projectLoading) return <PageLoader text="Loading executive dashboard..." />;
   if (!project) {
     return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <h2 className="text-xl font-semibold text-gray-300">Project not found</h2>
-        <Button className="mt-4" onClick={() => navigate("/projects")}>Back to Projects</Button>
-      </div>
+      <ErrorState
+        title="Project not found"
+        description="This project may have been deleted or you don't have access."
+        onRetry={() => navigate("/projects")}
+      />
     );
   }
 
@@ -169,21 +170,21 @@ export function ExecutiveDashboardPage() {
                 <ScoreBar label="Coverage" score={coverageScore} />
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2">
-                    <p className="text-[10px] text-gray-600">Risk Score</p>
+                    <p className="text-xs text-gray-500">Risk Score</p>
                     <p className={`text-sm font-bold ${riskScore > 50 ? "text-red-400" : riskScore > 30 ? "text-amber-400" : "text-emerald-400"}`}>
                       {Math.round(riskScore)}%
                     </p>
                   </div>
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2">
-                    <p className="text-[10px] text-gray-600">Total Findings</p>
+                    <p className="text-xs text-gray-500">Total Findings</p>
                     <p className="text-sm font-bold text-gray-200">{validation?.totalFindings ?? 0}</p>
                   </div>
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2">
-                    <p className="text-[10px] text-gray-600">Critical Issues</p>
+                    <p className="text-xs text-gray-500">Critical Issues</p>
                     <p className={`text-sm font-bold ${criticalCount > 0 ? "text-red-400" : "text-emerald-400"}`}>{criticalCount}</p>
                   </div>
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2">
-                    <p className="text-[10px] text-gray-600">Warnings</p>
+                    <p className="text-xs text-gray-500">Warnings</p>
                     <p className={`text-sm font-bold ${highCount > 0 ? "text-amber-400" : "text-gray-200"}`}>{highCount}</p>
                   </div>
                 </div>
@@ -210,19 +211,19 @@ export function ExecutiveDashboardPage() {
                 <div className="grid grid-cols-3 gap-3">
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2 text-center">
                     <p className="text-lg font-bold text-gray-200">{technology.length}</p>
-                    <p className="text-[10px] text-gray-600">Total</p>
+                    <p className="text-xs text-gray-500">Total</p>
                   </div>
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2 text-center">
                     <p className="text-lg font-bold text-gray-200">
                       {technology.reduce((sum, t) => sum + (t.alternatives?.length ?? 0), 0)}
                     </p>
-                    <p className="text-[10px] text-gray-600">Alternatives</p>
+                    <p className="text-xs text-gray-500">Alternatives</p>
                   </div>
                   <div className="rounded-lg border border-gray-800 bg-gray-800/50 p-2 text-center">
                     <p className="text-lg font-bold text-emerald-400">
                       {validation?.technologyCheckCount ?? 0}
                     </p>
-                    <p className="text-[10px] text-gray-600">Compatible</p>
+                    <p className="text-xs text-gray-500">Compatible</p>
                   </div>
                 </div>
               </div>
@@ -297,7 +298,7 @@ function QuickLink({
   return (
     <button
       onClick={onClick}
-      className="flex w-full items-center justify-between rounded-lg border border-gray-800 bg-gray-800/50 px-3 py-2 text-left transition-colors hover:border-gray-700 hover:bg-gray-800"
+      className="flex w-full items-center justify-between rounded-lg border border-gray-800 bg-gray-800/50 px-3 py-2 text-left transition-colors hover:border-gray-700 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
     >
       <span className="text-sm text-gray-300">{label}</span>
       <div className="flex items-center gap-2">

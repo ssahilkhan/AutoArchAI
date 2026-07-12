@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useProject } from "@/hooks";
 import { useExport } from "@/hooks/useExport";
-import { PageHeader, PageLoader, Button } from "@/components";
+import { PageHeader, PageLoader, Button, EmptyState } from "@/components";
 import { ExportCard, HistoryTable } from "@/components/export";
 import { EXPORT_CONFIGS } from "@/types/export.types";
 import type { ExportFormat } from "@/types/export.types";
@@ -57,15 +57,15 @@ export function ExportCenterPage() {
 
       {/* Error banner */}
       {error && (
-        <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3">
+        <div role="alert" aria-live="assertive" className="mb-6 flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3">
           <ExclamationTriangleIcon className="h-5 w-5 shrink-0 text-red-400" />
           <p className="flex-1 text-sm text-red-300">{error}</p>
-          <button onClick={clearError} className="text-xs text-red-400 hover:text-red-300">Dismiss</button>
+          <button onClick={clearError} aria-label="Dismiss error" className="text-xs text-red-400 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50 rounded">Dismiss</button>
         </div>
       )}
 
       {/* Export cards grid */}
-      <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {EXPORT_CONFIGS.map((config) => (
           <ExportCard
             key={config.type}
@@ -97,11 +97,12 @@ export function ExportCenterPage() {
 
       {/* Empty state for history */}
       {history.length === 0 && (
-        <div className="mt-6 flex flex-col items-center rounded-xl border border-dashed border-gray-800 py-10 text-center">
-          <DocumentArrowDownIcon className="h-8 w-8 text-gray-700" />
-          <p className="mt-3 text-sm text-gray-500">No exports yet</p>
-          <p className="mt-1 text-xs text-gray-600">Click a format badge above to generate and download your first report.</p>
-        </div>
+        <EmptyState
+          icon={<DocumentArrowDownIcon className="h-10 w-10" />}
+          title="No exports yet"
+          description="Click a format badge above to generate and download your first report."
+          className="mt-6"
+        />
       )}
     </div>
   );

@@ -40,7 +40,7 @@ export function LoginPage() {
         <input
           type="email"
           {...register("email", { required: "Email is required" })}
-          className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
           placeholder="you@example.com"
         />
         {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>}
@@ -50,7 +50,7 @@ export function LoginPage() {
         <input
           type="password"
           {...register("password", { required: "Password is required" })}
-          className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
           placeholder="••••••••"
         />
         {errors.password && <p className="mt-1 text-xs text-red-400">{errors.password.message}</p>}

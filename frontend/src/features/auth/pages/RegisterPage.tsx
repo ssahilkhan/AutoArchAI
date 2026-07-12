@@ -40,23 +40,23 @@ export function RegisterPage() {
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="mb-1 block text-sm font-medium text-gray-300">First name</label>
-          <input {...register("firstName", { required: "First name is required" })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500" />
+          <input {...register("firstName", { required: "First name is required" })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50" />
           {errors.firstName && <p className="mt-1 text-xs text-red-400">{errors.firstName.message}</p>}
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-gray-300">Last name</label>
-          <input {...register("lastName", { required: "Last name is required" })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500" />
+          <input {...register("lastName", { required: "Last name is required" })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50" />
           {errors.lastName && <p className="mt-1 text-xs text-red-400">{errors.lastName.message}</p>}
         </div>
       </div>
       <div>
         <label className="mb-1 block text-sm font-medium text-gray-300">Email</label>
-        <input type="email" {...register("email", { required: "Email is required" })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500" />
+        <input type="email" {...register("email", { required: "Email is required" })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50" />
         {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>}
       </div>
       <div>
         <label className="mb-1 block text-sm font-medium text-gray-300">Password</label>
-        <input type="password" {...register("password", { required: "Password is required", minLength: { value: 8, message: "Password must be at least 8 characters" } })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500" />
+        <input type="password" {...register("password", { required: "Password is required", minLength: { value: 8, message: "Password must be at least 8 characters" } })} className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50" />
         {errors.password && <p className="mt-1 text-xs text-red-400">{errors.password.message}</p>}
       </div>
       <Button type="submit" loading={loading} className="w-full">Create account</Button>

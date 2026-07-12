@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useProject } from "@/hooks";
-import { PageHeader, PageLoader, Button } from "@/components";
+import { PageHeader, PageLoader, Button, ErrorState } from "@/components";
 import { ArrowLeftIcon, DocumentArrowDownIcon } from "@heroicons/react/24/outline";
 import { RequirementsTab } from "@/components/results/RequirementsTab";
 import { DecisionsTab } from "@/components/results/DecisionsTab";
@@ -30,10 +30,11 @@ export function ResultsPage() {
   if (isLoading) return <PageLoader text="Loading project..." />;
   if (!project) {
     return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <h2 className="text-xl font-semibold text-gray-300">Project not found</h2>
-        <Button className="mt-4" onClick={() => navigate("/projects")}>Back to Projects</Button>
-      </div>
+      <ErrorState
+        title="Project not found"
+        description="This project may have been deleted or you don't have access."
+        onRetry={() => navigate("/projects")}
+      />
     );
   }
 
@@ -57,12 +58,16 @@ export function ResultsPage() {
       />
 
       {/* Tab bar */}
-      <div className="mb-6 flex gap-1 overflow-x-auto rounded-lg border border-gray-800 bg-gray-900 p-1">
+      <div role="tablist" aria-label="Results sections" className="mb-6 flex gap-1 overflow-x-auto rounded-lg border border-gray-800 bg-gray-900 p-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            aria-controls={`tabpanel-${tab.id}`}
+            id={`tab-${tab.id}`}
             onClick={() => setActiveTab(tab.id)}
-            className={`whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 ${
               activeTab === tab.id
                 ? "bg-primary-600 text-white"
                 : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
@@ -74,7 +79,7 @@ export function ResultsPage() {
       </div>
 
       {/* Tab content */}
-      <div>
+      <div role="tabpanel" id={`tabpanel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
         {activeTab === "requirements" && <RequirementsTab projectId={projectId!} />}
         {activeTab === "decisions" && <DecisionsTab projectId={projectId!} />}
         {activeTab === "model" && <ArchitectureModelTab projectId={projectId!} />}

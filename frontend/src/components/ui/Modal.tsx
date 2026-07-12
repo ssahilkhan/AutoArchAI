@@ -28,7 +28,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
         {title && (
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-white">{title}</h2>
-            <button onClick={onClose} className="rounded-lg p-1 text-gray-400 hover:bg-gray-700">
+            <button onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-gray-400 hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50">
               <XMarkIcon className="h-5 w-5" />
             </button>
           </div>

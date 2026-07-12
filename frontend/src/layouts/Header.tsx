@@ -31,7 +31,8 @@ export function Header() {
       <div className="flex items-center gap-3">
         <button
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          className="rounded-lg p-2 text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+          aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
+          className="rounded-lg p-2 text-gray-400 hover:bg-gray-800 hover:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
         >
           {resolvedTheme === "dark" ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
         </button>
@@ -39,7 +40,10 @@ export function Header() {
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-300 hover:bg-gray-800"
+            aria-expanded={menuOpen}
+            aria-haspopup="true"
+            aria-label="User menu"
+            className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-300 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
           >
             <UserCircleIcon className="h-7 w-7" />
             <span className="hidden font-medium md:inline">
@@ -48,27 +52,30 @@ export function Header() {
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 top-full z-50 mt-1 w-56 rounded-xl border border-gray-700 bg-gray-800 py-1 shadow-xl">
+            <div role="menu" className="absolute right-0 top-full z-50 mt-1 w-56 rounded-xl border border-gray-700 bg-gray-800 py-1 shadow-xl">
               <div className="border-b border-gray-700 px-4 py-3">
                 <p className="text-sm font-medium text-white">{user?.firstName} {user?.lastName}</p>
                 <p className="text-xs text-gray-400">{user?.email}</p>
               </div>
               <button
+                role="menuitem"
                 onClick={() => { navigate("/profile"); setMenuOpen(false); }}
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:bg-gray-700"
+                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 focus-visible:outline-none focus-visible:bg-gray-700"
               >
                 Profile
               </button>
               <button
+                role="menuitem"
                 onClick={() => { navigate("/settings"); setMenuOpen(false); }}
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:bg-gray-700"
+                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 focus-visible:outline-none focus-visible:bg-gray-700"
               >
                 Settings
               </button>
               <div className="my-1 border-t border-gray-700" />
               <button
+                role="menuitem"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-400 hover:bg-gray-700"
+                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-400 hover:bg-gray-700 focus-visible:outline-none focus-visible:bg-gray-700"
               >
                 <ArrowRightOnRectangleIcon className="h-4 w-4" />
                 Sign out

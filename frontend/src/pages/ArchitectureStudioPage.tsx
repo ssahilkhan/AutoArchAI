@@ -5,7 +5,7 @@ import { GraphViewer } from "@/components/visualization/GraphViewer";
 import { ElementDetailsPanel } from "@/components/visualization/ElementDetailsPanel";
 import { SummaryPanel } from "@/components/visualization/SummaryPanel";
 import { SearchBar } from "@/components/visualization/SearchBar";
-import { PageHeader, PageLoader, Button, EmptyState, StatusBadge } from "@/components";
+import { PageHeader, PageLoader, Button, EmptyState, StatusBadge, ErrorState } from "@/components";
 import {
   ArrowLeftIcon,
   CubeIcon,
@@ -85,11 +85,11 @@ export function ArchitectureStudioPage() {
   if (isLoading) return <PageLoader text="Loading architecture..." />;
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <h2 className="text-xl font-semibold text-gray-300">Failed to load architecture</h2>
-        <p className="mt-2 text-sm text-gray-500">The architecture model could not be loaded.</p>
-        <Button className="mt-4" onClick={() => navigate(`/projects/${projectId}`)}>Back to Project</Button>
-      </div>
+      <ErrorState
+        title="Failed to load architecture"
+        description="The architecture model could not be loaded."
+        onRetry={() => navigate(`/projects/${projectId}`)}
+      />
     );
   }
 
@@ -127,16 +127,16 @@ export function ArchitectureStudioPage() {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-800 px-4 py-2">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate(`/projects/${projectId}`)}>
+          <Button variant="ghost" size="sm" onClick={() => navigate(`/projects/${projectId}`)} aria-label="Back to project">
             <ArrowLeftIcon className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-sm font-semibold text-gray-200">{model.modelName}</h1>
+            <h1 className="text-base font-semibold text-gray-200">{model.modelName}</h1>
             <div className="flex items-center gap-2">
               <StatusBadge variant={model.isValid ? "success" : "danger"}>
                 {model.isValid ? "Valid" : "Invalid"}
               </StatusBadge>
-              <span className="text-[11px] text-gray-600">
+              <span className="text-xs text-gray-500">
                 {graph.nodeCount} elements • {graph.edgeCount} relationships
               </span>
             </div>
@@ -150,7 +150,8 @@ export function ArchitectureStudioPage() {
               <button
                 key={vm.id}
                 onClick={() => setViewMode(vm.id)}
-                className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                aria-pressed={viewMode === vm.id}
+                className={`rounded px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 ${
                   viewMode === vm.id
                     ? "bg-primary-600 text-white"
                     : "text-gray-400 hover:text-gray-200"
@@ -161,7 +162,7 @@ export function ArchitectureStudioPage() {
             ))}
           </div>
 
-          <Button variant="ghost" size="sm" onClick={() => refetch()}>
+          <Button variant="ghost" size="sm" onClick={() => refetch()} aria-label="Refresh architecture">
             <ArrowPathIcon className="h-4 w-4" />
           </Button>
         </div>

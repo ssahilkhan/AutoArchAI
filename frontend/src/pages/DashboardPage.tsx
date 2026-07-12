@@ -91,7 +91,7 @@ export function DashboardPage() {
             {projectCount > 0 && (
               <button
                 onClick={() => navigate("/projects")}
-                className="flex items-center gap-1 text-sm text-primary-400 hover:text-primary-300"
+                className="flex items-center gap-1 text-sm text-primary-400 hover:text-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 rounded"
               >
                 View all <ArrowRightIcon className="h-4 w-4" />
               </button>
@@ -115,7 +115,7 @@ export function DashboardPage() {
                 <button
                   key={project.id}
                   onClick={() => navigate(`/projects/${project.id}`)}
-                  className="flex w-full items-center justify-between rounded-lg border border-gray-800 bg-gray-800/50 p-3 text-left transition-colors hover:border-gray-700 hover:bg-gray-800"
+                  className="flex w-full items-center justify-between rounded-lg border border-gray-800 bg-gray-800/50 p-3 text-left transition-colors hover:border-gray-700 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-gray-200">{project.projectName}</p>

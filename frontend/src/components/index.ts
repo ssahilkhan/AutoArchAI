@@ -3,6 +3,7 @@ export { Card, CardHeader, CardTitle } from "./ui/Card";
 export { Modal } from "./ui/Modal";
 export { Loader, PageLoader } from "./ui/Loader";
 export { EmptyState } from "./ui/EmptyState";
+export { ErrorState } from "./ui/ErrorState";
 export { PageHeader } from "./ui/PageHeader";
 export { SearchBox } from "./ui/SearchBox";
 export { StatusBadge } from "./ui/StatusBadge";

@@ -369,6 +369,30 @@ Centralized location for downloading every analysis report in multiple formats.
 | `HistoryTable` | Sortable table of past exports with re-download links |
 | `ReportPreview` | Modal overlay for previewing report content (HTML renders as DOM) |
 
+## Product Polish (v10.8)
+
+Professional-grade UX improvements across the entire Web Studio.
+
+### Improvements
+
+| Category | Changes |
+|----------|---------|
+| **Code Splitting** | All 18 pages lazy-loaded via `React.lazy()` + `<Suspense>`. Initial bundle reduced from 660KB to 607KB with 25+ async chunks. |
+| **Accessibility** | ARIA tab roles on Results page, `aria-label` on all icon-only buttons, `aria-expanded`/`aria-haspopup` on user menu, `aria-pressed` on view mode toggles, `aria-describedby` on disabled tooltip, `role="alert"` on error banners. |
+| **Focus Indicators** | Consistent `focus-visible:ring-2` across all interactive elements: Button, Sidebar NavLink, Header buttons, form inputs, tab buttons, raw buttons. |
+| **Error States** | New `ErrorState` component replaces 6 bare inline error layouts across pages. |
+| **Empty States** | PipelinePage and ExportCenterPage now use the shared `EmptyState` component. |
+| **Typography** | Ultra-small `text-[10px]` labels upgraded to `text-xs` for readability. Architecture Studio heading increased to `text-base`. |
+| **Responsive** | Project Detail page actions wrap on narrow screens. Architecture Studio view mode buttons use `text-xs`. |
+| **Consistent Spacing** | Normalized to `mb-6` / `gap-6` baseline across all pages. |
+| **Form Inputs** | Login/Register pages upgraded from `focus:ring-1` to `focus-visible:ring-2` for consistent focus behavior. |
+
+### New Components
+
+| Component | Description |
+|-----------|-------------|
+| `ErrorState` | Reusable error page with title, description, retry button. Replaces bare error layouts. |
+
 ## Screenshots
 
 > Screenshots will be added in future releases.
@@ -382,8 +406,8 @@ Centralized location for downloading every analysis report in multiple formats.
 - **v10.5** - Architecture Visualization Studio (interactive graph rendering)
 - **v10.6** - Executive Dashboard (project summary + AI insights)
 - **v10.7** - Export & Report Center (multi-format download)
+- **v10.8** - Product Polish (accessibility, code splitting, consistency)
 - **v11.0** - Real-time collaboration features
-- **v12.0** - Real-time collaboration features
 
 ## License
 

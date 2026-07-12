@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { usePipeline, useDocuments } from "@/hooks";
 import { useProject } from "@/hooks";
 import { PipelineRunner } from "@/components/pipeline";
-import { PageHeader, PageLoader, Button, Card } from "@/components";
+import { PageHeader, PageLoader, Button, Card, EmptyState, ErrorState } from "@/components";
 import {
   DocumentTextIcon,
   ArrowLeftIcon,
@@ -33,10 +33,11 @@ export function PipelinePage() {
 
   if (!project) {
     return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <h2 className="text-xl font-semibold text-gray-300">Project not found</h2>
-        <Button className="mt-4" onClick={() => navigate("/projects")}>Back to Projects</Button>
-      </div>
+      <ErrorState
+        title="Project not found"
+        description="This project may have been deleted or you don't have access."
+        onRetry={() => navigate("/projects")}
+      />
     );
   }
 
@@ -90,18 +91,16 @@ export function PipelinePage() {
           )}
         </>
       ) : (
-        <Card className="flex flex-col items-center justify-center py-12">
-          <DocumentTextIcon className="h-12 w-12 text-gray-700" />
-          <p className="mt-4 text-sm text-gray-400">
-            Upload an SRS document before running analysis.
-          </p>
-          <Button
-            className="mt-4"
-            onClick={() => navigate(`/projects/${projectId}/documents`)}
-          >
-            Go to Documents
-          </Button>
-        </Card>
+        <EmptyState
+          icon={<DocumentTextIcon className="h-12 w-12" />}
+          title="No document found"
+          description="Upload an SRS document before running analysis."
+          action={
+            <Button onClick={() => navigate(`/projects/${projectId}/documents`)}>
+              Go to Documents
+            </Button>
+          }
+        />
       )}
     </div>
   );

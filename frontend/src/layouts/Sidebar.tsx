@@ -36,7 +36,7 @@ function NavItem({ to, icon: Icon, label }: { to: string; icon: typeof HomeIcon;
       to={to}
       className={({ isActive }) =>
         cn(
-          "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+          "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950",
           isActive
             ? "bg-primary-600/10 text-primary-400"
             : "text-gray-400 hover:bg-gray-800 hover:text-gray-200",
@@ -61,7 +61,7 @@ export function Sidebar() {
         <span className="text-lg font-semibold text-white">AutoArchAI</span>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+      <nav aria-label="Main navigation" className="flex-1 space-y-1 overflow-y-auto p-3">
         {navItems.map((item) => (
           <NavItem key={item.to} {...item} />
         ))}

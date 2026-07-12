@@ -10,7 +10,7 @@ import {
   PresentationChartLineIcon,
   DocumentArrowDownIcon,
 } from "@heroicons/react/24/outline";
-import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog } from "@/components";
+import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog, ErrorState } from "@/components";
 import { useProject, useDeleteProject, useDocuments } from "@/hooks";
 import { formatDate } from "@/utils";
 import { EditProjectModal } from "@/components/EditProjectModal";
@@ -46,11 +46,11 @@ export function ProjectDetailPage() {
 
   if (error || !project) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-        <h2 className="text-xl font-semibold text-gray-300">Project not found</h2>
-        <p className="mt-2 text-sm text-gray-500">This project may have been deleted or you don't have access.</p>
-        <Button className="mt-6" onClick={() => navigate("/projects")}>Back to Projects</Button>
-      </div>
+      <ErrorState
+        title="Project not found"
+        description="This project may have been deleted or you don't have access."
+        onRetry={() => navigate("/projects")}
+      />
     );
   }
 
@@ -60,17 +60,17 @@ export function ProjectDetailPage() {
         title={project.projectName}
         description={project.projectDescription || "No description"}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {documents && documents.length > 0 ? (
               <Button onClick={() => navigate(`/projects/${projectId}/pipeline`)}>
                 <PlayIcon className="h-4 w-4 mr-1" /> Analyze
               </Button>
             ) : (
               <div className="group relative">
-                <Button disabled>
+                <Button disabled aria-describedby="analyze-tooltip">
                   <PlayIcon className="h-4 w-4 mr-1" /> Analyze
                 </Button>
-                <div className="pointer-events-none absolute right-0 top-full z-10 mt-1 hidden w-64 rounded-lg border border-gray-700 bg-gray-800 p-2 text-xs text-gray-400 shadow-lg group-hover:block">
+                <div id="analyze-tooltip" role="tooltip" className="pointer-events-none absolute right-0 top-full z-10 mt-1 hidden w-64 rounded-lg border border-gray-700 bg-gray-800 p-2 text-xs text-gray-400 shadow-lg group-hover:block">
                   Upload an SRS document before running analysis.
                 </div>
               </div>
