@@ -40,7 +40,7 @@ public class ReasoningObservation {
     private UUID requirementId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "observation_type", nullable = false)
+    @Column(name = "observation_type", nullable = false, columnDefinition = "observation_type")
     private ObservationType observationType;
 
     @Column(nullable = false)

@@ -29,11 +29,11 @@ public class ValidationFinding {
     private String findingId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "severity", nullable = false)
+    @Column(name = "severity", nullable = false, columnDefinition = "finding_severity_avce")
     private FindingSeverity severity;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false)
+    @Column(name = "category", nullable = false, columnDefinition = "validation_category_avce")
     private ValidationCategory category;
 
     @Column(name = "rule_id")
@@ -62,7 +62,7 @@ public class ValidationFinding {
     private UUID relationshipId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "rule_category")
+    @Column(name = "rule_category", columnDefinition = "rule_category_avce")
     private RuleCategory ruleCategory;
 
     @Column(name = "requirement_ids", columnDefinition = "TEXT")

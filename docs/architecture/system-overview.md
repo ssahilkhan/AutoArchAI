@@ -12,7 +12,7 @@ All downstream artifacts -- including UML diagrams, technology recommendations, 
 
 ## System Pipeline
 
-The platform implements a five-stage pipeline. Each stage consumes the output of the previous stage, producing progressively more refined architectural knowledge.
+The platform implements a seven-stage pipeline. Each stage consumes the output of the previous stage, producing progressively more refined architectural knowledge.
 
 ```
                            Software Requirement Specification
@@ -295,6 +295,80 @@ POST /api/projects/{projectId}/architecture-model
 
 ---
 
+## Stage 7 -- Architecture Quality Intelligence Engine (AQIE)
+
+### Responsibility
+
+Evaluates generated architectures across 14 quality dimensions, producing deterministic, reproducible quality scores. Identifies and categorizes technical debt across 6 categories with severity, impact, and effort estimation. Generates prioritized, actionable quality improvement recommendations. Produces multi-format reports (JSON, YAML, Markdown, HTML) for different stakeholders.
+
+### Input
+
+| Parameter | Type | Source |
+|-----------|------|--------|
+| `projectId` | `UUID` | REST path variable |
+
+### Output
+
+`QualityEvaluationDto` containing:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | `UUID` | Unique evaluation identifier |
+| `projectId` | `UUID` | Owning project |
+| `overallQualityScore` | `double` | Weighted average of all dimension scores (0-100) |
+| `totalDimensionsEvaluated` | `int` | Number of dimensions scored (always 14) |
+| `dimensionScores` | `List<QualityDimensionScoreDto>` | Per-dimension scores with evidence |
+| `debtItems` | `List<TechnicalDebtItemDto>` | Identified technical debt |
+| `recommendations` | `List<QualityRecommendationDto>` | Improvement recommendations |
+| `evaluationStatus` | `EvaluationStatus` | RUNNING, COMPLETED, or FAILED |
+| `executionTimeMs` | `long` | Wall-clock evaluation time |
+
+### Quality Dimensions (14)
+
+| Dimension | Base Score | Weight |
+|-----------|-----------|--------|
+| MAINTAINABILITY | 50.0 | 1.0 |
+| SCALABILITY | 50.0 | 1.0 |
+| RELIABILITY | 60.0 | 1.0 |
+| SECURITY | 55.0 | 1.0 |
+| PERFORMANCE_READINESS | 50.0 | 1.0 |
+| AVAILABILITY | 55.0 | 1.0 |
+| MODULARITY | 50.0 | 1.0 |
+| COUPLING | 60.0 | 1.0 |
+| COHESION | 55.0 | 1.0 |
+| COMPLEXITY | 60.0 | 1.0 |
+| TECHNICAL_DEBT | 65.0 | 1.0 |
+| DEPLOYMENT_READINESS | 50.0 | 1.0 |
+| EXTENSIBILITY | 50.0 | 1.0 |
+| TESTABILITY | 45.0 | 1.0 |
+
+### Sub-Components
+
+| Component | Responsibility |
+|-----------|---------------|
+| `DefaultScoringEngine` | 14 dimension scorers consuming AVCE validation reports and IAME architecture models. Each scorer applies base scores, penalties for findings/smells/risks, and bonuses for positive architecture patterns |
+| `DefaultTechnicalDebtEngine` | 6 debt analyzers (Architecture, Code, Technology, Security, Performance, Maintainability) that identify and categorize technical debt with severity, impact, and effort estimation |
+| `DefaultQualityRecommendationEngine` | 4 recommendation generators (Dimension, Debt, Coupling, Testability) producing prioritized improvement suggestions based on scores and debt |
+| `DefaultReportGenerator` | Serializes evaluations into JSON (Jackson), YAML (Jackson YAMLFactory), Markdown (StringBuilder), and HTML (StringBuilder with CSS) |
+| `QualityService` | Orchestration: coordinates scoring, debt estimation, recommendation generation, report generation, and database persistence |
+| `AqieMetrics` | Prometheus metrics for evaluations, dimensions, recommendations, debt items, and reports |
+
+### Design Principles
+
+1. **Deterministic Scoring** -- No AI or LLM calls in scoring calculations. Identical inputs always produce identical outputs.
+2. **AI as Optional Explanation** -- AI available only for human-readable explanations when `ai-explanations-enabled=true`.
+3. **Historical Immutability** -- Evaluations are append-only. Previous evaluations are never overwritten.
+4. **Evidence-Based** -- Every score includes structured evidence and references to source data.
+5. **Configurable Weights** -- Dimension weights are externalized to `app.aqie.dimension-weights`.
+
+### REST Trigger
+
+```
+POST /api/projects/{projectId}/quality
+```
+
+---
+
 ## Data Flow Summary
 
 | Stage | Module | Input Type | Output Type | REST Endpoint |
@@ -305,6 +379,7 @@ POST /api/projects/{projectId}/architecture-model
 | Decide | ESADE | Requirements + rules + AI obs | `List<ArchitectureDecisionDto>` | `POST /projects/{id}/decisions` |
 | Model | IAME | `List<ArchitectureDecision>` | `ArchitectureModelDto` | `POST /projects/{id}/architecture-model` |
 | Validate | AVCE | ModelId + ProjectId | `ValidationReportDto` | `POST /projects/{id}/validate?modelId={id}` |
+| Evaluate | AQIE | ProjectId (fetches VR + AM) | `QualityEvaluationDto` | `POST /projects/{id}/quality` |
 
 ---
 
@@ -430,4 +505,4 @@ POST /api/projects/{projectId}/validate?modelId={modelId}
 
 ---
 
-*Last updated: Version 8.1.0 — Platform Stabilization*
+*Last updated: Version 9.0.0 — Architecture Quality Intelligence Engine (AQIE)*

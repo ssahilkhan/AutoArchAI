@@ -27,7 +27,7 @@ public class ArchitectureElement {
     private UUID modelId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "element_type", nullable = false)
+    @Column(name = "element_type", nullable = false, columnDefinition = "element_type_iame")
     private ElementType elementType;
 
     @Column(name = "name", nullable = false)

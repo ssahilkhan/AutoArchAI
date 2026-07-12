@@ -34,7 +34,7 @@ public class TechnologyRecommendation {
     private String technologyName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false)
+    @Column(name = "category", nullable = false, columnDefinition = "technology_category_itre")
     private TechnologyCategory category;
 
     @Column(name = "reason", nullable = false, columnDefinition = "TEXT")
@@ -45,12 +45,12 @@ public class TechnologyRecommendation {
     private Double confidence = 0.0;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false)
+    @Column(name = "priority", nullable = false, columnDefinition = "recommendation_priority_itre")
     @Builder.Default
     private RecommendationPriority priority = RecommendationPriority.MEDIUM;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
+    @Column(name = "status", nullable = false, columnDefinition = "recommendation_status_itre")
     @Builder.Default
     private RecommendationStatus status = RecommendationStatus.PROPOSED;
 

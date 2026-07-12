@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [9.0.0] — 2026-07-12
+
+### Added
+- **Architecture Quality Intelligence Engine (AQIE)**
+- Deterministic scoring engine with 14 quality dimensions (Maintainability, Scalability, Reliability, Security, Performance Readiness, Availability, Modularity, Coupling, Cohesion, Complexity, Technical Debt, Deployment Readiness, Extensibility, Testability)
+- Technical Debt Engine with 6 debt categories (Architecture, Code, Technology, Security, Performance, Maintainability) and severity/impact/effort estimation
+- Rule-based Quality Recommendation Engine with four generators (dimension, debt, coupling, testability)
+- Multi-format Report Generator (JSON, YAML, Markdown, HTML) with color-coded scores
+- Historical evaluation storage (append-only, never overwrites)
+- Configurable dimension weights via Spring Boot properties (`app.aqie.dimension-weights`)
+- Configurable debt estimation thresholds (`app.aqie.debt-estimation`)
+- Prometheus metrics collection via AqieMetrics
+- Confidence calculation per dimension (0.0-1.0) based on input data availability
+- Structured evidence model with validation, architecture, and technology references
+- Flyway migration V9 (quality_evaluations, quality_dimension_scores, quality_debt_items, quality_recommendations, quality_reports)
+- REST APIs: 6 endpoints under `/api/projects/{id}/quality`
+- Quality DTOs: QualityEvaluationDto, QualityDimensionScoreDto, TechnicalDebtItemDto, QualityRecommendationDto, QualityMetricsDto
+- JPA Entities: QualityEvaluation, QualityDimensionScore, QualityDebtItem, QualityRecommendation, QualityReport
+- Custom exceptions: QualityEvaluationException, QualityReportNotFoundException
+- 6 test classes covering controller, service, and all 4 engines
+- Documentation: quality-model.md, scoring-algorithm.md, technical-debt.md, quality-dimensions.md, evaluation-methodology.md, quality-report-format.md, quality-recommendation-engine.md
+- ADR-009: Architecture Quality Intelligence Engine
+
+### Changed
+- Health endpoint now returns version `9.0.0`
+- README pipeline updated to include AQIE v9.0.0
+- Architecture documentation updated with AQIE component interactions
+- System overview updated with AQIE as Stage 7
+
+### Configuration
+- See `docs/research/version-9/evaluation-methodology.md` for all configurable properties
+
+---
+
 ## [8.1.0] — 2026-07-11
 
 ### Added
@@ -275,7 +309,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | 7.1.0 | Architecture Refactoring | Completed |
 | 8.0.0 | Architecture Validation & Compliance Engine (AVCE) | Completed |
 | 8.1.0 | Platform Stabilization | Completed |
-| 9.0.0 | Architecture Quality Scoring Engine | Planned |
+| 9.0.0 | Architecture Quality Intelligence Engine (AQIE) | Completed |
 | 10.0.0 | Interactive Architecture Studio | Planned |
 | 11.0.0 | Research Dashboard | Planned |
 | 12.0.0 | Performance Optimization | Planned |

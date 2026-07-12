@@ -30,7 +30,7 @@ public class RecommendationAlternative {
     private String technologyName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false)
+    @Column(name = "category", nullable = false, columnDefinition = "technology_category_itre")
     private TechnologyCategory category;
 
     @Column(name = "rank", nullable = false)

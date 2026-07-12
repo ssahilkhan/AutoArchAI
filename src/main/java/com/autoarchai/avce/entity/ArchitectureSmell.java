@@ -26,7 +26,7 @@ public class ArchitectureSmell {
     private UUID reportId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "smell_type", nullable = false)
+    @Column(name = "smell_type", nullable = false, columnDefinition = "smell_type_avce")
     private SmellType smellType;
 
     @Column(name = "component_name", nullable = false)
@@ -36,7 +36,7 @@ public class ArchitectureSmell {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "severity", nullable = false)
+    @Column(name = "severity", nullable = false, columnDefinition = "finding_severity_avce")
     @Builder.Default
     private FindingSeverity severity = FindingSeverity.MEDIUM;
 

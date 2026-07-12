@@ -11,7 +11,8 @@ Detailed reference for every module in the AutoArchAI pipeline. Each section doc
 3. [Enterprise Software Architecture Decision Engine (ESADE)](#3-enterprise-software-architecture-decision-engine-esade)
 4. [Intelligent Architecture Modeling Engine (IAME)](#4-intelligent-architecture-modeling-engine-iame)
 5. [Architecture Validation & Compliance Engine (AVCE)](#5-architecture-validation--compliance-engine-avce)
-6. [Shared Infrastructure](#6-shared-infrastructure)
+6. [Architecture Quality Intelligence Engine (AQIE)](#6-architecture-quality-intelligence-engine-aqie)
+7. [Shared Infrastructure](#7-shared-infrastructure)
 
 ---
 
@@ -584,7 +585,118 @@ com.autoarchai.avce
 
 ---
 
-## 6. Shared Infrastructure
+## 6. Architecture Quality Intelligence Engine (AQIE)
+
+### Package
+
+```
+com.autoarchai.aqie
+```
+
+### Inputs
+
+| Input | Type | Source |
+|-------|------|--------|
+| Project ID | `UUID` | REST path variable |
+| Validation Report | `ValidationReportDto` | `ValidationService.getLatestReport()` (AVCE) |
+| Architecture Model | `ArchitectureModelDto` | `ArchitectureService.getModel()` (IAME) |
+
+### Outputs
+
+| Output | Type | Consumed By |
+|--------|------|-------------|
+| Quality Evaluation | `QualityEvaluationDto` | REST API |
+| Dimension Scores | `List<QualityDimensionScoreDto>` | Evaluation, Reports |
+| Technical Debt Items | `List<TechnicalDebtItemDto>` | Evaluation, Reports, Recommendations |
+| Quality Recommendations | `List<QualityRecommendationDto>` | Evaluation, Reports |
+| Quality Reports | `String` (JSON/YAML/MD/HTML) | REST API, Stakeholders |
+| Quality Metrics | `QualityMetricsDto` | REST API, Monitoring |
+
+### Dependencies
+
+| Dependency | Purpose |
+|-----------|---------|
+| `ScoringEngine` | 14 dimension scoring from validation + model data |
+| `TechnicalDebtEngine` | 6 debt category analysis from validation data |
+| `QualityRecommendationEngine` | Rule-based recommendation generation |
+| `ReportGenerator` | Multi-format report serialization |
+| `ValidationService` | Fetch latest validation report (AVCE) |
+| `ArchitectureService` | Fetch architecture model (IAME) |
+| `QualityEngineProperties` | Configurable weights and thresholds |
+| `AqieMetrics` | Prometheus metrics collection |
+| `QualityEvaluationRepository` | Persist evaluation records |
+| `QualityDimensionScoreRepository` | Persist dimension scores |
+| `QualityDebtItemRepository` | Persist debt items |
+| `QualityRecommendationRepository` | Persist recommendations |
+| `QualityReportRepository` | Persist generated reports |
+
+### Services That Call It
+
+| Service | Method |
+|---------|--------|
+| `QualityService` | `evaluate(projectId)` |
+| `QualityService` | `getLatestEvaluation(projectId)` |
+| `QualityService` | `getEvaluationHistory(projectId)` |
+| `QualityService` | `getRecommendations(projectId)` |
+| `QualityService` | `generateReport(projectId, format)` |
+| `QualityService` | `getMetrics(projectId)` |
+
+### Database Tables Owned
+
+| Table | Key Columns |
+|-------|-------------|
+| `quality_evaluations` | id, project_id, validation_report_id, architecture_model_id, evaluation_status, overall_quality_score, total_dimensions_evaluated, total_recommendations, total_debt_items, execution_time_ms, error_message, created_at |
+| `quality_dimension_scores` | id, evaluation_id, dimension, raw_score, weighted_score, weight, evidence, validation_references, architecture_references, technology_references, confidence, created_at |
+| `quality_debt_items` | id, evaluation_id, debt_category, title, description, severity, impact, estimated_effort_hours, priority, affected_components, evidence, recommendation, created_at |
+| `quality_recommendations` | id, evaluation_id, title, description, reason, expected_improvement, affected_dimensions, priority, supporting_evidence, affected_components, created_at |
+| `quality_reports` | id, evaluation_id, project_id, report_format, report_content, created_at |
+
+### REST Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/projects/{id}/quality` | Trigger quality evaluation |
+| GET | `/api/projects/{id}/quality` | Get latest evaluation |
+| GET | `/api/projects/{id}/quality/history` | Get evaluation history |
+| GET | `/api/projects/{id}/quality/report` | Generate report (JSON/YAML/Markdown/HTML) |
+| GET | `/api/projects/{id}/quality/recommendations` | Get recommendations |
+| GET | `/api/projects/{id}/quality/metrics` | Get aggregated metrics |
+
+### Main Algorithms
+
+**14-Dimension Scoring** (`DefaultScoringEngine`)
+- Each dimension has a dedicated scorer method
+- Base score + penalty(findings) + penalty(smells) + penalty(risks) + bonus(arch features)
+- Score clamped to [0, 100]
+- Weighted by configurable dimension weight
+- Overall score = weighted average of all dimension scores
+- Confidence based on input data availability (VR and/or AM)
+
+**Technical Debt Estimation** (`DefaultTechnicalDebtEngine`)
+- 6 analyzers: Architecture, Code, Technology, Security, Performance, Maintainability
+- Severity mapped from AVCE finding severity and risk scores
+- Impact derived from severity (CRITICAL=9.0, HIGH=7.0, MEDIUM=5.0, LOW=2.0)
+- Effort estimated from configurable base hours per severity
+- Technology debt has fixed 20.0-hour effort estimate
+
+**Recommendation Generation** (`DefaultQualityRecommendationEngine`)
+- 4 generators: Dimension, Debt, Coupling, Testability
+- Low scores (<40) trigger CRITICAL recommendations
+- Medium scores (<60) trigger HIGH recommendations
+- Critical/high/security debt items generate debt recommendations
+- Poor coupling+cohesion generates cross-dimensional recommendation
+- Low testability generates modular improvement recommendation
+
+**Report Generation** (`DefaultReportGenerator`)
+- JSON: Jackson ObjectMapper pretty printer
+- YAML: Jackson YAMLFactory pretty printer
+- Markdown: Hand-crafted StringBuilder with tables
+- HTML: Hand-crafted StringBuilder with CSS color-coding
+- Color thresholds: green (>=70), yellow (40-69), red (<40)
+
+---
+
+## 7. Shared Infrastructure
 
 ### Authentication
 
@@ -626,7 +738,8 @@ com.autoarchai.avce
 | V5 | `V5__esade.sql` | Enterprise Software Architecture Decision Engine: architecture_decisions, engineering_rules, decision_history |
 | V6 | `V6__iame.sql` | Intelligent Architecture Modeling Engine: architecture_models, architecture_elements, architecture_relationships |
 | V8 | `V8__avce.sql` | Architecture Validation & Compliance Engine: validation_reports, validation_findings, validation_compliance_scores, architecture_smells, risk_assessments, requirement_coverage, technology_compatibility |
+| V9 | `V9__aqie.sql` | Architecture Quality Intelligence Engine: quality_evaluations, quality_dimension_scores, quality_debt_items, quality_recommendations, quality_reports |
 
 ---
 
-*Last updated: Version 8.1.0 — Platform Stabilization*
+*Last updated: Version 9.0.0 — Architecture Quality Intelligence Engine (AQIE)*

@@ -37,14 +37,14 @@ public class RecommendationHistory {
     private String technologyName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false)
+    @Column(name = "category", nullable = false, columnDefinition = "technology_category_itre")
     private TechnologyCategory category;
 
     @Column(name = "snapshot", nullable = false, columnDefinition = "JSONB")
     private String snapshot;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "change_type", nullable = false)
+    @Column(name = "change_type", nullable = false, columnDefinition = "change_type_itre")
     private ChangeType changeType;
 
     @CreatedDate

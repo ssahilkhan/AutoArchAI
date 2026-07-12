@@ -26,7 +26,7 @@ public class ComplianceScore {
     private UUID reportId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "principle", nullable = false)
+    @Column(name = "principle", nullable = false, columnDefinition = "compliance_principle_avce")
     private CompliancePrinciple principle;
 
     @Column(name = "score", nullable = false)

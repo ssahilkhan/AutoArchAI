@@ -48,11 +48,11 @@ public class ArchitectureDecision {
     private Double confidence;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false)
+    @Column(name = "priority", nullable = false, columnDefinition = "decision_priority")
     private DecisionPriority priority;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
+    @Column(name = "status", nullable = false, columnDefinition = "decision_status")
     @Builder.Default
     private DecisionStatus status = DecisionStatus.PROPOSED;
 

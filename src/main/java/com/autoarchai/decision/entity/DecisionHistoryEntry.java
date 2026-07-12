@@ -33,7 +33,7 @@ public class DecisionHistoryEntry {
     private String snapshot;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "change_type", nullable = false)
+    @Column(name = "change_type", nullable = false, columnDefinition = "decision_change_type")
     private ChangeType changeType;
 
     @Column(name = "created_at", nullable = false, updatable = false)

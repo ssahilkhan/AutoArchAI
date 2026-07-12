@@ -28,6 +28,9 @@ ITRE (Intelligent Technology Recommendation Engine) v7.0
  │
  ▼
 AVCE (Architecture Validation & Compliance Engine) v8.0.0
+ │
+ ▼
+AQIE (Architecture Quality Intelligence Engine) v9.0.0
 ```
 
 ### Requirement Intelligence Module (RIM) v3.0
@@ -123,6 +126,61 @@ AVCE validates architecture models against engineering principles, detects desig
 | GET | `/api/projects/{id}/validation/export` | Export report (JSON/YAML/Markdown/HTML) |
 | GET | `/api/projects/{id}/validation/runs` | Validation run history |
 | GET | `/api/projects/{id}/validation/runs/latest` | Latest validation run |
+
+### Architecture Quality Intelligence Engine (AQIE) v9.0.0
+
+AQIE provides deterministic quality evaluation across 14 dimensions, technical debt tracking, and actionable improvement recommendations.
+
+#### Capabilities
+
+- **Scoring Engine** - 14 quality dimensions with configurable weights (Maintainability, Scalability, Reliability, Security, Performance, Availability, Modularity, Coupling, Cohesion, Complexity, Technical Debt, Deployment Readiness, Extensibility, Testability)
+- **Technical Debt Engine** - 6 debt categories (Architecture, Code, Technology, Security, Performance, Maintainability) with severity, impact, and effort estimation
+- **Recommendation Engine** - Rule-based prioritized quality improvement recommendations
+- **Report Generator** - Multi-format reports (JSON, YAML, Markdown, HTML) with color-coded scores
+- **Historical Storage** - Append-only evaluation history for trend analysis
+- **Deterministic Scoring** - 100% reproducible, no AI dependency in scoring
+- **Prometheus Metrics** - Operational visibility via AqieMetrics
+
+#### Quality Dimensions (14)
+
+| Dimension | Description |
+|-----------|-------------|
+| MAINTAINABILITY | Ability to modify, extend, and understand the architecture |
+| SCALABILITY | Ability to handle increasing load and growth |
+| RELIABILITY | Consistency and dependability of the architecture |
+| SECURITY | Protection against threats and vulnerabilities |
+| PERFORMANCE_READINESS | Architecture suitability for performance requirements |
+| AVAILABILITY | Uptime and fault tolerance capabilities |
+| MODULARITY | Degree of component independence and encapsulation |
+| COUPLING | Degree of interdependency between components |
+| COHESION | Degree of focus and responsibility within components |
+| COMPLEXITY | Structural and cognitive complexity of the architecture |
+| TECHNICAL_DEBT | Accumulated cost of shortcuts and suboptimal decisions |
+| DEPLOYMENT_READINESS | Suitability for deployment and operations |
+| EXTENSIBILITY | Ease of adding new features and capabilities |
+| TESTABILITY | Ease of testing the architecture effectively |
+
+#### Technical Debt Categories (6)
+
+| Category | Description |
+|----------|-------------|
+| ARCHITECTURE | Structural design issues |
+| CODE | Code quality issues (god components, duplicates, low cohesion) |
+| TECHNOLOGY | Technology stack incompatibilities |
+| SECURITY | Security vulnerabilities and risks |
+| PERFORMANCE | Performance risks and findings |
+| MAINTAINABILITY | Low compliance scores |
+
+#### API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/projects/{id}/quality` | Trigger quality evaluation |
+| GET | `/api/projects/{id}/quality` | Get latest evaluation |
+| GET | `/api/projects/{id}/quality/history` | Get evaluation history |
+| GET | `/api/projects/{id}/quality/report` | Generate quality report (JSON/YAML/Markdown/HTML) |
+| GET | `/api/projects/{id}/quality/recommendations` | Get recommendations |
+| GET | `/api/projects/{id}/quality/metrics` | Get aggregated metrics |
 
 ## Technology Stack
 
@@ -236,7 +294,7 @@ Response:
 {
   "status": "UP",
   "project": "AutoArchAI",
-  "version": "8.1.0"
+  "version": "9.0.0"
 }
 ```
 

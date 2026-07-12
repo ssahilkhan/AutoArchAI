@@ -46,7 +46,7 @@ public class Requirement {
     private RequirementSection section;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "requirement_type", nullable = false)
+    @Column(name = "requirement_type", nullable = false, columnDefinition = "requirement_type")
     private RequirementType requirementType;
 
     @Column(name = "requirement_identifier", nullable = false, length = 20)
@@ -59,6 +59,7 @@ public class Requirement {
     private String description;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "priority")
     private Priority priority;
 
     @Column(name = "confidence_score")
@@ -75,7 +76,7 @@ public class Requirement {
     private Requirement parentRequirement;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "requirement_status")
     @Builder.Default
     private RequirementStatus status = RequirementStatus.NEW;
 

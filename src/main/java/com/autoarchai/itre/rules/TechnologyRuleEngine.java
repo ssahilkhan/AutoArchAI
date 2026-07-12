@@ -23,9 +23,8 @@ public class TechnologyRuleEngine {
     private final String rulesFilePath;
     private final List<TechnologyRuleDefinition> rules = new CopyOnWriteArrayList<>();
 
-    public TechnologyRuleEngine(ObjectMapper yamlObjectMapper,
-                                @Value("${app.technology-rules.file:classpath:rules/technology-rules.yml}") String rulesFilePath) {
-        this.yamlObjectMapper = yamlObjectMapper;
+    public TechnologyRuleEngine(@Value("${app.technology-rules.file:classpath:rules/technology-rules.yml}") String rulesFilePath) {
+        this.yamlObjectMapper = new ObjectMapper(new YAMLFactory());
         this.rulesFilePath = rulesFilePath;
     }
 

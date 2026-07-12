@@ -52,7 +52,7 @@ public class Project {
     private String projectDescription;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "project_status", nullable = false)
+    @Column(name = "project_status", nullable = false, columnDefinition = "project_status")
     @Builder.Default
     private ProjectStatus projectStatus = ProjectStatus.DRAFT;
 

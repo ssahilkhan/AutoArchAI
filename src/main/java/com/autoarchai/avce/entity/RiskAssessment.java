@@ -26,7 +26,7 @@ public class RiskAssessment {
     private UUID reportId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "risk_category", nullable = false)
+    @Column(name = "risk_category", nullable = false, columnDefinition = "risk_category_avce")
     private RiskCategory riskCategory;
 
     @Column(name = "risk_score", nullable = false)

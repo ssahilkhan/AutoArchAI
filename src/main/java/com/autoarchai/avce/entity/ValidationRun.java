@@ -62,7 +62,7 @@ public class ValidationRun {
     private Long maxRuleEvalTimeMs = 0L;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
+    @Column(name = "status", nullable = false, columnDefinition = "validation_run_status_avce")
     @Builder.Default
     private ValidationRunStatus status = ValidationRunStatus.RUNNING;
 

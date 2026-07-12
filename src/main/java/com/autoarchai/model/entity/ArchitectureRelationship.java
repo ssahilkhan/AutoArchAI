@@ -32,7 +32,7 @@ public class ArchitectureRelationship {
     private UUID targetElementId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "relationship_type", nullable = false)
+    @Column(name = "relationship_type", nullable = false, columnDefinition = "relationship_type_iame")
     private RelationshipType relationshipType;
 
     @Column(name = "description", columnDefinition = "TEXT")

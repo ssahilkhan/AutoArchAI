@@ -161,6 +161,18 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
 
+    @ExceptionHandler(com.autoarchai.aqie.exception.QualityEvaluationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleQualityEvaluation(
+            com.autoarchai.aqie.exception.QualityEvaluationException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(com.autoarchai.aqie.exception.QualityReportNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleQualityReportNotFound(
+            com.autoarchai.aqie.exception.QualityReportNotFoundException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneral(
             Exception ex, HttpServletRequest request) {
