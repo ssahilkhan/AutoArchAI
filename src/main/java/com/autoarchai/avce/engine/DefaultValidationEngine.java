@@ -522,7 +522,6 @@ public class DefaultValidationEngine implements ValidationEngine {
     private void persistReport(ValidationReportDto report, ArchitectureModel model) {
         try {
             ValidationReport entity = ValidationReport.builder()
-                    .id(report.id())
                     .projectId(report.projectId())
                     .modelId(report.modelId())
                     .validationRunId(report.validationRunId())
@@ -543,10 +542,11 @@ public class DefaultValidationEngine implements ValidationEngine {
                     .reportSnapshot(objectMapper.writeValueAsString(report))
                     .build();
             reportRepository.save(entity);
+            UUID savedReportId = entity.getId();
 
             for (ValidationFindingDto finding : report.findings()) {
                 findingRepository.save(ValidationFinding.builder()
-                        .reportId(report.id())
+                        .reportId(savedReportId)
                         .findingId(finding.findingId())
                         .severity(finding.severity())
                         .category(finding.category())
@@ -568,7 +568,7 @@ public class DefaultValidationEngine implements ValidationEngine {
 
             for (ComplianceScoreDto score : report.complianceScores()) {
                 complianceScoreRepository.save(ComplianceScore.builder()
-                        .reportId(report.id())
+                        .reportId(savedReportId)
                         .principle(score.principle())
                         .score(score.score())
                         .maxScore(score.maxScore())
@@ -581,7 +581,7 @@ public class DefaultValidationEngine implements ValidationEngine {
 
             for (ArchitectureSmellDto smell : report.smells()) {
                 smellRepository.save(ArchitectureSmell.builder()
-                        .reportId(report.id())
+                        .reportId(savedReportId)
                         .smellType(smell.smellType())
                         .componentName(smell.componentName())
                         .description(smell.description())
@@ -594,7 +594,7 @@ public class DefaultValidationEngine implements ValidationEngine {
 
             for (RiskAssessmentDto risk : report.risks()) {
                 riskRepository.save(RiskAssessment.builder()
-                        .reportId(report.id())
+                        .reportId(savedReportId)
                         .riskCategory(risk.riskCategory())
                         .riskScore(risk.riskScore())
                         .impact(risk.impact())
@@ -607,7 +607,7 @@ public class DefaultValidationEngine implements ValidationEngine {
 
             for (RequirementCoverageDto cov : report.coverage()) {
                 coverageRepository.save(RequirementCoverage.builder()
-                        .reportId(report.id())
+                        .reportId(savedReportId)
                         .requirementId(cov.requirementId())
                         .requirementTitle(cov.requirementTitle())
                         .isCovered(cov.isCovered())
@@ -620,7 +620,7 @@ public class DefaultValidationEngine implements ValidationEngine {
 
             for (TechnologyCompatibilityDto compat : report.technologyChecks()) {
                 compatibilityRepository.save(TechnologyCompatibility.builder()
-                        .reportId(report.id())
+                        .reportId(savedReportId)
                         .technologyA(compat.technologyA())
                         .technologyB(compat.technologyB())
                         .isCompatible(compat.isCompatible())

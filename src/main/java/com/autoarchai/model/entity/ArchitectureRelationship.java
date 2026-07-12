@@ -32,17 +32,18 @@ public class ArchitectureRelationship {
     private UUID targetElementId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "relationship_type", nullable = false, columnDefinition = "relationship_type_iame")
+    @Column(name = "relationship_type", nullable = false)
     private RelationshipType relationshipType;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Column(name = "description")
     private String description;
 
     @Column(name = "is_bidirectional", nullable = false)
     @Builder.Default
     private Boolean isBidirectional = false;
 
-    @Column(name = "metadata", columnDefinition = "JSONB")
+    @Column(name = "metadata", columnDefinition = "jsonb")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String metadata;
 
     @CreatedDate

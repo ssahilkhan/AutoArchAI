@@ -38,7 +38,7 @@ public class QualityEvaluation {
     private String architectureVersion;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "evaluation_status", nullable = false, columnDefinition = "evaluation_status_aqie")
+    @Column(name = "evaluation_status", nullable = false)
     @Builder.Default
     private EvaluationStatus evaluationStatus = EvaluationStatus.RUNNING;
 
@@ -62,7 +62,7 @@ public class QualityEvaluation {
     @Builder.Default
     private Long executionTimeMs = 0L;
 
-    @Column(name = "error_message", columnDefinition = "TEXT")
+    @Column(name = "error_message")
     private String errorMessage;
 
     @CreatedDate

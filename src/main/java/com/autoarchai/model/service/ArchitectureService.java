@@ -72,15 +72,36 @@ public class ArchitectureService {
         for (ArchitectureRelationship rel : buildResult.relationships()) {
             rel.setModelId(savedModel.getId());
         }
-        elementRepository.saveAll(buildResult.elements());
+
+        Map<UUID, UUID> elementIdMap = new LinkedHashMap<>();
+        List<ArchitectureElement> elementsToSave = buildResult.elements();
+        for (ArchitectureElement element : elementsToSave) {
+            UUID tempId = element.getId();
+            element.setId(null);
+            elementIdMap.put(tempId, null);
+        }
+        List<ArchitectureElement> savedElements = elementRepository.saveAll(elementsToSave);
+        for (int i = 0; i < elementsToSave.size(); i++) {
+            UUID tempId = new ArrayList<>(elementIdMap.keySet()).get(i);
+            elementIdMap.put(tempId, savedElements.get(i).getId());
+            elementsToSave.get(i).setId(savedElements.get(i).getId());
+        }
+
+        for (ArchitectureRelationship rel : buildResult.relationships()) {
+            UUID newSource = elementIdMap.get(rel.getSourceElementId());
+            UUID newTarget = elementIdMap.get(rel.getTargetElementId());
+            if (newSource != null) rel.setSourceElementId(newSource);
+            if (newTarget != null) rel.setTargetElementId(newTarget);
+            rel.setId(null);
+        }
         relationshipRepository.saveAll(buildResult.relationships());
 
-        ValidationResult validation = consistencyEngine.validate(buildResult.elements(), buildResult.relationships());
+        ValidationResult validation = consistencyEngine.validate(savedElements, buildResult.relationships());
         savedModel.setIsValid(validation.valid());
         savedModel.setValidationErrorCount(validation.errorCount());
 
         try {
-            SerializedModel serialized = modelSerializer.serialize(savedModel, buildResult.elements(), buildResult.relationships());
+            SerializedModel serialized = modelSerializer.serialize(savedModel, savedElements, buildResult.relationships());
             savedModel.setSnapshot(modelSerializer.toJson(serialized));
         } catch (Exception e) {
             log.warn("Failed to serialize model snapshot", e);
@@ -90,7 +111,7 @@ public class ArchitectureService {
         log.info("Built architecture model {} for project {} with {} elements and {} relationships",
                 savedModel.getId(), projectId, buildResult.elementCount(), buildResult.relationshipCount());
 
-        return toDto(savedModel, buildResult.elements(), buildResult.relationships());
+        return toDto(savedModel, savedElements, buildResult.relationships());
     }
 
     @Cacheable(value = "architectureModels", key = "#projectId")

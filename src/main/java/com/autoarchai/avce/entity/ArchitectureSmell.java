@@ -26,24 +26,24 @@ public class ArchitectureSmell {
     private UUID reportId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "smell_type", nullable = false, columnDefinition = "smell_type_avce")
+    @Column(name = "smell_type", nullable = false)
     private SmellType smellType;
 
     @Column(name = "component_name", nullable = false)
     private String componentName;
 
-    @Column(name = "description", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "description", nullable = false)
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "severity", nullable = false, columnDefinition = "finding_severity_avce")
+    @Column(name = "severity", nullable = false)
     @Builder.Default
     private FindingSeverity severity = FindingSeverity.MEDIUM;
 
-    @Column(name = "evidence", columnDefinition = "TEXT")
+    @Column(name = "evidence")
     private String evidence;
 
-    @Column(name = "recommended_fix", columnDefinition = "TEXT")
+    @Column(name = "recommended_fix")
     private String recommendedFix;
 
     @Column(name = "element_id")

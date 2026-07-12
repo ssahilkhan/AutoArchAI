@@ -26,7 +26,7 @@ public class RiskAssessment {
     private UUID reportId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "risk_category", nullable = false, columnDefinition = "risk_category_avce")
+    @Column(name = "risk_category", nullable = false)
     private RiskCategory riskCategory;
 
     @Column(name = "risk_score", nullable = false)
@@ -41,13 +41,13 @@ public class RiskAssessment {
     @Builder.Default
     private Double likelihood = 0.0;
 
-    @Column(name = "description", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "description", nullable = false)
     private String description;
 
-    @Column(name = "mitigation", columnDefinition = "TEXT")
+    @Column(name = "mitigation")
     private String mitigation;
 
-    @Column(name = "affected_components", columnDefinition = "TEXT")
+    @Column(name = "affected_components")
     private String affectedComponents;
 
     @CreatedDate

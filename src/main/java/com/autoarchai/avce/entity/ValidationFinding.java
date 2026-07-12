@@ -29,26 +29,26 @@ public class ValidationFinding {
     private String findingId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "severity", nullable = false, columnDefinition = "finding_severity_avce")
+    @Column(name = "severity", nullable = false)
     private FindingSeverity severity;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false, columnDefinition = "validation_category_avce")
+    @Column(name = "category", nullable = false)
     private ValidationCategory category;
 
     @Column(name = "rule_id")
     private String ruleId;
 
-    @Column(name = "description", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "description", nullable = false)
     private String description;
 
-    @Column(name = "affected_components", columnDefinition = "TEXT")
+    @Column(name = "affected_components")
     private String affectedComponents;
 
-    @Column(name = "evidence", columnDefinition = "TEXT")
+    @Column(name = "evidence")
     private String evidence;
 
-    @Column(name = "recommended_fix", columnDefinition = "TEXT")
+    @Column(name = "recommended_fix")
     private String recommendedFix;
 
     @Column(name = "confidence")
@@ -62,19 +62,19 @@ public class ValidationFinding {
     private UUID relationshipId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "rule_category", columnDefinition = "rule_category_avce")
+    @Column(name = "rule_category")
     private RuleCategory ruleCategory;
 
-    @Column(name = "requirement_ids", columnDefinition = "TEXT")
+    @Column(name = "requirement_ids")
     private String requirementIds;
 
-    @Column(name = "decision_ids", columnDefinition = "TEXT")
+    @Column(name = "decision_ids")
     private String decisionIds;
 
-    @Column(name = "element_ids", columnDefinition = "TEXT")
+    @Column(name = "element_ids")
     private String elementIds;
 
-    @Column(name = "technology_recommendation_ids", columnDefinition = "TEXT")
+    @Column(name = "technology_recommendation_ids")
     private String technologyRecommendationIds;
 
     @CreatedDate

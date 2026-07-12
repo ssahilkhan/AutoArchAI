@@ -60,7 +60,7 @@ public class ReasoningSession {
     private int requirementsInputCount = 0;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "validation_status", nullable = false, columnDefinition = "validation_status")
+    @Column(name = "validation_status", nullable = false)
     @Builder.Default
     private ValidationStatus validationStatus = ValidationStatus.PENDING;
 

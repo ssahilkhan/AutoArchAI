@@ -32,31 +32,31 @@ public class ArchitectureDecision {
     @Column(name = "decision_name", nullable = false)
     private String decisionName;
 
-    @Column(name = "reason", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "reason", nullable = false)
     private String reason;
 
-    @Column(name = "supporting_requirements", columnDefinition = "TEXT")
+    @Column(name = "supporting_requirements")
     private String supportingRequirements;
 
-    @Column(name = "supporting_rules", columnDefinition = "TEXT")
+    @Column(name = "supporting_rules")
     private String supportingRules;
 
-    @Column(name = "supporting_ai_observation", columnDefinition = "TEXT")
+    @Column(name = "supporting_ai_observation")
     private String supportingAiObservation;
 
     @Column(name = "confidence", nullable = false)
     private Double confidence;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false, columnDefinition = "decision_priority")
+    @Column(name = "priority", nullable = false)
     private DecisionPriority priority;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, columnDefinition = "decision_status")
+    @Column(name = "status", nullable = false)
     @Builder.Default
     private DecisionStatus status = DecisionStatus.PROPOSED;
 
-    @Column(name = "conflict_resolution_note", columnDefinition = "TEXT")
+    @Column(name = "conflict_resolution_note")
     private String conflictResolutionNote;
 
     @Column(name = "version", nullable = false)

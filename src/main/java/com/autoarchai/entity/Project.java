@@ -48,11 +48,11 @@ public class Project {
     @Column(name = "project_name", nullable = false, length = 255)
     private String projectName;
 
-    @Column(name = "project_description", columnDefinition = "TEXT")
+    @Column(name = "project_description")
     private String projectDescription;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "project_status", nullable = false, columnDefinition = "project_status")
+    @Column(name = "project_status", nullable = false)
     @Builder.Default
     private ProjectStatus projectStatus = ProjectStatus.DRAFT;
 

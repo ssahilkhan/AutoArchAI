@@ -217,10 +217,12 @@ public class RuleEngine {
             if (current instanceof Map<?, ?> map) {
                 current = map.get(part);
             } else {
-                return null;
+                current = null;
+                break;
             }
         }
-        return current;
+        if (current != null) return current;
+        return context.get(field);
     }
 
     private String extractMatchedField(String condition, Map<String, Object> context) {

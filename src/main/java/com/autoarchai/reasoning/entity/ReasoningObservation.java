@@ -13,6 +13,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -40,22 +42,23 @@ public class ReasoningObservation {
     private UUID requirementId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "observation_type", nullable = false, columnDefinition = "observation_type")
+    @Column(name = "observation_type", nullable = false)
     private ObservationType observationType;
 
     @Column(nullable = false)
     private String title;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false)
     private String description;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false)
     private String reason;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false)
     private String evidence;
 
-    @Column(name = "supporting_requirement_ids", nullable = false)
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "supporting_requirement_ids", nullable = false, columnDefinition = "uuid[]")
     private UUID[] supportingRequirementIds;
 
     @Column(nullable = false)

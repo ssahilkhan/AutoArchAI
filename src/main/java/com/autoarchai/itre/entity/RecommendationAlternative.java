@@ -30,23 +30,23 @@ public class RecommendationAlternative {
     private String technologyName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false, columnDefinition = "technology_category_itre")
+    @Column(name = "category", nullable = false)
     private TechnologyCategory category;
 
     @Column(name = "rank", nullable = false)
     @Builder.Default
     private Integer rank = 1;
 
-    @Column(name = "pros", columnDefinition = "TEXT")
+    @Column(name = "pros")
     private String pros;
 
-    @Column(name = "cons", columnDefinition = "TEXT")
+    @Column(name = "cons")
     private String cons;
 
-    @Column(name = "trade_offs", columnDefinition = "TEXT")
+    @Column(name = "trade_offs")
     private String tradeOffs;
 
-    @Column(name = "when_to_choose", columnDefinition = "TEXT")
+    @Column(name = "when_to_choose")
     private String whenToChoose;
 
     @Column(name = "confidence")

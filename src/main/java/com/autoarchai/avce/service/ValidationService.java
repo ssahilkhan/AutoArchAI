@@ -33,8 +33,12 @@ public class ValidationService {
     private final ValidationRunRepository validationRunRepository;
     private final AvceMetrics avceMetrics;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
-    private final ObjectMapper yamlMapper = new ObjectMapper(new YAMLFactory());
+    private final ObjectMapper objectMapper = new ObjectMapper()
+            .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule())
+            .disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    private final ObjectMapper yamlMapper = new ObjectMapper(new YAMLFactory())
+            .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule())
+            .disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
     public ValidationReportDto validate(UUID projectId, UUID modelId) {
         log.info("Validating project={}, model={}", projectId, modelId);
@@ -96,7 +100,7 @@ public class ValidationService {
                         .relationshipId(f.getRelationshipId())
                         .requirementIds(f.getRequirementIds() != null ? List.of(f.getRequirementIds().split(",")) : List.of())
                         .decisionIds(f.getDecisionIds() != null ? List.of(f.getDecisionIds().split(",")) : List.of())
-                        .elementIds(f.getElementIds() != null ? List.of(f.getElementIds().split(",")).stream().map(UUID::fromString).collect(Collectors.toList()) : List.of())
+                        .elementIds(f.getElementIds() != null && !f.getElementIds().isBlank() ? java.util.Arrays.stream(f.getElementIds().split(",")).filter(s -> !s.isBlank()).map(UUID::fromString).collect(Collectors.toList()) : List.of())
                         .technologyRecommendationIds(f.getTechnologyRecommendationIds() != null ? List.of(f.getTechnologyRecommendationIds().split(",")) : List.of())
                         .build())
                 .toList();

@@ -29,11 +29,12 @@ public class DecisionHistoryEntry {
     @Column(name = "version", nullable = false)
     private Integer version;
 
-    @Column(name = "snapshot", columnDefinition = "JSONB", nullable = false)
+    @Column(name = "snapshot", nullable = false, columnDefinition = "jsonb")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String snapshot;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "change_type", nullable = false, columnDefinition = "decision_change_type")
+    @Column(name = "change_type", nullable = false)
     private ChangeType changeType;
 
     @Column(name = "created_at", nullable = false, updatable = false)

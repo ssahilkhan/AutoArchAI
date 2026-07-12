@@ -58,12 +58,12 @@ public class User {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "user_role")
+    @Column(nullable = false)
     @Builder.Default
     private Role role = Role.ROLE_USER;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "account_status", nullable = false, columnDefinition = "account_status")
+    @Column(name = "account_status", nullable = false)
     @Builder.Default
     private AccountStatus accountStatus = AccountStatus.ACTIVE;
 

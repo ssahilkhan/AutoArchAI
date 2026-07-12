@@ -26,7 +26,7 @@ public class QualityDimensionScore {
     private UUID evaluationId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "dimension", nullable = false, columnDefinition = "quality_dimension_aqie")
+    @Column(name = "dimension", nullable = false)
     private QualityDimension dimension;
 
     @Column(name = "raw_score", nullable = false)
@@ -41,19 +41,19 @@ public class QualityDimensionScore {
     @Builder.Default
     private Double weight = 1.0;
 
-    @Column(name = "evidence", columnDefinition = "TEXT")
+    @Column(name = "evidence")
     private String evidence;
 
-    @Column(name = "rule_references", columnDefinition = "TEXT")
+    @Column(name = "rule_references")
     private String ruleReferences;
 
-    @Column(name = "validation_references", columnDefinition = "TEXT")
+    @Column(name = "validation_references")
     private String validationReferences;
 
-    @Column(name = "technology_references", columnDefinition = "TEXT")
+    @Column(name = "technology_references")
     private String technologyReferences;
 
-    @Column(name = "architecture_references", columnDefinition = "TEXT")
+    @Column(name = "architecture_references")
     private String architectureReferences;
 
     @Column(name = "confidence", nullable = false)

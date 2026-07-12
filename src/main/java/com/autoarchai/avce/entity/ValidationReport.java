@@ -86,6 +86,7 @@ public class ValidationReport {
     private Long executionTimeMs = 0L;
 
     @Column(name = "report_snapshot", columnDefinition = "JSONB")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String reportSnapshot;
 
     @CreatedDate

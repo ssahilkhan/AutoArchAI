@@ -45,7 +45,7 @@ public class RequirementRelationship {
     private Requirement targetRequirement;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "relationship_type", nullable = false, columnDefinition = "relationship_type")
+    @Column(name = "relationship_type", nullable = false)
     private RelationshipType relationshipType;
 
     @CreatedDate

@@ -28,28 +28,28 @@ public class QualityRecommendation {
     @Column(name = "title", nullable = false)
     private String title;
 
-    @Column(name = "description", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "description", nullable = false)
     private String description;
 
-    @Column(name = "reason", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "reason", nullable = false)
     private String reason;
 
     @Column(name = "expected_improvement", nullable = false)
     @Builder.Default
     private Double expectedImprovement = 0.0;
 
-    @Column(name = "affected_dimensions", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "affected_dimensions", nullable = false)
     private String affectedDimensions;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false, columnDefinition = "recommendation_priority_aqie")
+    @Column(name = "priority", nullable = false)
     @Builder.Default
     private RecommendationPriority priority = RecommendationPriority.MEDIUM;
 
-    @Column(name = "supporting_evidence", columnDefinition = "TEXT")
+    @Column(name = "supporting_evidence")
     private String supportingEvidence;
 
-    @Column(name = "affected_components", columnDefinition = "TEXT")
+    @Column(name = "affected_components")
     private String affectedComponents;
 
     @CreatedDate

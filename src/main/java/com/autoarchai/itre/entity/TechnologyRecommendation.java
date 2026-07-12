@@ -34,10 +34,10 @@ public class TechnologyRecommendation {
     private String technologyName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false, columnDefinition = "technology_category_itre")
+    @Column(name = "category", nullable = false)
     private TechnologyCategory category;
 
-    @Column(name = "reason", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "reason", nullable = false)
     private String reason;
 
     @Column(name = "confidence", nullable = false)
@@ -45,12 +45,12 @@ public class TechnologyRecommendation {
     private Double confidence = 0.0;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false, columnDefinition = "recommendation_priority_itre")
+    @Column(name = "priority", nullable = false)
     @Builder.Default
     private RecommendationPriority priority = RecommendationPriority.MEDIUM;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, columnDefinition = "recommendation_status_itre")
+    @Column(name = "status", nullable = false)
     @Builder.Default
     private RecommendationStatus status = RecommendationStatus.PROPOSED;
 
@@ -61,19 +61,19 @@ public class TechnologyRecommendation {
     @Column(name = "superseded_by")
     private UUID supersededBy;
 
-    @Column(name = "supporting_requirement_ids", columnDefinition = "TEXT")
+    @Column(name = "supporting_requirement_ids")
     private String supportingRequirementIds;
 
-    @Column(name = "supporting_decision_ids", columnDefinition = "TEXT")
+    @Column(name = "supporting_decision_ids")
     private String supportingDecisionIds;
 
-    @Column(name = "supporting_element_ids", columnDefinition = "TEXT")
+    @Column(name = "supporting_element_ids")
     private String supportingElementIds;
 
-    @Column(name = "supporting_rule_ids", columnDefinition = "TEXT")
+    @Column(name = "supporting_rule_ids")
     private String supportingRuleIds;
 
-    @Column(name = "supporting_ai_observation", columnDefinition = "TEXT")
+    @Column(name = "supporting_ai_observation")
     private String supportingAiObservation;
 
     @Column(name = "rule_match_score")

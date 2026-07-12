@@ -26,17 +26,17 @@ public class QualityDebtItem {
     private UUID evaluationId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "debt_category", nullable = false, columnDefinition = "debt_category_aqie")
+    @Column(name = "debt_category", nullable = false)
     private DebtCategory debtCategory;
 
     @Column(name = "title", nullable = false)
     private String title;
 
-    @Column(name = "description", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "description", nullable = false)
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "severity", nullable = false, columnDefinition = "debt_severity_aqie")
+    @Column(name = "severity", nullable = false)
     @Builder.Default
     private DebtSeverity severity = DebtSeverity.MEDIUM;
 
@@ -49,17 +49,17 @@ public class QualityDebtItem {
     private Double estimatedEffortHours = 0.0;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false, columnDefinition = "recommendation_priority_aqie")
+    @Column(name = "priority", nullable = false)
     @Builder.Default
     private RecommendationPriority priority = RecommendationPriority.MEDIUM;
 
-    @Column(name = "affected_components", columnDefinition = "TEXT")
+    @Column(name = "affected_components")
     private String affectedComponents;
 
-    @Column(name = "evidence", columnDefinition = "TEXT")
+    @Column(name = "evidence")
     private String evidence;
 
-    @Column(name = "recommendation", columnDefinition = "TEXT")
+    @Column(name = "recommendation")
     private String recommendation;
 
     @CreatedDate

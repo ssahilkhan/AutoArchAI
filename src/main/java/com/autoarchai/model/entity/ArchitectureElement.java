@@ -27,13 +27,13 @@ public class ArchitectureElement {
     private UUID modelId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "element_type", nullable = false, columnDefinition = "element_type_iame")
+    @Column(name = "element_type", nullable = false)
     private ElementType elementType;
 
     @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Column(name = "description")
     private String description;
 
     @Column(name = "source_decision_id")
@@ -42,10 +42,12 @@ public class ArchitectureElement {
     @Column(name = "source_requirement_id")
     private String sourceRequirementId;
 
-    @Column(name = "attributes", columnDefinition = "JSONB")
+    @Column(name = "attributes", columnDefinition = "jsonb")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String attributes;
 
-    @Column(name = "metadata", columnDefinition = "JSONB")
+    @Column(name = "metadata", columnDefinition = "jsonb")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String metadata;
 
     @CreatedDate

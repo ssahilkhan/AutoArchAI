@@ -62,7 +62,7 @@ public class DocumentMetadata {
     private String encoding;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "processing_status", nullable = false, columnDefinition = "processing_status")
+    @Column(name = "processing_status", nullable = false)
     @Builder.Default
     private ProcessingStatus processingStatus = ProcessingStatus.PENDING;
 

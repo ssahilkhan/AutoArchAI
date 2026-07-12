@@ -42,7 +42,8 @@ public class ValidationRun {
     @Builder.Default
     private Long executionTimeMs = 0L;
 
-    @Column(name = "metrics", columnDefinition = "JSONB")
+    @Column(name = "metrics", columnDefinition = "jsonb")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String metrics;
 
     @Column(name = "finding_count", nullable = false)
@@ -62,14 +63,14 @@ public class ValidationRun {
     private Long maxRuleEvalTimeMs = 0L;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, columnDefinition = "validation_run_status_avce")
+    @Column(name = "status", nullable = false)
     @Builder.Default
     private ValidationRunStatus status = ValidationRunStatus.RUNNING;
 
     @Column(name = "report_id")
     private UUID reportId;
 
-    @Column(name = "error_message", columnDefinition = "TEXT")
+    @Column(name = "error_message")
     private String errorMessage;
 
     @CreatedDate

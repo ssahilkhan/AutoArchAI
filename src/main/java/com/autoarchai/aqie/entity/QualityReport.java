@@ -29,10 +29,10 @@ public class QualityReport {
     private UUID projectId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "report_format", nullable = false, columnDefinition = "report_format_aqie")
+    @Column(name = "report_format", nullable = false)
     private ReportFormat reportFormat;
 
-    @Column(name = "report_content", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "report_content", nullable = false)
     private String reportContent;
 
     @CreatedDate

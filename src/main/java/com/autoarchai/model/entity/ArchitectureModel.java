@@ -59,6 +59,7 @@ public class ArchitectureModel {
     private Integer validationErrorCount = 0;
 
     @Column(name = "snapshot", columnDefinition = "JSONB")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String snapshot;
 
     @CreatedDate

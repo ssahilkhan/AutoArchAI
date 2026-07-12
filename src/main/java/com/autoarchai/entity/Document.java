@@ -57,7 +57,7 @@ public class Document {
     private Long fileSize;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "upload_status", nullable = false, columnDefinition = "upload_status")
+    @Column(name = "upload_status", nullable = false)
     @Builder.Default
     private UploadStatus uploadStatus = UploadStatus.UPLOADED;
 

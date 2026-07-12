@@ -37,14 +37,15 @@ public class RecommendationHistory {
     private String technologyName;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "category", nullable = false, columnDefinition = "technology_category_itre")
+    @Column(name = "category", nullable = false)
     private TechnologyCategory category;
 
-    @Column(name = "snapshot", nullable = false, columnDefinition = "JSONB")
+    @Column(name = "snapshot", nullable = false, columnDefinition = "jsonb")
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String snapshot;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "change_type", nullable = false, columnDefinition = "change_type_itre")
+    @Column(name = "change_type", nullable = false)
     private ChangeType changeType;
 
     @CreatedDate
