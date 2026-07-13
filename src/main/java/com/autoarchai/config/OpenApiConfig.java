@@ -16,7 +16,7 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("AutoArchAI API")
                         .description("Intelligent Software Architecture Recommendation System using Hybrid AI and Rule-Based Reasoning. Includes Requirement Intelligence Module (RIM) for deterministic requirement extraction and classification, Hybrid Requirement Reasoning Engine (HRRE) for AI-powered requirement analysis, and Enterprise Software Architecture Decision Engine (ESADE) for converting requirements into engineering decisions.")
-                        .version("5.0.0")
+                        .version("10.9.0")
                         .contact(new Contact()
                                 .name("AutoArchAI Team")
                                 .email("team@autoarchai.com"))

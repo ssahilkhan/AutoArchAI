@@ -1,17 +1,44 @@
-import { CheckCircleIcon } from "@heroicons/react/24/outline";
-import { PageHeader, Card, EmptyState } from "@/components";
+import { useParams, useNavigate } from "react-router-dom";
+import { useProject } from "@/hooks";
+import { PageHeader, PageLoader, Button, ErrorState } from "@/components";
+import { ValidationTab } from "@/components/results/ValidationTab";
+import { ArrowLeftIcon, DocumentArrowDownIcon } from "@heroicons/react/24/outline";
 
 export function ValidationPage() {
+  const { projectId } = useParams<{ projectId: string }>();
+  const navigate = useNavigate();
+  const { data: project, isLoading } = useProject(projectId);
+
+  if (isLoading) return <PageLoader text="Loading validation results..." />;
+  if (!project) {
+    return (
+      <ErrorState
+        title="Project not found"
+        description="This project may have been deleted or you don't have access."
+        onRetry={() => navigate("/projects")}
+      />
+    );
+  }
+
   return (
     <div>
-      <PageHeader title="Validation" description="Architecture validation reports" />
-      <Card>
-        <EmptyState
-          icon={<CheckCircleIcon className="h-12 w-12" />}
-          title="Coming in next version"
-          description="Automated architecture validation reports will be available soon."
-        />
-      </Card>
+      <PageHeader
+        title={`Validation — ${project.projectName}`}
+        description="Architecture validation and compliance reports"
+        actions={
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/export`)}>
+              <DocumentArrowDownIcon className="h-4 w-4 mr-1.5" />
+              Export
+            </Button>
+            <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}`)}>
+              <ArrowLeftIcon className="h-4 w-4 mr-1.5" />
+              Back to Project
+            </Button>
+          </div>
+        }
+      />
+      <ValidationTab projectId={projectId!} />
     </div>
   );
 }

@@ -4,7 +4,20 @@
 
 ## Project Overview
 
-AutoArchAI is a research-grade system that recommends software architectures by combining AI-driven analysis with rule-based reasoning. It analyzes project requirements, constraints, and patterns to suggest optimal architectural decisions.
+AutoArchAI is a research-grade full-stack platform that recommends software architectures by combining AI-driven analysis with rule-based reasoning. It analyzes project requirements, constraints, and patterns to suggest optimal architectural decisions.
+
+### Frontend Stack
+
+| Category       | Technology                                  |
+| -------------- | ------------------------------------------- |
+| Framework      | React 19 + TypeScript                       |
+| Build Tool     | Vite 8                                      |
+| State          | Zustand + TanStack React Query               |
+| Routing        | React Router v7                             |
+| Styling        | Tailwind CSS v4                             |
+| Visualization  | React Flow (xyflow)                         |
+| Forms          | React Hook Form                             |
+| HTTP Client    | Axios with JWT interceptors                 |
 
 ### Current Platform Pipeline
 
@@ -203,6 +216,28 @@ AQIE provides deterministic quality evaluation across 14 dimensions, technical d
 
 ```
 AutoArchAI/
+├── frontend/                    # React frontend application
+│   ├── src/
+│   │   ├── api/                 # API client and endpoint definitions
+│   │   ├── components/          # Reusable UI components
+│   │   │   ├── dashboard/       # Dashboard widgets (ProgressRing, MetricTile, etc.)
+│   │   │   ├── export/          # Export components (ExportCard, HistoryTable, etc.)
+│   │   │   ├── layout/          # Breadcrumbs, NotificationArea
+│   │   │   ├── pipeline/        # Pipeline runner and stage components
+│   │   │   ├── results/         # Result tab components (Requirements, Decisions, etc.)
+│   │   │   ├── ui/              # Core UI (Button, Card, Modal, Loader, etc.)
+│   │   │   └── visualization/   # Architecture graph viewer components
+│   │   ├── config/              # Constants and configuration
+│   │   ├── features/            # Feature-specific modules (auth)
+│   │   ├── hooks/               # Custom React hooks
+│   │   ├── layouts/             # AppShell, Sidebar, Header, AuthLayout
+│   │   ├── pages/               # Page components (18 protected pages)
+│   │   ├── routes/              # Route guards (ProtectedRoute)
+│   │   ├── store/               # Zustand stores (auth, theme)
+│   │   ├── types/               # TypeScript type definitions
+│   │   └── utils/               # Utility functions
+│   ├── package.json
+│   └── vite.config.ts
 ├── src/
 │   ├── main/
 │   │   ├── java/com/autoarchai/
@@ -210,23 +245,27 @@ AutoArchAI/
 │   │   │   ├── common/          # Common utilities & API response
 │   │   │   ├── exception/       # Global exception handling
 │   │   │   ├── controller/      # REST controllers
-│   │   │   ├── parser/          # RIM parser engines (section detection, req detection, classification, etc.)
+│   │   │   ├── security/        # JWT authentication & authorization
 │   │   │   ├── service/         # Business logic layer
 │   │   │   ├── repository/      # Data access layer
 │   │   │   ├── entity/          # JPA entities
 │   │   │   ├── dto/             # Data transfer objects
 │   │   │   ├── mapper/          # MapStruct mappers
-│   │   │   ├── util/            # Utility classes
-│   │   │   ├── validation/      # Custom validators
-│   │   │   ├── docs/            # Documentation resources
+│   │   │   ├── reasoning/       # HRRE module
+│   │   │   ├── decision/        # ESADE module
+│   │   │   ├── model/           # IAME module
+│   │   │   ├── itre/            # ITRE module
+│   │   │   ├── avce/            # AVCE module
+│   │   │   ├── aqie/            # AQIE module
 │   │   │   └── AutoArchAiApplication.java
 │   │   └── resources/
 │   │       ├── application.yml
 │   │       ├── application-dev.yml
 │   │       ├── application-prod.yml
 │   │       ├── logback-spring.xml
-│   │       └── db/migration/    # Flyway migrations
+│   │       └── db/migration/    # Flyway migrations (V1-V10)
 │   └── test/java/com/autoarchai/
+├── docs/                        # Research documentation
 ├── Dockerfile
 ├── docker-compose.yml
 ├── pom.xml
@@ -294,7 +333,7 @@ Response:
 {
   "status": "UP",
   "project": "AutoArchAI",
-  "version": "9.0.0"
+  "version": "10.9.0"
 }
 ```
 
@@ -339,6 +378,25 @@ docker-compose down -v
 ```
 
 ## Development
+
+### Frontend Development
+
+```bash
+cd frontend
+npm install
+npm run dev        # Start dev server at http://localhost:5173
+npm run build      # Production build (TypeScript + Vite)
+npm run lint       # Run ESLint
+npm run format     # Format with Prettier
+```
+
+### Backend Development
+
+```bash
+mvn spring-boot:run              # Start backend at http://localhost:8080
+mvn test                         # Run all tests
+mvn package -DskipTests          # Build fat JAR
+```
 
 ### Active Profile
 

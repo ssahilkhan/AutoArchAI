@@ -1,14 +1,19 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 
 const labelMap: Record<string, string> = {
   projects: "Projects",
   documents: "Documents",
+  pipeline: "Pipeline",
   requirements: "Requirements",
   architecture: "Architecture",
   technology: "Technology",
   validation: "Validation",
   quality: "Quality",
+  results: "Results",
+  "executive-dashboard": "Executive Dashboard",
+  "architecture-studio": "Architecture Studio",
+  export: "Export Center",
   reports: "Reports",
   settings: "Settings",
   profile: "Profile",
@@ -16,6 +21,7 @@ const labelMap: Record<string, string> = {
 
 export function Breadcrumbs() {
   const location = useLocation();
+  const { projectId } = useParams();
   const segments = location.pathname.split("/").filter(Boolean);
 
   if (segments.length === 0) return null;
@@ -34,10 +40,11 @@ export function Breadcrumbs() {
   }
 
   return (
-    <nav className="mb-4 flex items-center gap-1 text-sm text-gray-500">
+    <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-sm text-gray-500">
+      <Link to="/" className="hover:text-gray-300">Home</Link>
       {crumbs.map((crumb, i) => (
         <span key={crumb.path} className="flex items-center gap-1">
-          {i > 0 && <ChevronRightIcon className="h-3 w-3" />}
+          <ChevronRightIcon className="h-3 w-3" />
           {i < crumbs.length - 1 ? (
             <Link to={crumb.path} className="hover:text-gray-300">{crumb.label}</Link>
           ) : (

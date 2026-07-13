@@ -11,7 +11,7 @@ import {
   DocumentArrowDownIcon,
 } from "@heroicons/react/24/outline";
 import { PageHeader, Card, CardTitle, StatusBadge, Button, PageLoader, ConfirmDialog, ErrorState } from "@/components";
-import { useProject, useDeleteProject, useDocuments } from "@/hooks";
+import { useProject, useDeleteProject, useDocuments, useRequirements, useDecisions } from "@/hooks";
 import { formatDate } from "@/utils";
 import { EditProjectModal } from "@/components/EditProjectModal";
 
@@ -30,6 +30,8 @@ export function ProjectDetailPage() {
   const navigate = useNavigate();
   const { data: project, isLoading, error } = useProject(projectId);
   const { data: documents } = useDocuments(projectId);
+  const { data: requirements } = useRequirements(projectId);
+  const { data: decisions } = useDecisions(projectId);
   const deleteProject = useDeleteProject();
   const [showEdit, setShowEdit] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
@@ -131,28 +133,40 @@ export function ProjectDetailPage() {
         <Card className="lg:col-span-2">
           <CardTitle>Pipeline Progress</CardTitle>
           <div className="mt-4 space-y-3">
-            {pipelineStages.map((stage, i) => (
-              <div key={stage} className="flex items-center gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs text-gray-400">
-                  {i + 1}
-                </span>
-                {i === 0 && projectId ? (
-                  <button
-                    onClick={() => navigate(`/projects/${projectId}/documents`)}
-                    className="flex-1 text-sm text-primary-400 hover:text-primary-300 text-left"
-                  >
-                    {stage}
-                  </button>
-                ) : (
-                  <span className="flex-1 text-sm text-gray-300">{stage}</span>
-                )}
-                {i === 0 && documents && documents.length > 0 ? (
-                  <StatusBadge variant="success">{documents.length}</StatusBadge>
-                ) : (
-                  <StatusBadge variant="neutral">Pending</StatusBadge>
-                )}
-              </div>
-            ))}
+            {pipelineStages.map((stage, i) => {
+              const stageComplete = (() => {
+                switch (i) {
+                  case 0: return (documents?.length ?? 0) > 0;
+                  case 1: return (requirements?.length ?? 0) > 0;
+                  case 2: return (decisions?.length ?? 0) > 0;
+                  default: return false;
+                }
+              })();
+              return (
+                <div key={stage} className="flex items-center gap-3">
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs ${
+                    stageComplete ? "bg-emerald-500/10 text-emerald-400" : "bg-gray-800 text-gray-400"
+                  }`}>
+                    {stageComplete ? "✓" : i + 1}
+                  </span>
+                  {i === 0 && projectId ? (
+                    <button
+                      onClick={() => navigate(`/projects/${projectId}/documents`)}
+                      className="flex-1 text-sm text-primary-400 hover:text-primary-300 text-left"
+                    >
+                      {stage}
+                    </button>
+                  ) : (
+                    <span className="flex-1 text-sm text-gray-300">{stage}</span>
+                  )}
+                  {stageComplete ? (
+                    <StatusBadge variant="success">Done</StatusBadge>
+                  ) : (
+                    <StatusBadge variant="neutral">Pending</StatusBadge>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </Card>
         <Card>
@@ -160,9 +174,8 @@ export function ProjectDetailPage() {
           <div className="mt-4 space-y-4">
             {[
               ["Documents", documents?.length?.toString() ?? "0"],
-              ["Requirements", "0"],
-              ["Decisions", "0"],
-              ["Findings", "0"],
+              ["Requirements", requirements?.length?.toString() ?? "0"],
+              ["Decisions", decisions?.length?.toString() ?? "0"],
             ].map(([label, value]) => (
               <div key={label} className="flex justify-between text-sm">
                 <span className="text-gray-400">{label}</span>

@@ -3,12 +3,16 @@ import {
   HomeIcon,
   FolderIcon,
   DocumentIcon,
+  PlayIcon,
   ListBulletIcon,
   CubeIcon,
   CpuChipIcon,
   CheckCircleIcon,
   StarIcon,
   ChartBarIcon,
+  PresentationChartLineIcon,
+  CubeTransparentIcon,
+  DocumentArrowDownIcon,
   Cog6ToothIcon,
 } from "@heroicons/react/24/outline";
 import { cn } from "@/utils";
@@ -21,11 +25,19 @@ const navItems = [
 const projectNavItems = [
   { suffix: "", icon: FolderIcon, label: "Overview" },
   { suffix: "/documents", icon: DocumentIcon, label: "Documents" },
+  { suffix: "/pipeline", icon: PlayIcon, label: "Pipeline" },
   { suffix: "/requirements", icon: ListBulletIcon, label: "Requirements" },
   { suffix: "/architecture", icon: CubeIcon, label: "Architecture" },
   { suffix: "/technology", icon: CpuChipIcon, label: "Technology" },
   { suffix: "/validation", icon: CheckCircleIcon, label: "Validation" },
   { suffix: "/quality", icon: StarIcon, label: "Quality" },
+];
+
+const projectToolItems = [
+  { suffix: "/results", icon: ChartBarIcon, label: "Results" },
+  { suffix: "/executive-dashboard", icon: PresentationChartLineIcon, label: "Dashboard" },
+  { suffix: "/architecture-studio", icon: CubeTransparentIcon, label: "Studio" },
+  { suffix: "/export", icon: DocumentArrowDownIcon, label: "Export" },
   { suffix: "/reports", icon: ChartBarIcon, label: "Reports" },
 ];
 
@@ -73,6 +85,19 @@ export function Sidebar() {
               Project
             </p>
             {projectNavItems.map((item) => (
+              <NavItem
+                key={item.suffix}
+                to={`/projects/${projectId}${item.suffix}`}
+                icon={item.icon}
+                label={item.label}
+              />
+            ))}
+
+            <div className="my-3 border-t border-gray-800" />
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+              Tools
+            </p>
+            {projectToolItems.map((item) => (
               <NavItem
                 key={item.suffix}
                 to={`/projects/${projectId}${item.suffix}`}
