@@ -63,7 +63,7 @@ docker build -t autoarchai:latest .
 To specify a custom tag:
 
 ```bash
-docker build -t autoarchai:9.0.0 .
+docker build -t autoarchai:10.10.0 .
 ```
 
 To build without cache:
@@ -362,7 +362,7 @@ The application exposes a custom health endpoint at `/health` that returns:
 ```json
 {
   "status": "UP",
-  "version": "9.0.0"
+  "version": "10.10.0"
 }
 ```
 

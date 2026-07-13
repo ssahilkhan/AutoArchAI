@@ -42,3 +42,7 @@ docker-compose.override.yml
 
 # Runtime uploads
 uploads/
+
+# Release assets
+Backups/
+Releases/

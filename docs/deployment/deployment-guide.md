@@ -145,7 +145,7 @@ curl http://localhost:8080/actuator/health
 curl http://localhost:8080/health
 ```
 
-The custom health endpoint returns version `9.0.0`.
+The custom health endpoint returns version `10.10.0`.
 
 ---
 
@@ -190,7 +190,7 @@ All services communicate over the `autoarchai-network` bridge network. The appli
 | `http://localhost:8080/actuator/metrics` | Application metrics |
 | `http://localhost:8080/swagger-ui.html` | Swagger UI (API documentation) |
 | `http://localhost:8080/api-docs` | OpenAPI specification |
-| `http://localhost:8080/health` | Custom health endpoint (returns version 9.0.0) |
+| `http://localhost:8080/health` | Custom health endpoint (returns version 10.10.0) |
 
 ---
 

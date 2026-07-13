@@ -106,7 +106,7 @@ Pre-deployment checklist for running AutoArchAI in production.
 
 ### Custom Health
 
-- [ ] Verify `/health` returns version `9.0.0`
+- [ ] Verify `/health` returns version `10.10.0`
 - [ ] Configure external monitoring to poll this endpoint
 - [ ] Set up alerting for non-UP responses
 

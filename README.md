@@ -1,423 +1,352 @@
+<div align="center">
+
 # AutoArchAI
 
-**Intelligent Software Architecture Recommendation System using Hybrid AI and Rule-Based Reasoning**
+### Intelligent Software Architecture Recommendation System
 
-## Project Overview
+**Using Hybrid AI and Rule-Based Reasoning**
 
-AutoArchAI is a research-grade full-stack platform that recommends software architectures by combining AI-driven analysis with rule-based reasoning. It analyzes project requirements, constraints, and patterns to suggest optimal architectural decisions.
+---
 
-### Frontend Stack
+![Version](https://img.shields.io/badge/version-10.10.0-blue)
+![Java](https://img.shields.io/badge/Java-21-red)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4-green)
+![React](https://img.shields.io/badge/React-19-cyan)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
+![License](https://img.shields.io/badge/License-Apache_2.0-green)
 
-| Category       | Technology                                  |
-| -------------- | ------------------------------------------- |
-| Framework      | React 19 + TypeScript                       |
-| Build Tool     | Vite 8                                      |
-| State          | Zustand + TanStack React Query               |
-| Routing        | React Router v7                             |
-| Styling        | Tailwind CSS v4                             |
-| Visualization  | React Flow (xyflow)                         |
-| Forms          | React Hook Form                             |
-| HTTP Client    | Axios with JWT interceptors                 |
+[Documentation](docs/) | [API Docs](http://localhost:8080/swagger-ui.html) | [Changelog](CHANGELOG.md)
 
-### Current Platform Pipeline
+</div>
+
+---
+
+## Overview
+
+AutoArchAI is a research-grade full-stack platform that analyzes software requirements from SRS documents and recommends optimal architectures. It combines deterministic NLP parsing, AI-powered reasoning, and rule-based engineering to deliver end-to-end architecture analysis.
+
+### What It Does
+
+1. **Upload** an SRS document (PDF, DOCX, TXT)
+2. **Extract** requirements using deterministic NLP (RIM)
+3. **Reason** about requirements with AI (HRRE)
+4. **Generate** architecture decisions (ESADE)
+5. **Build** an architecture model (IAME)
+6. **Recommend** technology stack (ITRE)
+7. **Validate** architecture compliance (AVCE)
+8. **Evaluate** quality across 14 dimensions (AQIE)
+
+---
+
+## Architecture
 
 ```
-SRS (Document Upload)
- │
- ▼
-RIM (Requirement Intelligence Module) v3.0
- │
- ▼
-HRRE (Hybrid Requirement Reasoning Engine) v4.0
- │
- ▼
-ESADE (Enterprise Software Architecture Decision Engine) v5.0
- │
- ▼
-IAME (Intelligent Architecture Modeling Engine) v6.0
- │
- ▼
-ITRE (Intelligent Technology Recommendation Engine) v7.0
- │
- ▼
-AVCE (Architecture Validation & Compliance Engine) v8.0.0
- │
- ▼
-AQIE (Architecture Quality Intelligence Engine) v9.0.0
+┌─────────────────────────────────────────────────────────────────┐
+│                        Frontend (React)                         │
+│  Dashboard │ Projects │ Pipeline │ Results │ Studio │ Export    │
+└────────────────────────────┬────────────────────────────────────┘
+                             │ REST API (JWT)
+┌────────────────────────────┴────────────────────────────────────┐
+│                    Backend (Spring Boot)                        │
+│                                                                 │
+│  ┌─────┐  ┌──────┐  ┌──────┐  ┌─────┐  ┌─────┐  ┌─────┐     │
+│  │ RIM │→ │ HRRE │→ │ ESADE│→ │ IAME│→ │ AVCE│→ │ AQIE│     │
+│  └─────┘  └──────┘  └──────┘  └─────┘  └─────┘  └─────┘     │
+│              ↑                   │        ┌─────┐              │
+│              │                   └───────→│ ITRE│              │
+│              └────────────────────────────└─────┘              │
+│                                                                 │
+│  Modules: RIM, HRRE, ESADE, IAME, ITRE, AVCE, AQIE           │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+┌────────────────────────────┴────────────────────────────────────┐
+│                     PostgreSQL 16 + Flyway                      │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
-### Requirement Intelligence Module (RIM) v3.0
+---
 
-RIM is a deterministic, AI-free module that extracts, classifies, and analyzes software requirements from uploaded documents (PDF, DOCX, TXT).
+## Features
 
-#### Parser Architecture
+### Core Platform
+- **Full-Stack Web Application** — React 19 frontend with Spring Boot 3 backend
+- **JWT Authentication** — Secure login with access/refresh token rotation
+- **Project Workspace** — Create, manage, and track architecture projects
+- **Document Management** — Upload, version, and manage SRS documents
 
-1. **Text Extraction** - Extracts plain text from PDF (PDFBox), DOCX (POI), or TXT files
-2. **Section Detection** - Identifies document hierarchy (numbered sections 1, 1.1, 2.1.3; Roman numerals; headings; appendices)
-3. **Requirement Detection** - Configurable keyword dictionary matching requirement indicators (shall, must, should, may, etc.)
-4. **Classification** - Rule-based classifier: FUNCTIONAL, NON_FUNCTIONAL, BUSINESS_RULE, CONSTRAINT, INPUT, OUTPUT, EXTERNAL_SYSTEM, GLOSSARY, REFERENCE, ASSUMPTION
-5. **Identifier Generation** - Stable IDs (FR-001, NFR-001, BR-001, etc.) that remain consistent across reprocessing
-6. **Relationship Building** - Detects USES, DEPENDS_ON, and RELATED_TO relationships between requirements
-7. **Keyword Extraction** - TF-based weighted keyword extraction with stop word filtering
-8. **Confidence Scoring** - Multi-factor algorithm evaluating sentence structure, keyword strength, section consistency, and requirement indicators
+### AI Pipeline (7 Stages)
+- **RIM** — Deterministic requirement extraction from PDF/DOCX/TXT
+- **HRRE** — AI-powered requirement reasoning with explainability
+- **ESADE** — Architecture decision generation with conflict resolution
+- **IAME** — Architecture model builder with graph visualization
+- **ITRE** — Technology stack recommendations with alternatives
+- **AVCE** — Compliance validation (SOLID, DRY, KISS, Clean Architecture)
+- **AQIE** — Quality evaluation across 14 dimensions
 
-#### Classification Rules
+### Frontend
+- **Interactive Architecture Studio** — Graph visualization with React Flow
+- **Executive Dashboard** — AI-generated insights and quality overview
+- **Export Center** — Download reports in JSON, YAML, Markdown, HTML
+- **Results Browser** — Tabbed views for all analysis results
+- **Dark/Light Theme** — System-aware theme switching
 
-| Type | Indicators |
-|------|-----------|
-| CONSTRAINT | must not, shall not, cannot, prohibited |
-| BUSINESS_RULE | if...then patterns |
-| FUNCTIONAL | shall/will + action verb (create, generate, process, etc.) |
-| NON_FUNCTIONAL | should, section title (Performance, Security, etc.) |
-| OUTPUT | display, output, generate, produce, send, render |
-| INPUT | input, provide, enter, submit, upload, receive |
-| EXTERNAL_SYSTEM | external system, interface with, integrate with |
-| REFERENCE | see section, as defined in, refer to |
-| GLOSSARY | definition:, glossary section, "is defined as" |
-| UNKNOWN | Fallback when no rules match |
+---
 
-#### Performance
+## Screenshots
 
-- Parses 100-page SRS documents in under 10 seconds
-- Deterministic and fully reproducible output
-- No AI, LLM, or ML dependencies
+<!-- Add screenshots to the assets/ directory -->
 
-#### API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/projects/{projectId}/requirements` | All requirements in a project |
-| GET | `/api/requirements/{id}` | Single requirement details |
-| GET | `/api/documents/{documentId}/sections` | Detected document sections |
-| GET | `/api/documents/{documentId}/relationships` | Requirement relationships |
-| GET | `/api/documents/{documentId}/keywords` | Extracted weighted keywords |
-| POST | `/api/documents/{documentId}/parse` | Trigger parsing (repeatable) |
-| DELETE | `/api/documents/{documentId}/requirements` | Clear parsed data |
-
-### Architecture Validation & Compliance Engine (AVCE) v8.0.0
-
-AVCE validates architecture models against engineering principles, detects design smells, assesses risks, analyzes requirement coverage, and verifies technology compatibility.
-
-#### Capabilities
-
-- **Compliance Engine** - Evaluates 10 engineering principles (SOLID, DRY, KISS, SOC, Clean Architecture)
-- **Smell Detector** - Detects 12 architecture smell types (God Component, Circular Dependency, High Coupling, etc.)
-- **Risk Assessor** - Assesses 8 risk categories (Performance, Scalability, Security, Availability, etc.)
-- **Coverage Analyzer** - Traces requirement coverage across decisions, elements, and technologies
-- **Technology Validator** - Pairwise compatibility checking for technology stacks
-- **End-to-End Traceability** - Links findings to requirements, decisions, elements, and recommendations
-- **Validation Runs** - Full lifecycle tracking of validation executions
-- **Rule Categories** - Classification of findings by domain concern (Architecture, Security, Performance, etc.)
-
-#### Compliance Rules (11 rules)
-
-| Rule | Principle | Category | Severity |
-|------|-----------|----------|----------|
-| SRP-001 | Single Responsibility | ARCHITECTURE | HIGH |
-| OCP-001 | Open/Closed (Abstractions) | ARCHITECTURE | MEDIUM |
-| OCP-002 | Open/Closed (Modification) | ARCHITECTURE | MEDIUM |
-| DIP-001 | Dependency Inversion | ARCHITECTURE | HIGH |
-| ISP-001 | Interface Segregation | ARCHITECTURE | MEDIUM |
-| LSP-001 | Liskov Substitution | ARCHITECTURE | HIGH |
-| DRY-001 | DRY (Duplicate Names) | MAINTAINABILITY | MEDIUM |
-| KISS-001 | KISS (Excessive Deps) | MAINTAINABILITY | MEDIUM |
-| SOC-001 | Separation of Concerns | ARCHITECTURE | MEDIUM |
-| CA-001 | Clean Architecture Layers | ARCHITECTURE | HIGH |
-| SOLID-001 | SOLID Overall Score | COMPLIANCE | HIGH |
-
-#### API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/projects/{id}/validate` | Run full validation |
-| GET | `/api/projects/{id}/validation` | Get latest report |
-| GET | `/api/projects/{id}/validation/report` | Report history |
-| GET | `/api/projects/{id}/validation/risks` | Risk assessments |
-| GET | `/api/projects/{id}/validation/compliance` | Compliance scores |
-| GET | `/api/projects/{id}/validation/smells` | Architecture smells |
-| GET | `/api/projects/{id}/validation/coverage` | Requirement coverage |
-| GET | `/api/projects/{id}/validation/export` | Export report (JSON/YAML/Markdown/HTML) |
-| GET | `/api/projects/{id}/validation/runs` | Validation run history |
-| GET | `/api/projects/{id}/validation/runs/latest` | Latest validation run |
-
-### Architecture Quality Intelligence Engine (AQIE) v9.0.0
-
-AQIE provides deterministic quality evaluation across 14 dimensions, technical debt tracking, and actionable improvement recommendations.
-
-#### Capabilities
-
-- **Scoring Engine** - 14 quality dimensions with configurable weights (Maintainability, Scalability, Reliability, Security, Performance, Availability, Modularity, Coupling, Cohesion, Complexity, Technical Debt, Deployment Readiness, Extensibility, Testability)
-- **Technical Debt Engine** - 6 debt categories (Architecture, Code, Technology, Security, Performance, Maintainability) with severity, impact, and effort estimation
-- **Recommendation Engine** - Rule-based prioritized quality improvement recommendations
-- **Report Generator** - Multi-format reports (JSON, YAML, Markdown, HTML) with color-coded scores
-- **Historical Storage** - Append-only evaluation history for trend analysis
-- **Deterministic Scoring** - 100% reproducible, no AI dependency in scoring
-- **Prometheus Metrics** - Operational visibility via AqieMetrics
-
-#### Quality Dimensions (14)
-
-| Dimension | Description |
+| Screenshot | Description |
 |-----------|-------------|
-| MAINTAINABILITY | Ability to modify, extend, and understand the architecture |
-| SCALABILITY | Ability to handle increasing load and growth |
-| RELIABILITY | Consistency and dependability of the architecture |
-| SECURITY | Protection against threats and vulnerabilities |
-| PERFORMANCE_READINESS | Architecture suitability for performance requirements |
-| AVAILABILITY | Uptime and fault tolerance capabilities |
-| MODULARITY | Degree of component independence and encapsulation |
-| COUPLING | Degree of interdependency between components |
-| COHESION | Degree of focus and responsibility within components |
-| COMPLEXITY | Structural and cognitive complexity of the architecture |
-| TECHNICAL_DEBT | Accumulated cost of shortcuts and suboptimal decisions |
-| DEPLOYMENT_READINESS | Suitability for deployment and operations |
-| EXTENSIBILITY | Ease of adding new features and capabilities |
-| TESTABILITY | Ease of testing the architecture effectively |
+| `assets/screenshot-dashboard.png` | Main dashboard with project overview |
+| `assets/screenshot-pipeline.png` | AI pipeline execution with stage progress |
+| `assets/screenshot-results.png` | Results center with tabbed analysis views |
+| `assets/screenshot-studio.png` | Interactive architecture visualization |
+| `assets/screenshot-executive.png` | Executive dashboard with AI insights |
+| `assets/screenshot-export.png` | Export center with format options |
 
-#### Technical Debt Categories (6)
-
-| Category | Description |
-|----------|-------------|
-| ARCHITECTURE | Structural design issues |
-| CODE | Code quality issues (god components, duplicates, low cohesion) |
-| TECHNOLOGY | Technology stack incompatibilities |
-| SECURITY | Security vulnerabilities and risks |
-| PERFORMANCE | Performance risks and findings |
-| MAINTAINABILITY | Low compliance scores |
-
-#### API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/projects/{id}/quality` | Trigger quality evaluation |
-| GET | `/api/projects/{id}/quality` | Get latest evaluation |
-| GET | `/api/projects/{id}/quality/history` | Get evaluation history |
-| GET | `/api/projects/{id}/quality/report` | Generate quality report (JSON/YAML/Markdown/HTML) |
-| GET | `/api/projects/{id}/quality/recommendations` | Get recommendations |
-| GET | `/api/projects/{id}/quality/metrics` | Get aggregated metrics |
+---
 
 ## Technology Stack
 
-| Category       | Technology                                  |
-| -------------- | ------------------------------------------- |
-| Language       | Java 21 (LTS)                               |
-| Framework      | Spring Boot 3.x                             |
-| Build Tool     | Maven 3.9+                                  |
-| Database       | PostgreSQL 16+                              |
-| Migrations     | Flyway                                      |
-| API Docs       | Springdoc OpenAPI (Swagger UI)              |
-| Container      | Docker & Docker Compose                     |
-| Testing        | JUnit 5, Mockito, Testcontainers            |
-| PDF Processing | Apache PDFBox 3.x                           |
-| Office Docs    | Apache POI 5.x                              |
-| Mapping        | MapStruct                                   |
-| Requirement Parsing | RIM (Requirement Intelligence Module)   |
+### Backend
 
-## Folder Structure
+| Category | Technology |
+|----------|-----------|
+| Language | Java 21 (LTS) |
+| Framework | Spring Boot 3.4 |
+| Build | Maven 3.9+ |
+| Database | PostgreSQL 16 |
+| Migrations | Flyway (10 scripts) |
+| Auth | JJWT 0.12 (HS256) |
+| API Docs | Springdoc OpenAPI |
+| PDF | Apache PDFBox 3.x |
+| Office | Apache POI 5.x |
+| Mapping | MapStruct 1.6 |
+| Testing | JUnit 5, Mockito, Testcontainers |
 
-```
-AutoArchAI/
-├── frontend/                    # React frontend application
-│   ├── src/
-│   │   ├── api/                 # API client and endpoint definitions
-│   │   ├── components/          # Reusable UI components
-│   │   │   ├── dashboard/       # Dashboard widgets (ProgressRing, MetricTile, etc.)
-│   │   │   ├── export/          # Export components (ExportCard, HistoryTable, etc.)
-│   │   │   ├── layout/          # Breadcrumbs, NotificationArea
-│   │   │   ├── pipeline/        # Pipeline runner and stage components
-│   │   │   ├── results/         # Result tab components (Requirements, Decisions, etc.)
-│   │   │   ├── ui/              # Core UI (Button, Card, Modal, Loader, etc.)
-│   │   │   └── visualization/   # Architecture graph viewer components
-│   │   ├── config/              # Constants and configuration
-│   │   ├── features/            # Feature-specific modules (auth)
-│   │   ├── hooks/               # Custom React hooks
-│   │   ├── layouts/             # AppShell, Sidebar, Header, AuthLayout
-│   │   ├── pages/               # Page components (18 protected pages)
-│   │   ├── routes/              # Route guards (ProtectedRoute)
-│   │   ├── store/               # Zustand stores (auth, theme)
-│   │   ├── types/               # TypeScript type definitions
-│   │   └── utils/               # Utility functions
-│   ├── package.json
-│   └── vite.config.ts
-├── src/
-│   ├── main/
-│   │   ├── java/com/autoarchai/
-│   │   │   ├── config/          # Spring configuration classes
-│   │   │   ├── common/          # Common utilities & API response
-│   │   │   ├── exception/       # Global exception handling
-│   │   │   ├── controller/      # REST controllers
-│   │   │   ├── security/        # JWT authentication & authorization
-│   │   │   ├── service/         # Business logic layer
-│   │   │   ├── repository/      # Data access layer
-│   │   │   ├── entity/          # JPA entities
-│   │   │   ├── dto/             # Data transfer objects
-│   │   │   ├── mapper/          # MapStruct mappers
-│   │   │   ├── reasoning/       # HRRE module
-│   │   │   ├── decision/        # ESADE module
-│   │   │   ├── model/           # IAME module
-│   │   │   ├── itre/            # ITRE module
-│   │   │   ├── avce/            # AVCE module
-│   │   │   ├── aqie/            # AQIE module
-│   │   │   └── AutoArchAiApplication.java
-│   │   └── resources/
-│   │       ├── application.yml
-│   │       ├── application-dev.yml
-│   │       ├── application-prod.yml
-│   │       ├── logback-spring.xml
-│   │       └── db/migration/    # Flyway migrations (V1-V10)
-│   └── test/java/com/autoarchai/
-├── docs/                        # Research documentation
-├── Dockerfile
-├── docker-compose.yml
-├── pom.xml
-└── README.md
-```
+### Frontend
 
-## Prerequisites
+| Category | Technology |
+|----------|-----------|
+| Language | TypeScript 6.0 |
+| Framework | React 19 |
+| Build | Vite 8 |
+| Routing | React Router v7 |
+| State | Zustand + TanStack Query |
+| Styling | Tailwind CSS v4 |
+| Visualization | React Flow (xyflow) |
+| Forms | React Hook Form |
+| HTTP | Axios with JWT interceptors |
+
+---
+
+## Getting Started
+
+### Prerequisites
 
 - Java 21 (LTS)
 - Maven 3.9+
-- Docker & Docker Compose
-- PostgreSQL 16+ (optional, use Docker instead)
+- Node.js 20+
+- Docker & Docker Compose (recommended)
 
-## Setup Guide
-
-### 1. Clone the Repository
+### Quick Start with Docker
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ssahilkhan/AutoArchAI.git
 cd AutoArchAI
-```
 
-### 2. Build the Project
-
-```bash
-mvn clean package -DskipTests
-```
-
-### 3. Run with Docker (Recommended)
-
-```bash
-docker-compose up -d
-```
-
-The application will be available at `http://localhost:8080`.
-
-### 4. Run Locally
-
-Start a PostgreSQL instance (via Docker):
-
-```bash
-docker run -d \
-  --name autoarchai-db \
+# Start PostgreSQL
+docker run -d --name autoarchai-db \
   -e POSTGRES_DB=autoarchai \
   -e POSTGRES_USER=autoarchai \
   -e POSTGRES_PASSWORD=autoarchai \
   -p 5432:5432 \
   postgres:16-alpine
-```
 
-Run the application:
-
-```bash
+# Start backend
 mvn spring-boot:run
+
+# Start frontend (separate terminal)
+cd frontend
+npm install
+npm run dev
 ```
 
-## Health Check
+The application will be available at:
+- **Frontend**: http://localhost:5173
+- **Backend**: http://localhost:8080
+- **Swagger UI**: http://localhost:8080/swagger-ui.html
+- **Health Check**: http://localhost:8080/health
 
-```
-GET /health
-```
-
-Response:
-```json
-{
-  "status": "UP",
-  "project": "AutoArchAI",
-  "version": "10.9.0"
-}
-```
-
-## API Documentation (Swagger)
-
-Once the application is running, access Swagger UI at:
-
-```
-http://localhost:8080/swagger-ui.html
-```
-
-API docs available at:
-
-```
-http://localhost:8080/api-docs
-```
-
-## Docker Instructions
-
-### Build Docker Image
-
-```bash
-docker build -t autoarchai:latest .
-```
-
-### Run with Docker Compose
+### Docker Compose (Full Stack)
 
 ```bash
 docker-compose up -d
 ```
 
-### Stop Services
+### Running Tests
 
 ```bash
-docker-compose down
-```
+# Backend
+mvn test
 
-### Remove Volumes (Wipes Database)
-
-```bash
-docker-compose down -v
-```
-
-## Development
-
-### Frontend Development
-
-```bash
+# Frontend
 cd frontend
-npm install
-npm run dev        # Start dev server at http://localhost:5173
-npm run build      # Production build (TypeScript + Vite)
-npm run lint       # Run ESLint
-npm run format     # Format with Prettier
+npm run build
 ```
 
-### Backend Development
+---
 
-```bash
-mvn spring-boot:run              # Start backend at http://localhost:8080
-mvn test                         # Run all tests
-mvn package -DskipTests          # Build fat JAR
+## API Endpoints
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login with credentials |
+| POST | `/api/auth/refresh` | Refresh access token |
+| POST | `/api/auth/logout` | Logout and revoke tokens |
+
+### Projects
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/projects` | Create project |
+| GET | `/api/projects` | List all projects |
+| GET | `/api/projects/{id}` | Get project details |
+| PUT | `/api/projects/{id}` | Update project |
+| DELETE | `/api/projects/{id}` | Delete project |
+
+### Documents
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/projects/{id}/documents` | Upload document |
+| GET | `/api/projects/{id}/documents` | List documents |
+| GET | `/api/projects/{id}/documents/{docId}/download` | Download document |
+| DELETE | `/api/projects/{id}/documents/{docId}` | Delete document |
+
+### Pipeline (7 Modules)
+| Module | Endpoints | Description |
+|--------|-----------|-------------|
+| RIM | 7 endpoints | Requirement extraction |
+| HRRE | 8 endpoints | AI requirement reasoning |
+| ESADE | 6 endpoints | Architecture decisions |
+| IAME | 10 endpoints | Architecture modeling |
+| ITRE | 7 endpoints | Technology recommendations |
+| AVCE | 10 endpoints | Validation & compliance |
+| AQIE | 6 endpoints | Quality evaluation |
+
+**Total: ~68 API endpoints**
+
+---
+
+## Project Structure
+
+```
+AutoArchAI/
+├── frontend/                     # React frontend
+│   ├── src/
+│   │   ├── api/                  # API client
+│   │   ├── components/           # UI components
+│   │   │   ├── dashboard/        # Dashboard widgets
+│   │   │   ├── export/           # Export components
+│   │   │   ├── pipeline/         # Pipeline runner
+│   │   │   ├── results/          # Result tabs
+│   │   │   ├── ui/               # Core UI (Button, Card, etc.)
+│   │   │   └── visualization/    # Architecture graph viewer
+│   │   ├── hooks/                # React hooks
+│   │   ├── layouts/              # App shell, sidebar, header
+│   │   ├── pages/                # 18 page components
+│   │   ├── store/                # Zustand stores
+│   │   └── types/                # TypeScript types
+│   └── package.json
+├── src/                          # Spring Boot backend
+│   ├── main/java/com/autoarchai/
+│   │   ├── config/               # Spring configuration
+│   │   ├── controller/           # REST controllers
+│   │   ├── service/              # Business logic
+│   │   ├── repository/           # Data access
+│   │   ├── entity/               # JPA entities
+│   │   ├── security/             # JWT auth
+│   │   ├── reasoning/            # HRRE module
+│   │   ├── decision/             # ESADE module
+│   │   ├── model/                # IAME module
+│   │   ├── itre/                 # ITRE module
+│   │   ├── avce/                 # AVCE module
+│   │   └── aqie/                 # AQIE module
+│   └── main/resources/
+│       ├── application.yml
+│       └── db/migration/         # Flyway (V1-V10)
+├── docs/                         # Documentation
+├── Dockerfile
+├── docker-compose.yml
+└── pom.xml
 ```
 
-### Active Profile
+---
 
-Default profile is `dev`. Switch using:
+## Version History
 
-```bash
-export SPRING_PROFILES_ACTIVE=prod
-```
+| Version | Date | Milestone |
+|---------|------|-----------|
+| v1.0.0 | Jul 10, 2026 | Auth, Projects, Security |
+| v2.0.0 | Jul 10, 2026 | Document Pipeline |
+| v3.0.0 | Jul 10, 2026 | Requirement Intelligence (RIM) |
+| v4.0.0 | Jul 11, 2026 | AI Reasoning (HRRE) |
+| v5.0.0 | Jul 11, 2026 | Architecture Decisions (ESADE) |
+| v6.0.0 | Jul 11, 2026 | Architecture Modeling (IAME) |
+| v7.0.0 | Jul 11, 2026 | Technology Recommendations (ITRE) |
+| v7.1.0 | Jul 11, 2026 | Architecture Refactoring |
+| v8.0.0 | Jul 11, 2026 | Validation & Compliance (AVCE) |
+| v8.1.0 | Jul 11, 2026 | Platform Stabilization |
+| v9.0.0 | Jul 12, 2026 | Quality Intelligence (AQIE) |
+| v10.0.0–v10.9.0 | Jul 12–13, 2026 | Full-Stack Application |
+| **v10.10.0** | **Jul 13, 2026** | **Final Release** |
 
-### Environment Variables
+---
 
-| Variable             | Default       | Description            |
-| -------------------- | ------------- | ---------------------- |
-| `SERVER_PORT`        | `8080`        | Application port       |
-| `DB_URL`             | `jdbc:postgresql://localhost:5432/autoarchai` | Database URL |
-| `DB_USERNAME`        | `autoarchai`  | Database username      |
-| `DB_PASSWORD`        | `autoarchai`  | Database password      |
-| `SPRING_PROFILES_ACTIVE` | `dev`    | Active Spring profile  |
-| `LOG_LEVEL_ROOT`     | `INFO`        | Root log level         |
-| `LOG_LEVEL_APP`      | `DEBUG`       | Application log level  |
+## Future Roadmap
+
+| Version | Module | Status |
+|---------|--------|--------|
+| v11.0.0 | Research Dashboard | Planned |
+| v12.0.0 | Performance Optimization | Planned |
+| v13.0.0 | Production Deployment | Planned |
+| v14.0.0 | IEEE Publication Package | Planned |
+
+---
+
+## Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `SERVER_PORT` | `8080` | Application port |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/autoarchai` | Database URL |
+| `DB_USERNAME` | `autoarchai` | Database username |
+| `DB_PASSWORD` | `autoarchai` | Database password |
+| `SPRING_PROFILES_ACTIVE` | `dev` | Active Spring profile |
+| `JWT_ACCESS_SECRET` | (default) | JWT access token secret |
+| `JWT_REFRESH_SECRET` | (default) | JWT refresh token secret |
+| `OPENROUTER_API_KEY` | (none) | OpenRouter AI API key |
+
+---
+
+## Contributors
+
+**Sahil Khan** — [GitHub](https://github.com/ssahilkhan)
+
+---
 
 ## License
 
-Apache 2.0
+This project is licensed under the Apache License 2.0 — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+**Built with precision. Engineered for production.**
+
+AutoArchAI v10.10.0
+
+</div>

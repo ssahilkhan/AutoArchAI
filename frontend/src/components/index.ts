@@ -7,11 +7,8 @@ export { ErrorState } from "./ui/ErrorState";
 export { PageHeader } from "./ui/PageHeader";
 export { SearchBox } from "./ui/SearchBox";
 export { StatusBadge } from "./ui/StatusBadge";
-export { ProgressBar } from "./ui/ProgressBar";
-export { Toast } from "./ui/Toast";
 export { ConfirmDialog } from "./ui/ConfirmDialog";
 export { Breadcrumbs } from "./layout/Breadcrumbs";
-export { NotificationArea } from "./layout/NotificationArea";
 export { CreateProjectModal } from "./CreateProjectModal";
 export { EditProjectModal } from "./EditProjectModal";
 export { UploadDropzone } from "./UploadDropzone";
@@ -20,4 +17,4 @@ export { PipelineRunner, PipelineStage, PipelineProgress, StageStatusBadge, Pipe
 export { SectionHeader, MetricCard, ScoreBadge, ConfidenceBadge, SeverityBadge, ResultCard, TabEmpty } from "./results";
 export { GraphViewer, ElementDetailsPanel, SummaryPanel, SearchBar } from "./visualization";
 export { ProgressRing, MetricTile, StatusChip, SummarySection, ScoreBar } from "./dashboard";
-export { FormatBadge, DownloadButton, ExportCard, HistoryTable, ReportPreview } from "./export";
+export { FormatBadge, ExportCard, HistoryTable } from "./export";

@@ -1,6 +1,6 @@
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 export const APP_NAME = "AutoArchAI";
-export const APP_VERSION = "10.9.0";
+export const APP_VERSION = "10.10.0";
 
 export const STORAGE_KEYS = {
   ACCESS_TOKEN: "autoarchai_access_token",
