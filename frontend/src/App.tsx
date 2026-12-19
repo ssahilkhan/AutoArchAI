@@ -5,6 +5,7 @@ import { AppShell } from "@/layouts/AppShell";
 import { ProtectedRoute } from "@/routes/protected";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
 import { RegisterPage } from "@/features/auth/pages/RegisterPage";
+import { TestSupabase } from "@/pages/TestSupabase";
 import { PageLoader } from "@/components";
 
 const DashboardPage = lazy(() => import("@/pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
@@ -33,6 +34,7 @@ export default function App() {
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/test-supabase" element={<TestSupabase />} />
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>
