@@ -1,0 +1,34 @@
+# Generated build outputs
+target/
+logs/
+uploads/
+Backups/
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Log files
+*.log
+
+# Environment variables (should not be committed)
+.env*
+.env.local*
+.env.production*
+
+# IDE and editor configurations
+.idea/
+.vscode/
+
+# E2E test state (temporary)
+e2e-state.json
+e2e_requirements.txt
+
+# Screenshots project (temporary)
+Screenshots_project/
+
+# Root build log
+build.log
+
+# Platform-specific
+*.local

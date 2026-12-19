@@ -1,0 +1,125 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: AutoArchAI
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/autoarchai}
+    username: ${DB_USERNAME:autoarchai}
+    password: ${DB_PASSWORD:autoarchai}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_MIN_IDLE:5}
+      idle-timeout: ${DB_IDLE_TIMEOUT:300000}
+      connection-timeout: ${DB_CONN_TIMEOUT:20000}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 20
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 55MB
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  access-secret: ${JWT_ACCESS_SECRET:defaultAccessSecretKeyThatIsLongEnoughForHS256Algorithm}
+  refresh-secret: ${JWT_REFRESH_SECRET:defaultRefreshSecretKeyThatIsLongEnoughForHS256Algorithm}
+  access-token-expiration: ${JWT_ACCESS_EXPIRATION:900000}
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+app:
+  storage:
+    local:
+      upload-dir: ${APP_UPLOAD_DIR:uploads}
+
+  ai:
+    mock-enabled: true
+    openrouter:
+      enabled: false
+      model: openai/gpt-4o
+      endpoint: https://openrouter.ai/api/v1/chat/completions
+    openai:
+      enabled: false
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4
+      endpoint: https://api.openai.com/v1/chat/completions
+    ollama:
+      enabled: false
+      endpoint: http://localhost:11434/api/generate
+      model: llama3
+
+  rules:
+    file: ${APP_RULES_FILE:classpath:rules/engineering-rules.yml}
+
+  avce:
+    smell-thresholds:
+      god-component-percentage: 50
+      high-coupling-threshold: 7
+      low-cohesion-type-count: 3
+      excessive-dependencies-multiplier: 2
+      missing-interface-incoming-count: 3
+    risk-weights:
+      performance-weight: 1.0
+      scalability-weight: 1.0
+      security-weight: 1.5
+      availability-weight: 1.2
+      maintainability-weight: 1.0
+      technical-debt-weight: 0.8
+      reliability-weight: 1.0
+      compliance-weight: 0.9
+    validation-limits:
+      max-findings-per-report: 1000
+      max-elements-analyzed: 500
+      cache-enabled: true
+      cache-ttl-ms: 300000
+    compliance-thresholds:
+      srp-type-dominance-percentage: 40.0
+      kiss-max-outgoing-dependencies: 7
+      soc-max-connected-types: 5
+      isp-max-incoming-without-interface: 2
+      god-component-dependency-percentage: 50.0
+      min-clean-architecture-layers: 4
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.autoarchai: ${LOG_LEVEL_APP:DEBUG}
+  file:
+    name: ${LOG_DIR:logs}/autoarchai.log
+    max-size: 10MB
+    max-history: 7
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

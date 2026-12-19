@@ -1,0 +1,128 @@
+rules:
+  - ruleId: "SCALE-HORIZONTAL"
+    ruleGroup: "scalability"
+    priority: 100
+    condition: "requirements.users > 100000 || requirements.concurrent_users > 10000"
+    recommendation: "horizontal_scaling"
+    rationale: "High user load requires horizontal scaling to maintain performance"
+    enabled: true
+
+  - ruleId: "SCALE-VERTICAL"
+    ruleGroup: "scalability"
+    priority: 50
+    condition: "requirements.users > 1000 && requirements.users <= 100000"
+    recommendation: "vertical_scaling"
+    rationale: "Moderate user load can be handled with vertical scaling initially"
+    enabled: true
+
+  - ruleId: "ARCH-EVENT-DRIVEN"
+    ruleGroup: "architecture"
+    priority: 90
+    condition: "requirements.real_time_messaging == true || requirements.async_processing == true"
+    recommendation: "event_driven_architecture"
+    rationale: "Real-time messaging and async processing are best served by event-driven architecture"
+    enabled: true
+
+  - ruleId: "ARCH-MICROSERVICES"
+    ruleGroup: "architecture"
+    priority: 85
+    condition: "requirements.team_count > 3 || requirements.independent_deployment == true"
+    recommendation: "microservices_architecture"
+    rationale: "Multiple teams or independent deployment needs favor microservices"
+    enabled: true
+
+  - ruleId: "ARCH-LAYERED"
+    ruleGroup: "architecture"
+    priority: 40
+    condition: "requirements.complexity == 'low' || requirements.team_count <= 3"
+    recommendation: "layered_architecture"
+    rationale: "Simple applications with small teams are well-suited for layered architecture"
+    enabled: true
+
+  - ruleId: "HA-LOAD-BALANCER"
+    ruleGroup: "high_availability"
+    priority: 95
+    condition: "requirements.high_availability == true"
+    recommendation: "load_balancer"
+    rationale: "High availability requires load balancing for traffic distribution and failover"
+    enabled: true
+
+  - ruleId: "HA-MULTI-REGION"
+    ruleGroup: "high_availability"
+    priority: 80
+    condition: "requirements.disaster_recovery == true || requirements.multi_region == true"
+    recommendation: "multi_region_deployment"
+    rationale: "Disaster recovery and multi-region requirements demand geographic redundancy"
+    enabled: true
+
+  - ruleId: "DB-ACID"
+    ruleGroup: "database"
+    priority: 90
+    condition: "requirements.financial_transactions == true || requirements.strong_consistency == true"
+    recommendation: "acid_database"
+    rationale: "Financial transactions and strong consistency require ACID-compliant databases"
+    enabled: true
+
+  - ruleId: "DB-NOSQL"
+    ruleGroup: "database"
+    priority: 60
+    condition: "requirements.high_write_throughput == true || requirements.unstructured_data == true"
+    recommendation: "nosql_database"
+    rationale: "High write throughput and unstructured data are better suited for NoSQL databases"
+    enabled: true
+
+  - ruleId: "CACHE-DISTRIBUTED"
+    ruleGroup: "performance"
+    priority: 80
+    condition: "requirements.read_heavy == true && requirements.concurrent_users > 5000"
+    recommendation: "distributed_cache"
+    rationale: "Read-heavy workloads with many concurrent users benefit from distributed caching"
+    enabled: true
+
+  - ruleId: "SEC-ENCRYPTION"
+    ruleGroup: "security"
+    priority: 95
+    condition: "requirements.pii_data == true || requirements.pci_compliance == true"
+    recommendation: "encryption_at_rest_and_in_transit"
+    rationale: "PII data and PCI compliance require encryption both at rest and in transit"
+    enabled: true
+
+  - ruleId: "SEC-OAUTH2"
+    ruleGroup: "security"
+    priority: 70
+    condition: "requirements.third_party_access == true || requirements.sso == true"
+    recommendation: "oauth2_authentication"
+    rationale: "Third-party access and SSO requirements are best served by OAuth 2.0"
+    enabled: true
+
+  - ruleId: "DEPLOY-CONTAINER-ORCH"
+    ruleGroup: "deployment"
+    priority: 85
+    condition: "requirements.microservices == true && requirements.auto_scaling == true"
+    recommendation: "container_orchestration"
+    rationale: "Microservices with auto-scaling needs require container orchestration (Kubernetes)"
+    enabled: true
+
+  - ruleId: "DEPLOY-BLUE-GREEN"
+    ruleGroup: "deployment"
+    priority: 70
+    condition: "requirements.zero_downtime == true"
+    recommendation: "blue_green_deployment"
+    rationale: "Zero-downtime requirements are best met with blue-green deployment strategy"
+    enabled: true
+
+  - ruleId: "MSG-PUBSUB"
+    ruleGroup: "messaging"
+    priority: 75
+    condition: "requirements.event_notification == true || requirements.broadcast == true"
+    recommendation: "publish_subscribe_messaging"
+    rationale: "Event notification and broadcast requirements need publish-subscribe messaging"
+    enabled: true
+
+  - ruleId: "CQRS"
+    ruleGroup: "architecture"
+    priority: 65
+    condition: "requirements.read_write_separation == true || requirements.high_read_write_ratio == true"
+    recommendation: "cqrs_pattern"
+    rationale: "Separate read/write models optimize performance when read/write patterns differ"
+    enabled: true

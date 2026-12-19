@@ -1,0 +1,201 @@
+rules:
+  - ruleId: "TECH-DB-ACID"
+    ruleGroup: "database"
+    priority: 95
+    condition: "requirements.financial_transactions == true || requirements.strong_consistency == true"
+    recommendation: "TECH-POSTGRESQL"
+    alternatives:
+      - "TECH-MYSQL"
+    rationale: "Financial transactions require ACID-compliant relational database"
+    enabled: true
+
+  - ruleId: "TECH-DB-NOSQL"
+    ruleGroup: "database"
+    priority: 80
+    condition: "requirements.unstructured_data == true || requirements.high_write_throughput == true"
+    recommendation: "TECH-MONGODB"
+    alternatives:
+      - "TECH-REDIS"
+    rationale: "Unstructured data and high write throughput favor NoSQL document store"
+    enabled: true
+
+  - ruleId: "TECH-CACHE-DISTRIBUTED"
+    ruleGroup: "caching"
+    priority: 85
+    condition: "requirements.read_heavy == true && requirements.concurrent_users > 5000"
+    recommendation: "TECH-REDIS"
+    alternatives:
+      - "TECH-EHCACHE"
+      - "TECH-CAFFEINE"
+    rationale: "High read load with many concurrent users requires distributed caching"
+    enabled: true
+
+  - ruleId: "TECH-CACHE-LOCAL"
+    ruleGroup: "caching"
+    priority: 60
+    condition: "requirements.read_heavy == true && requirements.concurrent_users <= 5000"
+    recommendation: "TECH-CAFFEINE"
+    alternatives:
+      - "TECH-EHCACHE"
+    rationale: "Moderate read load can be handled by local in-memory cache"
+    enabled: true
+
+  - ruleId: "TECH-FRAMEWORK-SPRING"
+    ruleGroup: "framework"
+    priority: 90
+    condition: "requirements.microservices == true || requirements.enterprise == true"
+    recommendation: "TECH-SPRING-BOOT"
+    alternatives:
+      - "TECH-QUARKUS"
+    rationale: "Microservices and enterprise applications benefit from Spring Boot ecosystem"
+    enabled: true
+
+  - ruleId: "TECH-FRAMEWORK-QUARKUS"
+    ruleGroup: "framework"
+    priority: 70
+    condition: "requirements.container_native == true || requirements.serverless == true"
+    recommendation: "TECH-QUARKUS"
+    alternatives:
+      - "TECH-SPRING-BOOT"
+    rationale: "Container-native and serverless workloads benefit from Quarkus startup performance"
+    enabled: true
+
+  - ruleId: "TECH-MESSAGING-EVENT"
+    ruleGroup: "messaging"
+    priority: 88
+    condition: "requirements.real_time_messaging == true || requirements.event_sourcing == true"
+    recommendation: "TECH-KAFKA"
+    alternatives:
+      - "TECH-RABBITMQ"
+    rationale: "Event-driven architectures require high-throughput event streaming"
+    enabled: true
+
+  - ruleId: "TECH-MESSAGING-TASK"
+    ruleGroup: "messaging"
+    priority: 70
+    condition: "requirements.task_queue == true || requirements.workload_distribution == true"
+    recommendation: "TECH-RABBITMQ"
+    alternatives:
+      - "TECH-KAFKA"
+    rationale: "Task queues and workload distribution favor message broker pattern"
+    enabled: true
+
+  - ruleId: "TECH-SECURITY-SSO"
+    ruleGroup: "authentication"
+    priority: 85
+    condition: "requirements.sso == true || requirements.third_party_access == true"
+    recommendation: "TECH-KEYCLOAK"
+    alternatives:
+      - "TECH-SPRING-SECURITY"
+    rationale: "SSO and third-party access require comprehensive identity management"
+    enabled: true
+
+  - ruleId: "TECH-SECURITY-SPRING"
+    ruleGroup: "authentication"
+    priority: 75
+    condition: "requirements.method_security == true || requirements.spring_ecosystem == true"
+    recommendation: "TECH-SPRING-SECURITY"
+    alternatives:
+      - "TECH-KEYCLOAK"
+    rationale: "Spring ecosystem applications benefit from native Spring Security integration"
+    enabled: true
+
+  - ruleId: "TECH-CONTAINER-ORCH"
+    ruleGroup: "container"
+    priority: 85
+    condition: "requirements.microservices == true && requirements.auto_scaling == true"
+    recommendation: "TECH-KUBERNETES"
+    alternatives:
+      - "TECH-DOCKER"
+    rationale: "Microservices with auto-scaling require container orchestration"
+    enabled: true
+
+  - ruleId: "TECH-CONTAINER-DOCKER"
+    ruleGroup: "container"
+    priority: 70
+    condition: "requirements.containerized == true && requirements.auto_scaling == false"
+    recommendation: "TECH-DOCKER"
+    alternatives:
+      - "TECH-KUBERNETES"
+    rationale: "Containerized applications without auto-scaling needs use Docker directly"
+    enabled: true
+
+  - ruleId: "TECH-GATEWAY-SPRING"
+    ruleGroup: "api_gateway"
+    priority: 80
+    condition: "requirements.microservices == true && requirements.spring_ecosystem == true"
+    recommendation: "TECH-SPRING-CLOUD-GATEWAY"
+    alternatives:
+      - "TECH-NGINX"
+    rationale: "Spring-based microservices benefit from Spring Cloud Gateway"
+    enabled: true
+
+  - ruleId: "TECH-GATEWAY-NGINX"
+    ruleGroup: "api_gateway"
+    priority: 75
+    condition: "requirements.high_performance_proxy == true || requirements.ssl_termination == true"
+    recommendation: "TECH-NGINX"
+    alternatives:
+      - "TECH-SPRING-CLOUD-GATEWAY"
+    rationale: "High-performance proxy and SSL termination favor NGINX"
+    enabled: true
+
+  - ruleId: "TECH-MONITOR-PROM"
+    ruleGroup: "monitoring"
+    priority: 80
+    condition: "requirements.infrastructure_monitoring == true || requirements.metrics == true"
+    recommendation: "TECH-PROMETHEUS"
+    alternatives:
+      - "TECH-GRAFANA"
+    rationale: "Infrastructure monitoring and metrics collection use Prometheus"
+    enabled: true
+
+  - ruleId: "TECH-DASHBOARD-GRAFANA"
+    ruleGroup: "monitoring"
+    priority: 75
+    condition: "requirements.visualization == true || requirements.dashboards == true"
+    recommendation: "TECH-GRAFANA"
+    alternatives:
+      - "TECH-PROMETHEUS"
+    rationale: "Visualization and dashboards require Grafana"
+    enabled: true
+
+  - ruleId: "TECH-LOGGING-ELK"
+    ruleGroup: "logging"
+    priority: 75
+    condition: "requirements.log_management == true || requirements.security_analytics == true"
+    recommendation: "TECH-ELK"
+    alternatives:
+      - "TECH-LOKI"
+    rationale: "Log management and security analytics favor ELK stack"
+    enabled: true
+
+  - ruleId: "TECH-LOGGING-LOKI"
+    ruleGroup: "logging"
+    priority: 70
+    condition: "requirements.cost_efficient_logging == true || requirements.kubernetes_logging == true"
+    recommendation: "TECH-LOKI"
+    alternatives:
+      - "TECH-ELK"
+    rationale: "Cost-efficient logging in Kubernetes environments favor Loki"
+    enabled: true
+
+  - ruleId: "TECH-CICD-GITHUB"
+    ruleGroup: "ci_cd"
+    priority: 80
+    condition: "requirements.github_hosted == true || requirements.open_source_first == true"
+    recommendation: "TECH-GITHUB-ACTIONS"
+    alternatives:
+      - "TECH-JENKINS"
+    rationale: "GitHub-hosted or open-source projects benefit from GitHub Actions integration"
+    enabled: true
+
+  - ruleId: "TECH-CICD-JENKINS"
+    ruleGroup: "ci_cd"
+    priority: 70
+    condition: "requirements.self_hosted_ci == true || requirements.legacy_integration == true"
+    recommendation: "TECH-JENKINS"
+    alternatives:
+      - "TECH-GITHUB-ACTIONS"
+    rationale: "Self-hosted CI requirements or legacy integration favor Jenkins"
+    enabled: true

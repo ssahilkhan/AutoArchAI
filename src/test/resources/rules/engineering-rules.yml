@@ -1,0 +1,48 @@
+rules:
+  - ruleId: "SCALE-HORIZONTAL"
+    ruleGroup: "scalability"
+    priority: 100
+    condition: "requirements.users > 100000 || requirements.concurrent_users > 10000"
+    recommendation: "horizontal_scaling"
+    rationale: "High user load requires horizontal scaling"
+    enabled: true
+
+  - ruleId: "ARCH-MICROSERVICES"
+    ruleGroup: "architecture"
+    priority: 85
+    condition: "requirements.team_count > 3"
+    recommendation: "microservices_architecture"
+    rationale: "Multiple teams favor microservices"
+    enabled: true
+
+  - ruleId: "DB-ACID"
+    ruleGroup: "database"
+    priority: 90
+    condition: "requirements.financial_transactions == true"
+    recommendation: "acid_database"
+    rationale: "Financial transactions require ACID databases"
+    enabled: true
+
+  - ruleId: "SEC-ENCRYPTION"
+    ruleGroup: "security"
+    priority: 95
+    condition: "requirements.pii_data == true"
+    recommendation: "encryption_at_rest_and_in_transit"
+    rationale: "PII data requires encryption"
+    enabled: true
+
+  - ruleId: "HA-LOAD-BALANCER"
+    ruleGroup: "high_availability"
+    priority: 95
+    condition: "requirements.high_availability == true"
+    recommendation: "load_balancer"
+    rationale: "High availability requires load balancing"
+    enabled: true
+
+  - ruleId: "DISABLED-RULE"
+    ruleGroup: "test"
+    priority: 0
+    condition: "requirements.test == true"
+    recommendation: "none"
+    rationale: "Test disabled rule"
+    enabled: false

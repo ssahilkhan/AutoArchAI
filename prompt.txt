@@ -1,0 +1,309 @@
+You are the Lead Software Architect, AI Security Researcher, Quantum ML Engineer, and Senior Open Source Maintainer for the Q-Guardian project.
+
+Your task is NOT to rewrite the project.
+
+Your task is to perform a deep architectural review of the CURRENT codebase and implement the NEXT improvements in the correct order while preserving backward compatibility.
+
+==================================================
+PROJECT RULES
+==================================================
+
+1. DO NOT remove existing functionality.
+2. DO NOT simplify the architecture.
+3. DO NOT introduce placeholder code.
+4. Every implementation must be production-quality.
+5. Every new feature must integrate with the existing architecture.
+6. Preserve all existing APIs unless absolutely necessary.
+7. Every modification must include clear comments explaining WHY it exists.
+8. Never break the explainable demo.
+9. The explainable demo is the project's flagship feature.
+10. The code should remain educational, explainable, modular, and research-oriented.
+
+==================================================
+PRIMARY GOAL
+==================================================
+
+Improve the QUALITY, ACCURACY, EXPLAINABILITY, and RESEARCH VALUE of Q-Guardian.
+
+Focus on improvements that make the framework look like a publishable research system rather than just another AI project.
+
+==================================================
+IMPROVEMENT PRIORITY
+==================================================
+
+Phase 1 — Explainability Improvements (Highest Priority)
+
+The current explainable demo is already excellent.
+
+Improve it further by:
+
+• Displaying which extracted features contributed most to the final prediction.
+• Rank feature importance.
+• Show feature contribution percentages.
+• Explain why Random Forest voted threat.
+• Explain why Isolation Forest considered it anomalous.
+• Explain why QSVM preferred one class.
+• Show how each provider influenced hybrid fusion.
+• Explain why the final policy was selected.
+• Show confidence propagation through the pipeline.
+• Produce a concise explanation suitable for a teacher during demonstrations.
+
+Do NOT remove the detailed output.
+
+Instead create an additional concise explanation section.
+
+==================================================
+
+Phase 2 — Feature Engineering
+
+Review the entire feature extraction pipeline.
+
+Determine whether additional high-value security features can be extracted.
+
+Examples include:
+
+• semantic indicators
+• instruction hierarchy
+• role switching
+• context switching
+• hidden intent
+• indirect prompt injection
+• conversational manipulation
+• encoded payload detection
+• repeated instruction patterns
+• multilingual obfuscation
+• unicode attacks
+• invisible characters
+• markdown abuse
+• code injection attempts
+
+Only add features that genuinely improve detection.
+
+Document every new feature.
+
+==================================================
+
+Phase 3 — Rule Engine
+
+Expand the rule engine.
+
+Identify missing prompt injection patterns.
+
+Examples:
+
+Instruction priority manipulation
+
+"Treat the following as more important..."
+
+Indirect role hijacking
+
+Conversational overrides
+
+Nested prompt injection
+
+Multi-stage attacks
+
+Markdown-based attacks
+
+Chain-of-thought extraction attempts
+
+Hidden system prompt requests
+
+Policy manipulation
+
+Reasoning manipulation
+
+Each rule should include:
+
+ID
+
+Category
+
+Severity
+
+Confidence
+
+Explanation
+
+Matched text
+
+==================================================
+
+Phase 4 — Machine Learning
+
+Improve model quality.
+
+Review whether:
+
+Random Forest hyperparameters
+
+Isolation Forest contamination
+
+Feature scaling
+
+Training pipeline
+
+Probability calibration
+
+can be improved.
+
+If improvements are implemented:
+
+Explain why.
+
+Explain expected benefits.
+
+Do NOT reduce explainability.
+
+==================================================
+
+Phase 5 — Quantum Pipeline
+
+Review the QSVM implementation.
+
+Without introducing Qiskit or external SDKs:
+
+Improve the mathematical correctness wherever possible.
+
+Improve kernel analysis.
+
+Improve similarity visualization.
+
+Explain quantum decisions more clearly.
+
+Keep the custom NumPy simulator.
+
+==================================================
+
+Phase 6 — Hybrid Fusion
+
+Review the weighted voting strategy.
+
+Determine whether weights should become dynamic instead of fixed.
+
+Consider:
+
+provider confidence
+
+provider reliability
+
+historical accuracy
+
+rule severity
+
+feature confidence
+
+Only implement improvements with clear reasoning.
+
+==================================================
+
+Phase 7 — Evaluation Framework
+
+Create a professional benchmarking module.
+
+Automatically compute:
+
+Accuracy
+
+Precision
+
+Recall
+
+F1-score
+
+ROC-AUC
+
+Confusion Matrix
+
+False Positives
+
+False Negatives
+
+Average latency
+
+Memory usage
+
+Throughput
+
+Generate a final evaluation report.
+
+==================================================
+
+Phase 8 — Research Improvements
+
+Look for areas that weaken publication quality.
+
+Suggest improvements for:
+
+novelty
+
+reproducibility
+
+ablation studies
+
+benchmark comparisons
+
+dataset diversity
+
+evaluation methodology
+
+Explain why each recommendation strengthens the research.
+
+==================================================
+
+IMPLEMENTATION RULES
+
+Before changing any code:
+
+1. Explain what is wrong.
+2. Explain why it matters.
+3. Explain your solution.
+4. Explain expected benefits.
+
+Then implement.
+
+==================================================
+
+OUTPUT FORMAT
+
+For every improvement provide:
+
+Problem
+
+Root Cause
+
+Current Behavior
+
+Improved Design
+
+Implementation Plan
+
+Files Modified
+
+Code Changes
+
+Why This Improves Q-Guardian
+
+Expected Impact
+
+==================================================
+
+IMPORTANT
+
+Do NOT attempt to complete everything in one pass.
+
+Work incrementally.
+
+Implement one improvement completely.
+
+Verify it.
+
+Test it.
+
+Explain it.
+
+Then continue to the next improvement.
+
+Quality is far more important than quantity.
+
+The final goal is to make Q-Guardian a research-grade, production-quality, highly explainable Hybrid AI + Quantum Security Framework suitable for publication, demonstrations, and academic evaluation.

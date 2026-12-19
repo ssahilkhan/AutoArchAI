@@ -1,0 +1,121 @@
+rules:
+  - ruleId: VAL-001
+    name: "Layer Dependency Direction"
+    category: "LAYERED_ARCHITECTURE"
+    description: "Dependencies must flow inward. Outer layers may depend on inner layers, never the reverse."
+    severity: "HIGH"
+    rationale: "Violating dependency direction creates tight coupling and makes testing difficult."
+    detectionAlgorithm: "Check DEPENDS_ON relationships. Higher layers must not be depended upon by lower layers."
+    recommendedFix: "Refactor to use dependency inversion. Introduce interfaces for inner layer contracts."
+    references:
+      - "Robert C. Martin, Clean Architecture"
+    enabled: true
+
+  - ruleId: VAL-002
+    name: "No Circular Dependencies"
+    category: "CLEAN_ARCHITECTURE"
+    description: "Architecture elements must not form circular dependency chains."
+    severity: "CRITICAL"
+    rationale: "Circular dependencies create compilation order issues, testing difficulties, and indicate confused boundaries."
+    detectionAlgorithm: "DFS cycle detection on dependency graph. Report all cycles found."
+    recommendedFix: "Break the cycle by introducing an interface, merging components, or inverting the dependency."
+    references:
+      - "Robert C. Martin, Clean Architecture"
+      - "Martin Fowler, Patterns of Enterprise Application Architecture"
+    enabled: true
+
+  - ruleId: VAL-003
+    name: "Controller Independence"
+    category: "CLEAN_ARCHITECTURE"
+    description: "Controllers must not directly access repositories or database entities."
+    severity: "HIGH"
+    rationale: "Controllers should delegate to services. Direct repository access violates separation of concerns."
+    detectionAlgorithm: "Check if CONTROLLER elements have DEPENDS_ON or CALLS relationships to REPOSITORY elements."
+    recommendedFix: "Introduce a service layer between controllers and repositories."
+    references:
+      - "Robert C. Martin, Clean Architecture"
+    enabled: true
+
+  - ruleId: VAL-004
+    name: "Entity Independence"
+    category: "CLEAN_ARCHITECTURE"
+    description: "Domain entities must not depend on infrastructure or framework classes."
+    severity: "HIGH"
+    rationale: "Domain entities should be pure business objects independent of persistence or web concerns."
+    detectionAlgorithm: "Check if ENTITY elements have DEPENDS_ON relationships to EXTERNAL_SYSTEM or DATABASE elements."
+    recommendedFix: "Move infrastructure concerns to adapter classes. Keep entities as pure domain objects."
+    references:
+      - "Robert C. Martin, Clean Architecture"
+    enabled: true
+
+  - ruleId: VAL-005
+    name: "Service Layer Exists"
+    category: "LAYERED_ARCHITECTURE"
+    description: "Every controller should have at least one corresponding service."
+    severity: "MEDIUM"
+    rationale: "Controllers without services indicate business logic may be misplaced in the presentation layer."
+    detectionAlgorithm: "For each CONTROLLER, check that at least one SERVICE depends on it or is called by it."
+    recommendedFix: "Extract business logic from controllers into dedicated service classes."
+    references:
+      - "Martin Fowler, Patterns of Enterprise Application Architecture"
+    enabled: true
+
+  - ruleId: VAL-006
+    name: "API Boundary Definition"
+    category: "HEXAGONAL_ARCHITECTURE"
+    description: "Every bounded context must have clearly defined API boundaries (ports)."
+    severity: "MEDIUM"
+    rationale: "Unclear boundaries lead to coupling between contexts and difficulty in independent deployment."
+    detectionAlgorithm: "Check that BOUNDED_CONTEXT elements have EXPOSES or INTERFACE relationships."
+    recommendedFix: "Define explicit API contracts (interfaces/ports) for each bounded context."
+    references:
+      - "Alistair Cockburn, Hexagonal Architecture"
+    enabled: true
+
+  - ruleId: VAL-007
+    name: "Security Boundary Presence"
+    category: "SECURITY"
+    description: "System must have at least one security boundary defined."
+    severity: "MEDIUM"
+    rationale: "Without security boundaries, the attack surface is undefined and security cannot be validated."
+    detectionAlgorithm: "Check that at least one element has SECURITY_BOUNDARY type."
+    recommendedFix: "Add SECURITY_BOUNDARY elements to define authentication and authorization zones."
+    references:
+      - "OWASP Architecture Security Guidelines"
+    enabled: true
+
+  - ruleId: VAL-008
+    name: "Database Access Through Repository"
+    category: "CLEAN_ARCHITECTURE"
+    description: "Only repository elements should have direct database access."
+    severity: "HIGH"
+    rationale: "Direct database access outside repositories creates scattered persistence logic."
+    detectionAlgorithm: "Check that only REPOSITORY elements have READS_FROM or WRITES_TO relationships to DATABASE."
+    recommendedFix: "Move all database access through repository interfaces."
+    references:
+      - "Eric Evans, Domain-Driven Design"
+    enabled: true
+
+  - ruleId: VAL-012
+    name: "No God Components"
+    category: "MAINTAINABILITY"
+    description: "No single element should depend on more than 50% of other elements."
+    severity: "HIGH"
+    rationale: "God components create single points of failure and make changes risky."
+    detectionAlgorithm: "Count dependencies per element. Flag any element with dependencies > 50% of total elements."
+    recommendedFix: "Split the component into smaller, focused components with clear responsibilities."
+    references:
+      - "Robert C. Martin, Clean Architecture"
+    enabled: true
+
+  - ruleId: VAL-014
+    name: "Requirement Traceability"
+    category: "REQUIREMENT_COVERAGE"
+    description: "Every requirement must be traceable to at least one architecture element or decision."
+    severity: "MEDIUM"
+    rationale: "Uncovered requirements represent gaps in the architecture that may lead to missing functionality."
+    detectionAlgorithm: "Check that each requirement ID appears in sourceRequirementId or supportingRequirements of elements/decisions."
+    recommendedFix: "Add architecture elements or decisions to cover uncovered requirements."
+    references:
+      - "IEEE 29148, Systems and Software Engineering"
+    enabled: true
