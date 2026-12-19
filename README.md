@@ -308,4 +308,4 @@ This ensures all `/api/*` requests from the frontend are forwarded to the backen
 
 ## License
 
-Private — AutoArchAI
+This project is licensed under the [MIT License](LICENSE) — see the [LICENSE](LICENSE) file for details.
