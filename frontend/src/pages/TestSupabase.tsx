@@ -1,5 +1,4 @@
 import { useSupabase } from "@/hooks/useSupabase";
-import { Page } from "react-router-dom";
 
 export default function TestSupabase() {
   const { supa, session, error } = useSupabase();
@@ -59,7 +58,7 @@ export default function TestSupabase() {
         </button>
         {error && (
           <p style={{ color: "red", marginTop: "0.5rem" }}>
-            {error.message}
+            {error}
           </p>
         )}
       </div>

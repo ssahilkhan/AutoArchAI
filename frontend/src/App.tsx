@@ -5,7 +5,7 @@ import { AppShell } from "@/layouts/AppShell";
 import { ProtectedRoute } from "@/routes/protected";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
 import { RegisterPage } from "@/features/auth/pages/RegisterPage";
-import { TestSupabase } from "@/pages/TestSupabase";
+import TestSupabase from "@/pages/TestSupabase";
 import { PageLoader } from "@/components";
 
 const DashboardPage = lazy(() => import("@/pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
