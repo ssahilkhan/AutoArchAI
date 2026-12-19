@@ -1,6 +1,6 @@
 {
   "name": "autoarchai-web-studio",
-  "private": true,
+  "private": false,
   "version": "10.10.0",
   "type": "module",
   "scripts": {
