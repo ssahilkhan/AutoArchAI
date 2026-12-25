@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    container_name: autoarchai-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://db:5432/autoarchai
+      DB_USERNAME: autoarchai
+      DB_PASSWORD: autoarchai
+      SERVER_PORT: 8080
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - autoarchai-network
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: autoarchai-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: autoarchai
+      POSTGRES_USER: autoarchai
+      POSTGRES_PASSWORD: autoarchai
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoarchai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - autoarchai-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  autoarchai-network:
+    driver: bridge
